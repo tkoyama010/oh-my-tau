@@ -52,7 +52,7 @@ jobs:
           prompt: |-
             Update the Transifex translations for this repository (${{ github.repository }}).
             Use the Transifex tools with the TX_TOKEN environment variable
-            (organization: tkoyama010, project: oh-my-tau, resource: all resources).
+            (organization: tkoyama010, project: oh-my-tau-doc, resource: all resources).
             Target language: ${{ inputs.lang && inputs.lang || 'all languages' }}.
             Fetch the untranslated strings for the target language(s) and translate
             them in place with the Transifex tools. Do not edit docs/pot/ or
