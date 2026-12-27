@@ -1,0 +1,41 @@
+name: Update uv.lock
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - pyproject.toml
+
+permissions: {}
+
+jobs:
+  uv-lock:
+    if: startsWith(github.head_ref, 'release-please--')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.head_ref }}
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+
+      # A version bump makes the committed lock file stale, and the
+      # uv-lock pre-commit hook would fail on the release pull request.
+      - name: Update uv.lock
+        run: uv lock
+
+      - name: Commit uv.lock
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add uv.lock
+          git diff --cached --quiet || git commit -m "chore: update uv.lock"
+          git push
