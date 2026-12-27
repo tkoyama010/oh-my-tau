@@ -18,7 +18,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-
 #: ../api/_autosummary/oh_my_tau.cli.rst:2
 msgid "oh\\_my\\_tau.cli"
 msgstr ""
