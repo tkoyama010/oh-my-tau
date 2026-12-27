@@ -5,12 +5,18 @@ from __future__ import annotations
 import asyncio
 import os
 import stat
+import sys
 from typing import TYPE_CHECKING
 
 import pytest
 from tau_coding.extensions import ToolCallHookEvent
 
 from oh_my_tau.extensions.rtk import extension
+
+# The fake rtk these tests put on PATH is a POSIX shell script. On Windows the
+# extension finds a real rtk.exe, which a shell script cannot stand in for, so
+# the stub is what is missing here, not the extension.
+pytestmark = pytest.mark.skipif(sys.platform == "win32", reason="fake rtk is a shell script")
 
 if TYPE_CHECKING:
     from pathlib import Path
