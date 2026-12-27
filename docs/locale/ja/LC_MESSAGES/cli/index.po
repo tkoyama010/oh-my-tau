@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: oh-my-tau\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:49+0900\n"
+"POT-Creation-Date: 2026-12-27 17:08+0900\n"
 "PO-Revision-Date: 2026-12-27 15:00+0900\n"
 "Last-Translator: Tetsuo Koyama <contact@tetsuo-koyama.dev>\n"
 "Language: ja\n"
@@ -64,45 +64,98 @@ msgstr ""
 msgid "Reports the `oh-my-tau` and Tau versions"
 msgstr "`oh-my-tau` と Tau のバージョンを表示します"
 
+#: ../cli/index.md:27 ../cli/index.md:28
+msgid "—"
+msgstr ""
+
+#: ../cli/index.md:27
+msgid "`rtk`"
+msgstr ""
+
+#: ../cli/index.md:27
+msgid "Rewrites `bash` commands through `rtk` for token savings"
+msgstr "トークン削減のため `rtk` 経由で `bash` コマンドを書き換えます"
+
 #: ../cli/index.md:28
+msgid "`web_access`"
+msgstr ""
+
+#: ../cli/index.md:28
+msgid "Adds the `web_search` and `web_fetch` tools"
+msgstr "`web_search` と `web_fetch` ツールを追加します"
+
+#: ../cli/index.md:30
+msgid "web_access"
+msgstr ""
+
+#: ../cli/index.md:32
+msgid ""
+"The `web_access` extension gives the agent two tools. `web_search` "
+"queries the [DuckDuckGo instant answer API](https://duckduckgo.com/), "
+"which needs no API key, and `web_fetch` reads a page and reduces it to "
+"text. Search results are thinner than a paid search API and JavaScript-"
+"rendered pages are out of reach; both tools say so rather than pretending"
+" otherwise."
+msgstr "`web_access` 拡張機能はエージェントに 2 つのツールを与えます。`web_search` は API キー不要の [DuckD"
+"uckGo Instant Answer API](https://duckduckgo.com/) に問い合わせ、`web_fetch` "
+"はページを読み取ってテキストに変換します。検索結果は有料 API より薄く、JavaScript で描画されるページには届きません。どちらの"
+"ツールもそれを隠さず伝えます。"
+
+#: ../cli/index.md:38
+msgid "rtk"
+msgstr ""
+
+#: ../cli/index.md:40
+msgid ""
+"The `rtk` extension asks [`rtk rewrite`](https://github.com/rtk-ai/rtk) "
+"for a cheaper equivalent of every `bash` call and passes the rewrite to "
+"Tau. It is inert unless `rtk` 0.23.0 or newer is on `PATH`, and "
+"`RTK_DISABLED=1` turns the rewrite off for a session. Every rewrite rule "
+"lives in `rtk` itself; this extension only delegates."
+msgstr "`rtk` 拡張機能は、すべての `bash` 呼び出しについて [`rtk rewrite`](https://github.com/rt"
+"k-ai/rtk) に安価な等価コマンドを問い合わせ、その書き換えを Tau に渡します。`PATH` に `rtk` 0.23.0 以降が"
+"無ければ何もしません。`RTK_DISABLED=1` でそのセッションの書き換えを止められます。書き換えルールはすべて `rtk` 側にあ"
+"り、この拡張機能は委譲するだけです。"
+
+#: ../cli/index.md:46
 msgid "Environment"
 msgstr "環境変数"
 
-#: ../cli/index.md:30
+#: ../cli/index.md:48
 msgid "Variable"
 msgstr "変数"
 
-#: ../cli/index.md:30
+#: ../cli/index.md:48
 msgid "Effect"
 msgstr "効果"
 
-#: ../cli/index.md:32
+#: ../cli/index.md:50
 msgid "`TAU_HOME`"
 msgstr ""
 
-#: ../cli/index.md:32
+#: ../cli/index.md:50
 msgid "Where Tau keeps sessions, credentials and state (default `~/.tau`)"
 msgstr "Tau がセッション、認証情報、状態を保存する場所 (既定は `~/.tau`)"
 
-#: ../cli/index.md:33
+#: ../cli/index.md:51
 msgid "`TAU_DISABLED_EXTENSIONS`"
 msgstr ""
 
-#: ../cli/index.md:33
+#: ../cli/index.md:51
 msgid "Extensions to skip for one run"
 msgstr "1 回の実行でスキップする拡張機能"
 
-#: ../cli/index.md:34
+#: ../cli/index.md:52
 msgid "`PATH`"
 msgstr ""
 
-#: ../cli/index.md:34
+#: ../cli/index.md:52
 msgid ""
 "`oh-my-tau` puts its own environment first, so the Tau it was tested with"
 " runs"
 msgstr "`oh-my-tau` は自身の環境を先頭に置くため、テスト済みの Tau が実行されます"
 
-#: ../cli/index.md:36
+#: ../cli/index.md:54
 msgid ""
 "See the [Tau CLI reference](https://twotimespi.dev/reference/cli/) for "
 "the arguments themselves."

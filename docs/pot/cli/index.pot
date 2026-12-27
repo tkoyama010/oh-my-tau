@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: oh-my-tau \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:49+0900\n"
+"POT-Creation-Date: 2026-12-27 17:08+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -61,42 +61,79 @@ msgstr ""
 msgid "Reports the `oh-my-tau` and Tau versions"
 msgstr ""
 
+#: ../cli/index.md:27
 #: ../cli/index.md:28
+msgid "—"
+msgstr ""
+
+#: ../cli/index.md:27
+msgid "`rtk`"
+msgstr ""
+
+#: ../cli/index.md:27
+msgid "Rewrites `bash` commands through `rtk` for token savings"
+msgstr ""
+
+#: ../cli/index.md:28
+msgid "`web_access`"
+msgstr ""
+
+#: ../cli/index.md:28
+msgid "Adds the `web_search` and `web_fetch` tools"
+msgstr ""
+
+#: ../cli/index.md:30
+msgid "web_access"
+msgstr ""
+
+#: ../cli/index.md:32
+msgid "The `web_access` extension gives the agent two tools. `web_search` queries the [DuckDuckGo instant answer API](https://duckduckgo.com/), which needs no API key, and `web_fetch` reads a page and reduces it to text. Search results are thinner than a paid search API and JavaScript-rendered pages are out of reach; both tools say so rather than pretending otherwise."
+msgstr ""
+
+#: ../cli/index.md:38
+msgid "rtk"
+msgstr ""
+
+#: ../cli/index.md:40
+msgid "The `rtk` extension asks [`rtk rewrite`](https://github.com/rtk-ai/rtk) for a cheaper equivalent of every `bash` call and passes the rewrite to Tau. It is inert unless `rtk` 0.23.0 or newer is on `PATH`, and `RTK_DISABLED=1` turns the rewrite off for a session. Every rewrite rule lives in `rtk` itself; this extension only delegates."
+msgstr ""
+
+#: ../cli/index.md:46
 msgid "Environment"
 msgstr ""
 
-#: ../cli/index.md:30
+#: ../cli/index.md:48
 msgid "Variable"
 msgstr ""
 
-#: ../cli/index.md:30
+#: ../cli/index.md:48
 msgid "Effect"
 msgstr ""
 
-#: ../cli/index.md:32
+#: ../cli/index.md:50
 msgid "`TAU_HOME`"
 msgstr ""
 
-#: ../cli/index.md:32
+#: ../cli/index.md:50
 msgid "Where Tau keeps sessions, credentials and state (default `~/.tau`)"
 msgstr ""
 
-#: ../cli/index.md:33
+#: ../cli/index.md:51
 msgid "`TAU_DISABLED_EXTENSIONS`"
 msgstr ""
 
-#: ../cli/index.md:33
+#: ../cli/index.md:51
 msgid "Extensions to skip for one run"
 msgstr ""
 
-#: ../cli/index.md:34
+#: ../cli/index.md:52
 msgid "`PATH`"
 msgstr ""
 
-#: ../cli/index.md:34
+#: ../cli/index.md:52
 msgid "`oh-my-tau` puts its own environment first, so the Tau it was tested with runs"
 msgstr ""
 
-#: ../cli/index.md:36
+#: ../cli/index.md:54
 msgid "See the [Tau CLI reference](https://twotimespi.dev/reference/cli/) for the arguments themselves."
 msgstr ""

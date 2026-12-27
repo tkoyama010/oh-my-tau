@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: oh-my-tau\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:52+0900\n"
+"POT-Creation-Date: 2026-12-27 17:08+0900\n"
 "PO-Revision-Date: 2026-12-27 15:00+0900\n"
 "Last-Translator: Tetsuo Koyama <contact@tetsuo-koyama.dev>\n"
 "Language: ja\n"
@@ -179,66 +179,74 @@ msgstr ""
 msgid "Layout"
 msgstr "構成"
 
-#: ../../README.md:85
+#: ../../README.md:87
+msgid ""
+"The extensions are loaded with `tau --extension`, so they are ordinary "
+"Tau extensions that happen to ship here. See the [CLI reference](https"
+"://oh-my-tau.readthedocs.io/en/latest/cli/) for what each one does and "
+"what it needs."
+msgstr ""
+
+#: ../../README.md:92
 msgid ""
 "Bundled extensions are loaded with `tau --extension <dir>`, the same "
 "mechanism any other Tau extension uses. Nothing is patched or monkey-"
 "patched."
 msgstr ""
 
-#: ../../README.md:88
+#: ../../README.md:95
 msgid "Development"
 msgstr "開発"
 
-#: ../../README.md:97
+#: ../../README.md:104
 msgid ""
 "See [CONTRIBUTING.md](CONTRIBUTING.md) for the full setup and the review "
 "gates."
 msgstr ""
 
-#: ../../README.md:99
+#: ../../README.md:106
 msgid "Naming"
 msgstr "名前"
 
-#: ../../README.md:101
+#: ../../README.md:108
 msgid ""
 "The console script is `oh-my-tau`. The shorter `omt` is deliberately not "
 "used: it is the release binary of an unrelated project that happens to "
 "share the name."
 msgstr ""
 
-#: ../../README.md:105
+#: ../../README.md:112
 msgid "Contributing"
 msgstr "コントリビュート"
 
-#: ../../README.md:107
+#: ../../README.md:114
 msgid ""
 "Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md)"
 " and the [Code of Conduct](CODE_OF_CONDUCT.md) first."
 msgstr ""
 
-#: ../../README.md:110
+#: ../../README.md:117
 msgid "`main` is protected: every change lands through a pull request."
 msgstr "`main` は保護されています。すべての変更はプルリクエスト経由で取り込まれます。"
 
-#: ../../README.md:111
+#: ../../README.md:118
 msgid ""
 "Commit messages and pull request titles follow [Conventional "
 "Commits](https://www.conventionalcommits.org/)."
 msgstr "コミットメッセージとプルリクエストのタイトルは [Conventional Commits](https://www.conventiona"
 "lcommits.org/) に従います。"
 
-#: ../../README.md:113
+#: ../../README.md:120
 msgid ""
 "Releases are automated with Release Please; tags are never created by "
 "hand."
 msgstr "リリースは Release Please で自動化されています。タグを手で作成することはありません。"
 
-#: ../../README.md:115
+#: ../../README.md:122
 msgid "License"
 msgstr "ライセンス"
 
-#: ../../README.md:117
+#: ../../README.md:124
 msgid "MIT"
 msgstr ""
 

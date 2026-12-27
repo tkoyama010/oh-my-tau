@@ -25,6 +25,15 @@ oh-my-tau sessions
 | --- | --- | --- |
 | `/omt` | `omt` | Reports the `oh-my-tau` and Tau versions |
 | — | `rtk` | Rewrites `bash` commands through `rtk` for token savings |
+| — | `web_access` | Adds the `web_search` and `web_fetch` tools |
+
+### web_access
+
+The `web_access` extension gives the agent two tools. `web_search` queries the
+[DuckDuckGo instant answer API](https://duckduckgo.com/), which needs no API
+key, and `web_fetch` reads a page and reduces it to text. Search results are
+thinner than a paid search API and JavaScript-rendered pages are out of reach;
+both tools say so rather than pretending otherwise.
 
 ### rtk
 

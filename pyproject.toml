@@ -72,17 +72,21 @@ lint.ignore = [
 "src/oh_my_tau/cli.py" = [
   "S606", # starting a process without a shell - replacing this process with Tau is the point
 ]
+"src/oh_my_tau/extensions/web_access/extension.py" = [
+  "ASYNC109", # the timeout is the HTTP client's own parameter, not the task's
+]
 "src/oh_my_tau/extensions/rtk/extension.py" = [
   "S603", # subprocess call - rtk is invoked with a fixed argument list and no shell
   "S607", # partial executable path - finding rtk on PATH is the documented contract
 ]
 "tests/*" = [
-  "ANN",     # missing type annotations - not critical for tests
-  "ARG",     # unused arguments - test doubles accept unused callbacks
-  "INP001",  # implicit namespace package
-  "PLR2004", # magic values - normal for test data
-  "S101",    # assert - normal for pytest
-  "SLF001",  # private member access - testing private APIs
+  "ANN",      # missing type annotations - not critical for tests
+  "ARG",      # unused arguments - test doubles accept unused callbacks
+  "ASYNC109", # fakes mirror the signature they replace, timeout parameter included
+  "INP001",   # implicit namespace package
+  "PLR2004",  # magic values - normal for test data
+  "S101",     # assert - normal for pytest
+  "SLF001",   # private member access - testing private APIs
 ]
 
 [tool.ruff.lint.flake8-pytest-style]
