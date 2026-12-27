@@ -41,7 +41,7 @@ def test_bundled_extension_directory_ships_with_the_package() -> None:
 
 def test_prefer_bundled_tau_puts_the_interpreter_first() -> None:
     """Test that the interpreter's directory precedes the existing PATH."""
-    environment = {"PATH": "/usr/bin:/bin"}
+    environment = {"PATH": os.pathsep.join(["/usr/bin", "/bin"])}
     cli.prefer_bundled_tau(environment)
     entries = environment["PATH"].split(os.pathsep)
     assert entries[0] == str(Path(sys.executable).parent)
