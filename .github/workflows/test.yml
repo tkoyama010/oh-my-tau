@@ -8,6 +8,10 @@ on:
       - 'oh-my-tau-v*'  # Release Please tags are component prefixed.
   pull_request:
     branches: [ main ]
+  # Release pull requests trigger CI by themselves (see publish.yml). This is
+  # the fallback for a pull request that reports no checks: a dispatch on the
+  # branch attaches the checks to the same commit the pull request points at.
+  workflow_dispatch:
 
 permissions: {}
 

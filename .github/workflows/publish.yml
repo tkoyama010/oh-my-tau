@@ -23,7 +23,15 @@ jobs:
       - uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759  # v5.0.3
         id: release
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          # A PAT, not GITHUB_TOKEN: pull requests opened with GITHUB_TOKEN do
+          # not start workflows, so the release pull request would report no
+          # checks at all. Since checks are required on main, it could never be
+          # merged. With RELEASE_PLEASE_TOKEN the release pull request triggers
+          # its own CI run and arrives like any other pull request.
+          #
+          # Required secret: RELEASE_PLEASE_TOKEN, a token with contents and
+          # pull-requests write access to this repository.
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
           config-file: .github/release-please-config.json
           manifest-file: .github/.release-please-manifest.json
 
