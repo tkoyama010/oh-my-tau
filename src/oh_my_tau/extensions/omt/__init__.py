@@ -1,0 +1,1 @@
+"""The ``/omt`` extension."""
