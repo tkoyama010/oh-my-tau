@@ -13,7 +13,12 @@ jobs:
     permissions:
       pull-requests: read
     steps:
+      # Transifex opens one pull request per resource, titled after the file it
+      # updates ("Updates for file docs/pot/... in ja"), and the title is not
+      # configurable per push. Skipping the step keeps the job green, which is
+      # what the required check looks at.
       - name: Check PR title follows Conventional Commits
+        if: ${{ !startsWith(github.head_ref, 'translations_') }}
         uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5  # v5
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
