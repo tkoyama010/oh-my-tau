@@ -6,27 +6,8 @@ the small, readable coding agent.
 Tau ships a minimal core and an extension API. `oh-my-tau` keeps that core
 untouched and adds the things you would otherwise assemble by hand: a curated
 extension set, prompt guidelines, skills, and a theme, all installed in one
-step.
-
-## Not a fork
-
-`oh-my-tau` is a distribution, not a fork. Tau is a dependency:
-
-```toml
-dependencies = ["tau"]
-```
-
-Tau's extension API already covers most of what a batteries-included agent
-needs — tools, slash commands, lifecycle hooks, permission gates, system-prompt
-sections, providers, RPC commands, and custom message renderers. Building on
-that API instead of forking means:
-
-- upgrades are a dependency bump, not a rebase;
-- Tau's test suite keeps guarding the code we build on;
-- nothing in the core diverges from upstream.
-
-A fork is only justified when a change has to live in the agent loop, the TUI
-core, or the provider runtime itself.
+step. It is deliberately a distribution rather than a fork, so upgrading is a
+dependency bump instead of a rebase.
 
 ## Install
 
@@ -54,6 +35,26 @@ oh-my-tau --mode json "add tests for cli.py"
 
 To check which distribution is loaded, run `/omt` inside a session.
 
+## Not a fork
+
+`oh-my-tau` is a distribution, not a fork. Tau is a dependency:
+
+```toml
+dependencies = ["tau"]
+```
+
+Tau's extension API already covers most of what a batteries-included agent
+needs — tools, slash commands, lifecycle hooks, permission gates, system-prompt
+sections, providers, RPC commands, and custom message renderers. Building on
+that API instead of forking means:
+
+- upgrades are a dependency bump, not a rebase;
+- Tau's test suite keeps guarding the code we build on;
+- nothing in the core diverges from upstream.
+
+A fork is only justified when a change has to live in the agent loop, the TUI
+core, or the provider runtime itself.
+
 ## Layout
 
 ```
@@ -66,16 +67,30 @@ any other Tau extension uses. Nothing is patched or monkey-patched.
 
 ## Development
 
-```sh
-python3 -m doctest src/oh_my_tau/cli.py
-uv build
+```console
+uv sync --group dev
+pre-commit install
+uv run pytest tests/ src/
+uv run --group dev tox
 ```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full setup and the review gates.
 
 ## Naming
 
 The console script is `oh-my-tau`. The shorter `omt` is deliberately not used:
 it is the release binary of an unrelated project that happens to share the
 name.
+
+## Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and
+the [Code of Conduct](CODE_OF_CONDUCT.md) first.
+
+- `main` is protected: every change lands through a pull request.
+- Commit messages and pull request titles follow
+  [Conventional Commits](https://www.conventionalcommits.org/).
+- Releases are automated with Release Please; tags are never created by hand.
 
 ## License
 
