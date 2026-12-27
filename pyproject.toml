@@ -72,6 +72,10 @@ lint.ignore = [
 "src/oh_my_tau/cli.py" = [
   "S606", # starting a process without a shell - replacing this process with Tau is the point
 ]
+"src/oh_my_tau/extensions/rtk/extension.py" = [
+  "S603", # subprocess call - rtk is invoked with a fixed argument list and no shell
+  "S607", # partial executable path - finding rtk on PATH is the documented contract
+]
 "tests/*" = [
   "ANN",     # missing type annotations - not critical for tests
   "ARG",     # unused arguments - test doubles accept unused callbacks
