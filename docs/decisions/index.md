@@ -15,3 +15,4 @@ worked example.
 - [0000](0000-use-markdown-architectural-decision-records.md) — Use Markdown Architectural Decision Records
 - [0001](0001-ship-as-a-distribution-not-a-fork.md) — Ship as a Distribution over Tau, Not a Fork
 - [0002](0002-automate-releases-with-release-please.md) — Automate Releases with Release Please
+- [0003](0003-use-the-pi-coding-agent-from-github-actions.md) — Use the Pi Coding Agent from GitHub Actions
