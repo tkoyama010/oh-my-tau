@@ -55,9 +55,25 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
         # Only test Python versions inside the support window of requires-python.
-        python-version: ['3.12', '3.13', '3.14']
+        # macOS runs one version: it is a pure-Python wrapper with no platform
+        # specific code, and macOS runners are the slowest to be provisioned,
+        # so three macOS jobs per pull request buy little and cost the most.
+        include:
+          - os: ubuntu-latest
+            python-version: '3.12'
+          - os: ubuntu-latest
+            python-version: '3.13'
+          - os: ubuntu-latest
+            python-version: '3.14'
+          - os: windows-latest
+            python-version: '3.12'
+          - os: windows-latest
+            python-version: '3.13'
+          - os: windows-latest
+            python-version: '3.14'
+          - os: macos-latest
+            python-version: '3.13'
 
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
