@@ -1,5 +1,9 @@
 # oh-my-tau
 
+[![Documentation Status](https://readthedocs.org/projects/oh-my-tau/badge/?version=latest)](https://oh-my-tau.readthedocs.io/en/latest/?badge=latest)
+[![PyPI](https://img.shields.io/pypi/v/oh-my-tau)](https://pypi.org/project/oh-my-tau/)
+[![standard-readme compliant](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg)](https://github.com/RichardLitt/standard-readme)
+
 A batteries-included distribution for [Tau](https://github.com/huggingface/tau),
 the small, readable coding agent.
 
@@ -8,6 +12,22 @@ untouched and adds the things you would otherwise assemble by hand: a curated
 extension set, prompt guidelines, skills, and a theme, all installed in one
 step. It is deliberately a distribution rather than a fork, so upgrading is a
 dependency bump instead of a rebase.
+
+## Table of Contents
+
+<!-- mdformat-toc start --slug=github --no-anchors --maxlevel=6 --minlevel=2 -->
+
+- [Table of Contents](#table-of-contents)
+- [Install](#install)
+- [Usage](#usage)
+- [Not a fork](#not-a-fork)
+- [Layout](#layout)
+- [Development](#development)
+- [Naming](#naming)
+- [Contributing](#contributing)
+- [License](#license)
+
+<!-- mdformat-toc end -->
 
 ## Install
 

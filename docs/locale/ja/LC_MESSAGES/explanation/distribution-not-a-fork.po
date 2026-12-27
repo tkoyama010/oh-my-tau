@@ -1,0 +1,169 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Tetsuo Koyama
+# This file is distributed under the same license as the oh-my-tau package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: oh-my-tau\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 14:49+0900\n"
+"PO-Revision-Date: 2026-12-27 15:00+0900\n"
+"Last-Translator: Tetsuo Koyama <contact@tetsuo-koyama.dev>\n"
+"Language: ja\n"
+"Language-Team: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+
+
+
+#: ../explanation/distribution-not-a-fork.md:1
+msgid "Distribution, Not a Fork"
+msgstr "フォークではなくディストリビューション"
+
+
+
+
+#: ../explanation/distribution-not-a-fork.md:3
+msgid "`oh-my-tau` does not modify Tau. It depends on it:"
+msgstr "`oh-my-tau` は Tau を改変しません。Tau に依存します:"
+
+
+
+
+#: ../explanation/distribution-not-a-fork.md:9
+msgid ""
+"The entry point runs `tau --extension <bundled dir>` and gets out of the "
+"way. Everything this project adds arrives through Tau's extension API."
+msgstr "エントリポイントは `tau --extension <同梱ディレクトリ>` を実行して、あとは身を引きます。このプロジェクトが追加するもの"
+"はすべて Tau の拡張 API を通じて提供されます。"
+
+
+
+
+#: ../explanation/distribution-not-a-fork.md:12
+msgid "Why"
+msgstr "理由"
+
+
+
+
+#: ../explanation/distribution-not-a-fork.md:14
+msgid ""
+"A fork of a fast-moving upstream costs a rebase per release, and it ships"
+" a second Tau that competes with the one the user already has. A "
+"distribution costs a version bump instead, and Tau's own test suite keeps"
+" guarding the code this project builds on."
+msgstr "動きの速い上流のフォークは、リリースごとにリベースのコストがかかり、ユーザーがすでに持っている Tau と競合する 2 つ目の Tau を配"
+"布することになります。ディストリビューションならコストはバージョン更新だけですみ、Tau 自身のテストスイートがこのプロジェクトの土台を守り"
+"続けます。"
+
+
+
+
+#: ../explanation/distribution-not-a-fork.md:19
+msgid ""
+"The trade is real: capabilities inside the agent loop, the TUI core or "
+"the provider runtime cannot be reached from an extension. That is the "
+"point at which a fork would become necessary, and the decision is "
+"recorded in [ADR-0001](../decisions/0001-ship-as-a-distribution-"
+"not-a-fork.md) together with the extension API audit that justified it."
+msgstr "このトレードオフは現実のものです。エージェントループ、TUI のコア、プロバイダランタイムの内部にある機能には、拡張機能からは到達できません"
+"。そこがフォークが必要になる地点であり、その判断は根拠となる拡張 API の調査とともに [ADR-0001](../decisions/0"
+"001-ship-as-a-distribution-not-a-fork.md) に記録しています。"
+
+
+
+
+#: ../explanation/distribution-not-a-fork.md:25
+msgid "What that buys, concretely"
+msgstr "具体的に何が得られるか"
+
+
+
+
+#: ../explanation/distribution-not-a-fork.md:27
+msgid "Concern"
+msgstr "関心事"
+
+
+
+
+#: ../explanation/distribution-not-a-fork.md:27
+msgid "Where it lives"
+msgstr "置き場所"
+
+
+
+
+#: ../explanation/distribution-not-a-fork.md:29
+msgid "Tools, commands, hooks, providers"
+msgstr "ツール、コマンド、フック、プロバイダ"
+
+
+
+
+#: ../explanation/distribution-not-a-fork.md:29
+msgid "`src/oh_my_tau/extensions/`"
+msgstr ""
+
+#: ../explanation/distribution-not-a-fork.md:30
+msgid "Which Tau version is supported"
+msgstr "対応する Tau のバージョン"
+
+
+
+
+#: ../explanation/distribution-not-a-fork.md:30
+msgid "`dependencies = [\"tau>=0.5,<0.6\"]`"
+msgstr ""
+
+#: ../explanation/distribution-not-a-fork.md:31
+msgid "Upstream API drift"
+msgstr "上流 API の変化"
+
+
+
+
+#: ../explanation/distribution-not-a-fork.md:31
+msgid "the weekly prerelease job (`.github/workflows/nightly.yml`)"
+msgstr "毎週のプレリリースジョブ (`.github/workflows/nightly.yml`)"
+
+
+
+
+#: ../explanation/distribution-not-a-fork.md:33
+msgid ""
+"The upper bound stops a breaking Tau from reaching users; the nightly job"
+" makes sure the project notices the breaking change before the bound has "
+"to be raised."
+msgstr "上限は破壊的な Tau がユーザーに届くのを防ぎます。毎晩のジョブは、上限を引き上げる必要が出る前にプロジェクトが破壊的変更に気づくようにし"
+"ます。"
+
+
+
+
+#: ../explanation/distribution-not-a-fork.md:36
+msgid "Related"
+msgstr "関連"
+
+
+
+
+#: ../explanation/distribution-not-a-fork.md:38
+msgid ""
+"[ADR-0001: Ship as a Distribution over Tau, Not a Fork](../decisions/0001"
+"-ship-as-a-distribution-not-a-fork.md)"
+msgstr "[ADR-0001: フォークではなく Tau 上のディストリビューションとして配布する](../decisions/0001-ship-a"
+"s-a-distribution-not-a-fork.md)"
+
+
+
+
+#: ../explanation/distribution-not-a-fork.md:39
+msgid "[Add an Extension](../howtos/add-an-extension.md)"
+msgstr "[拡張機能を追加する](../howtos/add-an-extension.md)"

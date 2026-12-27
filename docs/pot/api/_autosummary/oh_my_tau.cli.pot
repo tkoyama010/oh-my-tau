@@ -1,0 +1,60 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Tetsuo Koyama
+# This file is distributed under the same license as the oh-my-tau package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: oh-my-tau \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 14:51+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../api/_autosummary/oh_my_tau.cli.rst:2
+msgid "oh\\_my\\_tau.cli"
+msgstr ""
+
+#: ../../src/oh_my_tau/cli.py:docstring of oh_my_tau.cli:1
+msgid "Console entry point: run Tau with this distribution's bundled extensions."
+msgstr ""
+
+#: ../api/_autosummary/oh_my_tau.cli.rst:8
+msgid "Functions"
+msgstr ""
+
+#: ../api/_autosummary/oh_my_tau.cli.rst:13:<autosummary>:1
+msgid ":py:obj:`build_argv <oh_my_tau.cli.build_argv>`\\ \\(argv\\[\\, extension\\_dir\\]\\)"
+msgstr ""
+
+#: ../api/_autosummary/oh_my_tau.cli.rst:13:<autosummary>:1
+#: ../../src/oh_my_tau/cli.py:docstring of oh_my_tau.cli.build_argv:1
+msgid "Return the Tau command line that loads the bundled extensions."
+msgstr ""
+
+#: ../api/_autosummary/oh_my_tau.cli.rst:13:<autosummary>:1
+msgid ":py:obj:`main <oh_my_tau.cli.main>`\\ \\(\\)"
+msgstr ""
+
+#: ../api/_autosummary/oh_my_tau.cli.rst:13:<autosummary>:1
+#: ../../src/oh_my_tau/cli.py:docstring of oh_my_tau.cli.main:1
+msgid "Replace this process with Tau, or explain why that is not possible."
+msgstr ""
+
+#: ../api/_autosummary/oh_my_tau.cli.rst:13:<autosummary>:1
+msgid ":py:obj:`prefer_bundled_tau <oh_my_tau.cli.prefer_bundled_tau>`\\ \\(\\[environment\\]\\)"
+msgstr ""
+
+#: ../api/_autosummary/oh_my_tau.cli.rst:13:<autosummary>:1
+#: ../../src/oh_my_tau/cli.py:docstring of oh_my_tau.cli.prefer_bundled_tau:1
+msgid "Put this package's own environment first on PATH."
+msgstr ""
+
+#: ../../src/oh_my_tau/cli.py:docstring of oh_my_tau.cli.prefer_bundled_tau:3
+msgid "Tau is a dependency, so the version installed next to this package is the one the distribution was tested against. Without this, `tau` resolves against whatever the user happens to have on PATH, or nothing at all."
+msgstr ""

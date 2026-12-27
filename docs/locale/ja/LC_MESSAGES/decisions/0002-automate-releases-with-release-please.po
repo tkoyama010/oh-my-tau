@@ -1,0 +1,341 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Tetsuo Koyama
+# This file is distributed under the same license as the oh-my-tau package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: oh-my-tau\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 14:49+0900\n"
+"PO-Revision-Date: 2026-12-27 15:00+0900\n"
+"Last-Translator: Tetsuo Koyama <contact@tetsuo-koyama.dev>\n"
+"Language: ja\n"
+"Language-Team: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+
+
+
+#: ../decisions/0002-automate-releases-with-release-please.md:9
+msgid "Automate Releases with Release Please"
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:11
+msgid "Context and Problem Statement"
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:13
+msgid ""
+"The first two releases of this package were cut by hand: bump the "
+"version, commit, tag `v0.1.1`, create a GitHub release, and let the "
+"publishing workflow run. That works once and then becomes a source of "
+"small mistakes — a tag that does not match the packaged version, a "
+"forgotten changelog, or a release published from a commit that is not on "
+"`main`."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:15
+msgid ""
+"The project also has a PyPI trusted publisher registered against a "
+"specific workflow filename, environment and repository. Any release "
+"automation has to keep those three facts stable, because changing them "
+"silently breaks publishing."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:17
+msgid "How should releases be produced?"
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:19
+msgid "Decision Drivers"
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:21
+msgid "The version, the tag and the changelog must not be able to disagree."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:22
+msgid ""
+"Publishing must stay on PyPI trusted publishing, with no long-lived token"
+" in the repository."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:23
+msgid ""
+"The trusted publisher identity (owner / repository / workflow filename / "
+"environment) must not change."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:24
+msgid ""
+"The maintainer's other repositories already use Release Please, so the "
+"workflow should be familiar."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:25
+msgid "A release should be reviewable before it happens."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:27
+msgid "Considered Options"
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:29
+#: ../decisions/0002-automate-releases-with-release-please.md:64
+msgid "Cut releases by hand with `gh release create`"
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:30
+#: ../decisions/0002-automate-releases-with-release-please.md:73
+msgid "Release Please driven by Conventional Commits"
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:31
+#: ../decisions/0002-automate-releases-with-release-please.md:82
+msgid "Release on every push to `main`"
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:33
+msgid "Decision Outcome"
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:35
+msgid ""
+"Chosen option: \"Release Please driven by Conventional Commits\", because"
+" it produces a reviewable release pull request that contains the version "
+"bump and the changelog, and it derives both from the commit messages that"
+" are already enforced on `main`."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:37
+msgid ""
+"The release job and the publish job live in the *same workflow file*. A "
+"release created with the default `GITHUB_TOKEN` does not trigger other "
+"workflows, so a separate `release: published` workflow would need a "
+"personal access token to fire. Keeping both jobs together removes that "
+"token entirely."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:39
+msgid ""
+"The file keeps the name `publish.yml` rather than becoming `release-"
+"please.yml`, because the workflow filename is part of the trusted "
+"publisher identity registered on PyPI. Renaming it would break publishing"
+" until PyPI is updated to match."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:41
+msgid "Consequences"
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:43
+msgid ""
+"Good, because the version in `pyproject.toml`, the tag and the changelog "
+"are produced together and cannot drift."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:44
+msgid ""
+"Good, because a release is a pull request that can be read before it is "
+"merged."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:45
+msgid ""
+"Good, because no personal access token is needed anywhere in the release "
+"path."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:46
+msgid ""
+"Good, because publishing continues to use OIDC trusted publishing, now "
+"with Sigstore build provenance attestations."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:47
+msgid ""
+"Good, because `main` requires pull requests, so a release cannot be "
+"merged without review either."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:48
+msgid ""
+"Neutral, because tags become component prefixed (`oh-my-tau-v0.2.0`) "
+"rather than `v0.2.0`, which is the convention in the maintainer's other "
+"repositories but differs from the two hand-made tags that already exist."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:49
+msgid ""
+"Bad, because release timing is now driven by commit types rather than by "
+"a decision to ship, so an unwanted release pull request can appear after "
+"a `feat`."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:50
+msgid ""
+"Bad, because the release pull request is opened by `github-actions[bot]`,"
+" so its own checks do not run unless a personal access token is "
+"introduced."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:52
+msgid "Confirmation"
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:54
+msgid "Compliance with this decision is confirmed by:"
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:56
+msgid ""
+"`.github/release-please-config.json` and `.github/.release-please-"
+"manifest.json` exist and name `pyproject.toml` as the version file."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:57
+msgid ""
+"`.github/workflows/publish.yml` contains the `release-please` job and a "
+"`publish` job gated on `release_created`."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:58
+msgid ""
+"The publish job runs in the `pypi` environment with `id-token: write` and"
+" `attestations: write`, and no API token secret is referenced."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:59
+msgid ""
+"`CONTRIBUTING.md` and `AGENTS.md` both say that tags and releases are not"
+" created by hand."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:60
+msgid ""
+"A repository setting, `can_approve_pull_request_reviews`, is enabled so "
+"that Actions can open the release pull request."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:62
+msgid "Pros and Cons of the Options"
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:66
+msgid "Good, because the maintainer decides exactly when a release happens."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:67
+msgid "Good, because there is no automation to debug."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:68
+msgid "Neutral, because it is what produced 0.1.0 and 0.1.1 successfully."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:69
+msgid ""
+"Bad, because the version, tag and changelog are three manual edits that "
+"can disagree."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:70
+msgid ""
+"Bad, because the changelog is only as good as the person writing it at "
+"the time."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:71
+msgid ""
+"Bad, because nothing prevents a release from being cut from a commit that"
+" is not on `main`."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:75
+msgid ""
+"Good, because the bump and the changelog are derived from the commit "
+"messages already enforced on `main`."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:76
+msgid ""
+"Good, because the release is a pull request, so it is reviewable and "
+"revertible before it exists."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:77
+msgid ""
+"Good, because the release job and the publish job can share one workflow,"
+" removing the need for a personal access token."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:78
+msgid ""
+"Neutral, because it requires the Conventional Commits pull request title "
+"check to stay in place."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:79
+msgid ""
+"Bad, because it introduces a bot-authored pull request that has to be "
+"merged for each release."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:80
+msgid "Bad, because commit types now influence release cadence."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:84
+msgid "Good, because there is nothing to merge and nothing to remember."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:85
+msgid "Good, because the version is always the latest code."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:86
+msgid ""
+"Bad, because every commit becomes a release, including documentation-only"
+" changes."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:87
+msgid "Bad, because it removes the review step from the release path."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:88
+msgid "Bad, because version numbers stop carrying meaning for users."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:90
+msgid "More Information"
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:92
+msgid ""
+"[ADR-0001](0001-ship-as-a-distribution-not-a-fork.md) — why upgrading is "
+"a dependency bump, which is what makes frequent small releases cheap."
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:93
+msgid ""
+"Release Please: [https://github.com/googleapis/release-"
+"please](https://github.com/googleapis/release-please)"
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:94
+msgid ""
+"PyPI trusted publishers: [https://docs.pypi.org/trusted-"
+"publishers/](https://docs.pypi.org/trusted-publishers/)"
+msgstr ""
+
+#: ../decisions/0002-automate-releases-with-release-please.md:95
+msgid ""
+"PyPI attestations: "
+"[https://docs.pypi.org/attestations/](https://docs.pypi.org/attestations/)"
+msgstr ""

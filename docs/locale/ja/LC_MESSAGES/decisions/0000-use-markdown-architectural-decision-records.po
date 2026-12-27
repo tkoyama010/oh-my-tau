@@ -1,0 +1,366 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Tetsuo Koyama
+# This file is distributed under the same license as the oh-my-tau package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: oh-my-tau\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 14:49+0900\n"
+"PO-Revision-Date: 2026-12-27 15:00+0900\n"
+"Last-Translator: Tetsuo Koyama <contact@tetsuo-koyama.dev>\n"
+"Language: ja\n"
+"Language-Team: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+
+
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:9
+msgid "Use Markdown Architectural Decision Records"
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:11
+msgid "Context and Problem Statement"
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:13
+msgid ""
+"oh-my-tau is a thin distribution over Tau, and most of its significant "
+"choices are about boundaries rather than code: what belongs in the "
+"distribution instead of upstream, how releases are cut, and which parts "
+"of the Tau API the project is willing to depend on. Those choices are "
+"currently explained in the README, in pull request descriptions, and in "
+"review comments, which makes the reasoning hard to find once the pull "
+"request is closed and easy to contradict later. We want to record "
+"decisions made in this project — whether they concern the architecture, "
+"the code, or the tooling — in a consistent, version-controllable way. "
+"Which format and structure should these records follow?"
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:15
+msgid "Decision Drivers"
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:17
+msgid ""
+"The *why* behind a decision must survive longer than the discussion that "
+"produced it."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:18
+msgid ""
+"Records must live in version control and travel through the same review "
+"flow as code."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:19
+msgid ""
+"The format must fit short decisions as comfortably as long ones, since "
+"this project makes many small boundary decisions."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:20
+msgid ""
+"Low overhead matters: a template that takes an hour to fill in will not "
+"be used."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:21
+msgid ""
+"Consistency with the maintainer's other repositories, which already use "
+"MADR."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:23
+msgid "Considered Options"
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:25
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:55
+msgid "MADR 4.0.0 — The Markdown Architectural Decision Records"
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:26
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:66
+msgid "Michael Nygard's template"
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:27
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:76
+msgid "Sustainable Architectural Decisions — The Y-Statements"
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:28
+msgid "Other templates listed at joelparkerhenderson/architecture_decision_record"
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:29
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:93
+msgid "Formless — No conventions for file format and structure"
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:31
+msgid "Decision Outcome"
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:33
+msgid ""
+"Chosen option: \"MADR 4.0.0\", because it best fits the decision drivers."
+" It is a lean Markdown template with optional sections, captures any "
+"decision (not only pure architecture), and is actively maintained with "
+"tooling support. It is also already the convention in the maintainer's "
+"other repositories, so contributors meet one format rather than two."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:35
+msgid "Consequences"
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:37
+msgid ""
+"Good, because the rationale for a decision lives next to the code it "
+"governs and is reviewed like code."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:38
+msgid ""
+"Good, because the `NNNN-title-with-dashes.md` convention keeps records "
+"discoverable and sortable."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:39
+msgid ""
+"Good, because the optional sections (Decision Drivers, Pros and Cons of "
+"the Options, Confirmation, More Information) keep short records short."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:40
+msgid ""
+"Good, because YAML front matter (`status`, `date`, `decision-makers`, "
+"`consulted`, `informed`) tracks the lifecycle of a decision."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:41
+msgid ""
+"Bad, because contributors must learn the template and remember to open a "
+"record for significant decisions."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:42
+msgid ""
+"Neutral, because we adopt MADR as-is rather than forking the template, "
+"trading flexibility for staying on a maintained upstream."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:44
+msgid "Confirmation"
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:46
+msgid "Compliance with this decision will be confirmed by:"
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:48
+msgid ""
+"`docs/decisions/` contains the MADR template (`adr-template.md`) copied "
+"from the [MADR 4.0.0 "
+"release](https://github.com/adr/madr/tree/4.0.0/template)."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:49
+msgid ""
+"`docs/decisions/0000-use-markdown-architectural-decision-records.md` "
+"records the adoption of the format itself."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:50
+msgid ""
+"Subsequent architecturally significant decisions are accompanied by a "
+"record, starting with [ADR-0001](0001-ship-as-a-distribution-"
+"not-a-fork.md)."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:51
+msgid ""
+"The `adr-lint` workflow and the `markdownlint-cli2` pre-commit hook lint "
+"records on any change touching `docs/decisions/`."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:53
+msgid "Pros and Cons of the Options"
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:57
+msgid "See [https://adr.github.io/madr/](https://adr.github.io/madr/)"
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:59
+msgid ""
+"Good, because it is plain Markdown, satisfying the version-control-"
+"friendliness and low-overhead drivers."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:60
+msgid ""
+"Good, because the structure (Context and Problem Statement → Decision "
+"Drivers → Considered Options → Decision Outcome → Pros and Cons of the "
+"Options → More Information) scales from one paragraph to several pages."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:61
+msgid ""
+"Good, because it captures *any* decision, satisfying the generality "
+"driver."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:62
+msgid ""
+"Good, because it ships a markdownlint configuration and an init script, "
+"so linting is available without writing rules."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:63
+msgid ""
+"Neutral, because its optional YAML front matter is adopted here but is "
+"not strictly required."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:64
+msgid ""
+"Bad, because it introduces a documentation convention contributors must "
+"learn."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:68
+msgid ""
+"See [http://thinkrelevance.com/blog/2011/11/15/documenting-architecture-"
+"decisions](http://thinkrelevance.com/blog/2011/11/15/documenting-"
+"architecture-decisions)"
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:70
+msgid "Good, because it is the original ADR template and is widely cited."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:71
+msgid ""
+"Good, because it is minimal: Title, Context, Decision, Status, "
+"Consequences."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:72
+msgid ""
+"Neutral, because its brevity is appealing but leaves no room for "
+"comparing options."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:73
+msgid ""
+"Bad, because it has no \"Considered Options\" section, so alternatives "
+"and their trade-offs go unrecorded."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:74
+msgid ""
+"Bad, because there is no maintained tooling or canonical Markdown source;"
+" many variants exist."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:78
+msgid ""
+"See [https://www.infoq.com/articles/sustainable-architectural-design-"
+"decisions](https://www.infoq.com/articles/sustainable-architectural-"
+"design-decisions)"
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:80
+msgid ""
+"Good, because the Y-Statement (In the context of `Z`, facing `Q`, we "
+"decided `S` to achieve `B`, accepting `D`) is concise and forces explicit"
+" trade-offs."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:81
+msgid ""
+"Neutral, because it is more a single-sentence pattern than a document "
+"template."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:82
+msgid "Bad, because it does not scale to multi-option comparisons."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:83
+msgid "Bad, because it has less tooling and less adoption than MADR."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:85
+msgid ""
+"Other templates listed at "
+"joelparkerhenderson/architecture\\_decision\\_record"
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:87
+msgid ""
+"See "
+"[https://github.com/joelparkerhenderson/architecture\\_decision\\_record](https://github.com/joelparkerhenderson/architecture_decision_record)"
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:89
+msgid "Good, because the list offers many variants, so a niche fit is available."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:90
+msgid ""
+"Neutral, because choosing a lesser-known template means self-maintaining "
+"it."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:91
+msgid ""
+"Bad, because the variety itself is a cost: less community documentation "
+"behind whichever one is picked."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:95
+msgid "Good, because there is no upfront cost and no template to learn."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:96
+msgid ""
+"Bad, because records drift in style, omit rationale, and become hard to "
+"find."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:97
+msgid ""
+"Bad, because decisions stay scattered across issues and pull requests, "
+"which is the situation this record exists to escape."
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:99
+msgid "More Information"
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:101
+msgid "MADR homepage: [https://adr.github.io/madr/](https://adr.github.io/madr/)"
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:102
+msgid ""
+"MADR 4.0.0 release: "
+"[https://github.com/adr/madr/releases/tag/4.0.0](https://github.com/adr/madr/releases/tag/4.0.0)"
+msgstr ""
+
+#: ../decisions/0000-use-markdown-architectural-decision-records.md:103
+msgid ""
+"MADR template: [https://github.com/adr/madr/blob/develop/template/adr-"
+"template.md](https://github.com/adr/madr/blob/develop/template/adr-"
+"template.md)"
+msgstr ""

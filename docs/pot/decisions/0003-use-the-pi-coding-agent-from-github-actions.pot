@@ -1,0 +1,220 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Tetsuo Koyama
+# This file is distributed under the same license as the oh-my-tau package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: oh-my-tau \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 14:49+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:9
+msgid "Use the Pi Coding Agent from GitHub Actions"
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:11
+msgid "Context and Problem Statement"
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:13
+msgid "Some work on this repository is mechanical: resolving a small issue, adapting to a Tau API change that the weekly prerelease job reported, or turning a written request into a pull request. The maintainer's other repositories run the Pi coding agent from GitHub Actions for exactly this, triggered manually from the Actions tab. Should this repository do the same, and if so, how should the agent be wired so that its access to a write-capable token does not become a liability?"
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:15
+msgid "Decision Drivers"
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:17
+msgid "The agent needs repository write access to open pull requests, which makes its trigger surface a security boundary."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:18
+msgid "Secrets must not be reachable from a fork's pull request."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:19
+msgid "Commits and pull requests should be attributable to the maintainer rather than to a bot account."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:20
+msgid "The capability should be opt-in and reviewable, not automatic."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:21
+msgid "Consistency with the maintainer's other repositories."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:23
+msgid "Considered Options"
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:25
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:56
+msgid "A manually dispatched workflow using `shaftoe/pi-coding-agent-action`"
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:26
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:64
+msgid "A workflow triggered by a comment on an issue or pull request"
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:27
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:72
+msgid "No agent in CI; run Pi locally when wanted"
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:29
+msgid "Decision Outcome"
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:31
+msgid "Chosen option: \"A manually dispatched workflow using `shaftoe/pi-coding-agent-action`\", because `workflow_dispatch` is only reachable by users with Actions write access, which keeps the write-capable token behind a permission the maintainer already controls."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:33
+msgid "The workflow checks out with a personal access token belonging to the maintainer so that the commits and the pull request carry the maintainer's identity, and it refuses to check out a pull request head that comes from a fork. The agent can still read a fork's diff through its GitHub tools."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:35
+msgid "Consequences"
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:37
+msgid "Good, because the trigger requires Actions write access, so a public repository does not expose the token to anonymous users."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:38
+msgid "Good, because the agent's pull requests arrive like any other pull request and go through the same review and CI gates."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:39
+msgid "Good, because the prompt is an input, so the same workflow covers issue resolution, review follow-up and ad-hoc tasks."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:40
+msgid "Good, because no comment-triggered path exists, which removes the usual prompt-injection route from untrusted issue bodies."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:41
+msgid "Bad, because two repository secrets must exist (`PI_TOKEN` for the model provider, `TKOYAMA010_TOKEN` for git and pull requests) before the workflow can be used."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:42
+msgid "Bad, because a workflow that runs with a personal access token is a larger blast radius than one that runs with `GITHUB_TOKEN`; the fork check and the manual trigger are the mitigations."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:43
+msgid "Neutral, because the agent is unavailable to contributors who are not maintainers, which is acceptable for a single-maintainer project."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:45
+msgid "Confirmation"
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:47
+msgid "Compliance with this decision is confirmed by:"
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:49
+msgid "`.github/workflows/pi-agent.yml` triggers only on `workflow_dispatch`, with no comment or label trigger."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:50
+msgid "The workflow rejects fork pull request heads before checking out."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:51
+msgid "The agent's pull requests are authored by the maintainer, not by `github-actions[bot]`."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:52
+msgid "The workflow requests `contents`, `issues` and `pull-requests` write permissions only for the agent job, and the workflow-level permissions are empty."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:54
+msgid "Pros and Cons of the Options"
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:58
+msgid "Good, because only users with Actions write access can start it."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:59
+msgid "Good, because it reuses an action the maintainer already operates elsewhere."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:60
+msgid "Good, because an optional pull request or issue number lets the agent work on existing context."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:61
+msgid "Neutral, because it needs a provider token and a personal access token."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:62
+msgid "Bad, because the result depends on a model, so the output needs review like any other contribution."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:66
+msgid "Good, because it is convenient: a comment is enough to start the agent."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:67
+msgid "Good, because it can be scoped with a permission check on the commenter."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:68
+msgid "Neutral, because it requires an extra check that the commenter is trusted."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:69
+msgid "Bad, because untrusted issue and comment bodies become part of the agent's context, which is a prompt-injection route to a write-capable token."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:70
+msgid "Bad, because the failure mode of a wrong permission check is silent."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:74
+msgid "Good, because there is no token in the repository at all."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:75
+msgid "Good, because there is no new workflow to maintain."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:76
+msgid "Neutral, because it does not preclude adding the workflow later."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:77
+msgid "Bad, because the work has to happen on a machine that has the secrets, which is exactly what the workflow exists to avoid."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:78
+msgid "Bad, because it diverges from the maintainer's other repositories for no benefit."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:80
+msgid "More Information"
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:82
+msgid "`shaftoe/pi-coding-agent-action`: [https://github.com/shaftoe/pi-coding-agent-action](https://github.com/shaftoe/pi-coding-agent-action)"
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:83
+msgid "[ADR-0001](0001-ship-as-a-distribution-not-a-fork.md) — the weekly prerelease job that produces some of the work this workflow can be pointed at."
+msgstr ""
+
+#: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:84
+msgid "GitHub Actions `workflow_dispatch`: [https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch)"
+msgstr ""

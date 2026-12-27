@@ -31,5 +31,11 @@ coverage.xml
 # tox
 .tox/
 
+# Docs
+api/_autosummary/
+docs/_build/
+docs/api/_autosummary/
+docs/locale/**/*.mo
+
 # uv
 .uv/
