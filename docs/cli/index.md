@@ -24,6 +24,15 @@ oh-my-tau sessions
 | Command | Extension | What it does |
 | --- | --- | --- |
 | `/omt` | `omt` | Reports the `oh-my-tau` and Tau versions |
+| — | `rtk` | Rewrites `bash` commands through `rtk` for token savings |
+
+### rtk
+
+The `rtk` extension asks [`rtk rewrite`](https://github.com/rtk-ai/rtk) for a
+cheaper equivalent of every `bash` call and passes the rewrite to Tau. It is
+inert unless `rtk` 0.23.0 or newer is on `PATH`, and `RTK_DISABLED=1` turns the
+rewrite off for a session. Every rewrite rule lives in `rtk` itself; this
+extension only delegates.
 
 ## Environment
 

@@ -78,9 +78,15 @@ core, or the provider runtime itself.
 ## Layout
 
 ```
-src/oh_my_tau/cli.py                    entry point: execs tau with --extension
-src/oh_my_tau/extensions/omt/           bundled extension: the /omt command
+src/oh_my_tau/cli.py                       entry point: execs tau with --extension
+src/oh_my_tau/extensions/omt/              bundled extension: the /omt command
+src/oh_my_tau/extensions/rtk/              bundled extension: bash rewrites via rtk
 ```
+
+The extensions are loaded with `tau --extension`, so they are ordinary Tau
+extensions that happen to ship here. See the
+[CLI reference](https://oh-my-tau.readthedocs.io/en/latest/cli/) for what each
+one does and what it needs.
 
 Bundled extensions are loaded with `tau --extension <dir>`, the same mechanism
 any other Tau extension uses. Nothing is patched or monkey-patched.
