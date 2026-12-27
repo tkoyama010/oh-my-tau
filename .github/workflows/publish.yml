@@ -7,6 +7,10 @@ on:
   push:
     branches:
       - main
+  # Lets the release pull request be regenerated on demand, without waiting for
+  # the next push to main. The publish job stays gated on a release actually
+  # being created, so a dispatch only refreshes the pull request.
+  workflow_dispatch:
 
 permissions: {}
 
