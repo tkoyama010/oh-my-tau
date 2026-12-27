@@ -1,0 +1,53 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Tetsuo Koyama
+# This file is distributed under the same license as the oh-my-tau package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: oh-my-tau \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 15:51+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../explanation/architecture.md:1
+msgid "Architecture"
+msgstr ""
+
+#: ../explanation/architecture.md:3
+msgid "Two views, in C4 terms: who uses the system, and what the pieces inside it are. Both are Mermaid fences, so GitHub and the documentation build render them with no build step. Why that is the choice, and what it costs, is recorded in [ADR-0004](../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md)."
+msgstr ""
+
+#: ../explanation/architecture.md:8
+msgid "Context"
+msgstr ""
+
+#: ../explanation/architecture.md:23
+msgid "Containers"
+msgstr ""
+
+#: ../explanation/architecture.md:41
+msgid "The entry point holds no state and does no work of its own: it decides which Tau to run, passes the bundled extension directory, and replaces its process with Tau. Everything this distribution adds arrives through the extension API, which is what makes upgrading a dependency bump rather than a rebase."
+msgstr ""
+
+#: ../explanation/architecture.md:46
+msgid "Related"
+msgstr ""
+
+#: ../explanation/architecture.md:48
+msgid "[Distribution, Not a Fork](distribution-not-a-fork.md) — the reasoning behind this shape."
+msgstr ""
+
+#: ../explanation/architecture.md:49
+msgid "[Release Process](release-process.md) — the tooling around the code, which these views leave out."
+msgstr ""
+
+#: ../explanation/architecture.md:50
+msgid "[ADR-0004](../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md) — why the diagrams are Mermaid fences."
+msgstr ""

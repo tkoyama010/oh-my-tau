@@ -6,5 +6,6 @@ Background and design reasoning.
 :maxdepth: 1
 
 distribution-not-a-fork
+architecture
 release-process
 ```

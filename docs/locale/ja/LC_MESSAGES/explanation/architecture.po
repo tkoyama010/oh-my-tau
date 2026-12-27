@@ -1,0 +1,76 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Tetsuo Koyama
+# This file is distributed under the same license as the oh-my-tau package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: oh-my-tau\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 15:51+0900\n"
+"PO-Revision-Date: 2026-12-27 15:00+0900\n"
+"Last-Translator: Tetsuo Koyama <contact@tetsuo-koyama.dev>\n"
+"Language: ja\n"
+"Language-Team: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../explanation/architecture.md:1
+msgid "Architecture"
+msgstr "アーキテクチャ"
+
+#: ../explanation/architecture.md:3
+msgid ""
+"Two views, in C4 terms: who uses the system, and what the pieces inside "
+"it are. Both are Mermaid fences, so GitHub and the documentation build "
+"render them with no build step. Why that is the choice, and what it "
+"costs, is recorded in [ADR-0004](../decisions/0004-use-structurizr-dsl-"
+"for-architecture-diagrams.md)."
+msgstr "C4 で言えば 2 つのビューです。誰がこのシステムを使い、その中身が何でできているか。どちらも Mermaid のフェンスなので、GitH"
+"ub もドキュメントビルドも追加の手順なしに描画します。なぜそう判断し、何を代償にしたかは [ADR-0004](../decisions/"
+"0004-use-structurizr-dsl-for-architecture-diagrams.md) に記録しています。"
+
+#: ../explanation/architecture.md:8
+msgid "Context"
+msgstr "コンテキスト"
+
+#: ../explanation/architecture.md:23
+msgid "Containers"
+msgstr "コンテナ"
+
+#: ../explanation/architecture.md:41
+msgid ""
+"The entry point holds no state and does no work of its own: it decides "
+"which Tau to run, passes the bundled extension directory, and replaces "
+"its process with Tau. Everything this distribution adds arrives through "
+"the extension API, which is what makes upgrading a dependency bump rather"
+" than a rebase."
+msgstr "エントリポイントは状態を持たず、自前の仕事もしません。どの Tau を実行するかを決め、同梱の拡張機能ディレクトリを渡し、自分のプロセスを "
+"Tau に置き換えるだけです。このディストリビューションが追加するものはすべて拡張 API を通じて提供され、それによってアップグレードがリ"
+"ベースではなく依存関係の更新で済みます。"
+
+#: ../explanation/architecture.md:46
+msgid "Related"
+msgstr "関連"
+
+#: ../explanation/architecture.md:48
+msgid ""
+"[Distribution, Not a Fork](distribution-not-a-fork.md) — the reasoning "
+"behind this shape."
+msgstr "[フォークではなくディストリビューション](distribution-not-a-fork.md) — この形にした理由。"
+
+#: ../explanation/architecture.md:49
+msgid ""
+"[Release Process](release-process.md) — the tooling around the code, "
+"which these views leave out."
+msgstr "[リリース手順](release-process.md) — この図が扱わない、コードの周辺のツール群。"
+
+#: ../explanation/architecture.md:50
+msgid ""
+"[ADR-0004](../decisions/0004-use-structurizr-dsl-for-architecture-"
+"diagrams.md) — why the diagrams are Mermaid fences."
+msgstr "[ADR-0004](../decisions/0004-use-structurizr-dsl-for-architecture-diag"
+"rams.md) — 図を Mermaid のフェンスにした理由。"
