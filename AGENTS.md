@@ -60,6 +60,12 @@ API (`tau_coding.extensions`) rather than by forking or patching Tau.
 - `main` is protected: pull requests only, no direct pushes.
 - Conventional Commits for commit messages and pull request titles.
 - Releases are created by Release Please. Never tag or publish by hand.
+- The release pull request arrives with its workflow runs in the
+  `action_required` state, because its head commit is pushed by a bot. Only the
+  maintainer can approve them, and the required checks cannot pass until then.
+  Do not try to attach those checks from another workflow: a check run produced
+  by a dispatched workflow is not associated with the pull request, so it does
+  not satisfy branch protection.
 
 ## Boundaries — never do these
 

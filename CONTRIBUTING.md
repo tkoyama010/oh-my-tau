@@ -109,6 +109,10 @@ Do not create tags or GitHub releases by hand.
 1. Merge changes into `main` with Conventional Commit messages.
 1. Release Please opens a pull request containing the version bump and the
    changelog entry.
+1. Approve the workflow runs on the release pull request if GitHub asks. Its
+   head commit is pushed by a bot, so the runs start in the `action_required`
+   state, and the required status checks on `main` cannot pass until they are
+   approved.
 1. Merge that pull request. The tag is created, and the same workflow publishes
    the package to PyPI with build provenance attestations.
 

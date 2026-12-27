@@ -12,6 +12,13 @@ on:
   # being created, so a dispatch only refreshes the pull request.
   workflow_dispatch:
 
+# The release pull request runs CI like any other pull request, but its head
+# commit is pushed by github-actions[bot], so GitHub marks those runs as
+# requiring approval before they start. Approving them in the Actions tab is
+# what lets the required status checks on main be satisfied; there is no way to
+# attach the checks from this workflow instead, because a check run produced by
+# a dispatched workflow is not associated with the pull request.
+
 permissions: {}
 
 jobs:
@@ -29,37 +36,6 @@ jobs:
         with:
           config-file: .github/release-please-config.json
           manifest-file: .github/.release-please-manifest.json
-
-  # A pull request opened with GITHUB_TOKEN does not start workflows, so the
-  # release pull request would report no checks, and the required checks on main
-  # would block it forever. `workflow_dispatch` is the documented exception to
-  # that rule: a dispatch made with GITHUB_TOKEN does start a run, and the checks
-  # it reports belong to the same commit the pull request points at.
-  check-release-pr:
-    needs: release-please
-    if: needs.release-please.outputs.release_created != 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      actions: write
-      contents: read
-      pull-requests: read
-    steps:
-      - name: Dispatch the test workflow on open release pull requests
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          branches=$(gh pr list --repo "${GITHUB_REPOSITORY}" \
-            --label "autorelease: pending" --state open \
-            --json headRefName --jq '.[].headRefName')
-          if [ -z "${branches}" ]; then
-            echo "no release pull request is open"
-            exit 0
-          fi
-          for branch in ${branches}; do
-            echo "dispatching Tests on ${branch}"
-            gh workflow run test.yml --repo "${GITHUB_REPOSITORY}" --ref "${branch}" \
-              || echo "::warning::could not dispatch Tests on ${branch}"
-          done
 
   publish:
     name: Upload release to PyPI
