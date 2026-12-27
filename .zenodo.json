@@ -1,0 +1,21 @@
+{
+  "title": "oh-my-tau: A batteries-included distribution for the Tau coding agent",
+  "description": "oh-my-tau is a distribution rather than a fork: it depends on Tau and adds a curated extension set, prompt guidelines, skills and a theme through Tau's extension API. Upgrading is a dependency bump instead of a rebase, and the upstream agent is left unmodified.",
+  "license": "MIT",
+  "upload_type": "software",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Koyama, Tetsuo",
+      "orcid": "0000-0001-9859-9565"
+    }
+  ],
+  "keywords": ["Python", "coding agent", "Tau", "CLI", "extensions"],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/huggingface/tau",
+      "relation": "is derived from",
+      "scheme": "url"
+    }
+  ]
+}
