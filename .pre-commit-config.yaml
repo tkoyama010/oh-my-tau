@@ -25,6 +25,8 @@ repos:
     hooks:
       - id: mdformat
         additional_dependencies: ['mdformat-toc==0.5.0']
+        # Preserve MADR's as-is formatting in ADR records (see docs/decisions/).
+        exclude: '^docs/decisions/.*\.md$'
 
   - repo: https://github.com/abravalheri/validate-pyproject
     rev: v0.27
@@ -69,6 +71,13 @@ repos:
     rev: v2.4.3
     hooks:
       - id: codespell
+
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: v0.25.0
+    hooks:
+      - id: markdownlint-cli2
+        # Lint only ADR records using MADR's .markdownlint.yml config.
+        files: '^docs/decisions/.*\.md$'
 
   - repo: https://github.com/tkoyama010/standard-readme-pre-commit
     rev: edcf5d5d60ddb7ad3edb0fbc6c2164fa35e9a8ee
