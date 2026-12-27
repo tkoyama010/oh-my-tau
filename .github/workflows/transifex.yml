@@ -35,6 +35,12 @@ jobs:
         run: pip install -e ".[docs]"
 
       - name: Generate .pot files
+        env:
+          # A fixed timestamp keeps the generated catalogs byte-identical when
+          # the documentation has not changed. Without it, Sphinx stamps
+          # POT-Creation-Date with the current time and this workflow opens a
+          # pull request whose only diff is that date.
+          SOURCE_DATE_EPOCH: "1700000000"
         run: cd docs && make gettext
 
       - name: Create pull request for updated .pot files
