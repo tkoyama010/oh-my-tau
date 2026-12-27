@@ -1,0 +1,86 @@
+name: Tests
+
+on:
+  push:
+    branches: [ main ]
+    tags:
+      - 'v*'  # Triggers on version tags like v1.0.0, v0.1.0, etc.
+  pull_request:
+    branches: [ main ]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Set up Python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+      with:
+        python-version: '3.13'
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+      with:
+        enable-cache: false
+
+    - name: Install dependencies
+      run: |
+        uv pip install --system tox tox-uv
+
+    - name: Run linting with tox
+      run: |
+        tox -e lint
+
+  test:
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    environment: codecov
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        # Only test Python versions inside the support window of requires-python.
+        python-version: ['3.12', '3.13', '3.14']
+
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+      with:
+        python-version: ${{ matrix.python-version }}
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+      with:
+        enable-cache: false
+
+    - name: Install dependencies
+      run: |
+        uv pip install --system tox tox-uv
+
+    - name: Run tests with tox
+      run: |
+        tox -e py$(echo ${{ matrix.python-version }} | tr -d '.')
+
+    - name: Upload coverage to Codecov
+      uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5  # v7.1.1
+      with:
+        token: ${{ secrets.CODECOV_TOKEN }}
+        files: ./coverage.xml
+        flags: py${{ matrix.python-version }}-${{ matrix.os }}
+        fail_ci_if_error: false
