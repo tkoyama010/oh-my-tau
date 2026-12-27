@@ -28,6 +28,12 @@ Thumbs.db
 htmlcov/
 coverage.xml
 
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+
 # tox
 .tox/
 
