@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: oh-my-tau \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:49+0900\n"
+"POT-Creation-Date: 2026-12-27 15:02+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -46,4 +46,8 @@ msgstr ""
 
 #: ../decisions/index.md:18
 msgid "[0003](0003-use-the-pi-coding-agent-from-github-actions.md) — Use the Pi Coding Agent from GitHub Actions"
+msgstr ""
+
+#: ../decisions/index.md:19
+msgid "[0004](0004-use-structurizr-dsl-for-architecture-diagrams.md) — Keep Architecture Diagrams as Mermaid C4 Fences"
 msgstr ""

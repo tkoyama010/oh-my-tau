@@ -21,9 +21,11 @@ msgstr ""
 
 
 
+
 #: ../api/index.md:1
 msgid "API Reference"
 msgstr "API リファレンス"
+
 
 
 
@@ -33,6 +35,7 @@ msgid ""
 "The Python API is small: one module, `oh_my_tau.cli`, plus the bundled "
 "extensions."
 msgstr "Python API は小さく、1 つのモジュール `oh_my_tau.cli` と同梱の拡張機能だけです。"
+
 
 
 

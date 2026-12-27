@@ -16,6 +16,7 @@ worked example.
 - [0001](0001-ship-as-a-distribution-not-a-fork.md) — Ship as a Distribution over Tau, Not a Fork
 - [0002](0002-automate-releases-with-release-please.md) — Automate Releases with Release Please
 - [0003](0003-use-the-pi-coding-agent-from-github-actions.md) — Use the Pi Coding Agent from GitHub Actions
+- [0004](0004-use-structurizr-dsl-for-architecture-diagrams.md) — Keep Architecture Diagrams as Mermaid C4 Fences
 
 ```{toctree}
 :maxdepth: 1
@@ -25,4 +26,5 @@ worked example.
 0001-ship-as-a-distribution-not-a-fork
 0002-automate-releases-with-release-please
 0003-use-the-pi-coding-agent-from-github-actions
+0004-use-structurizr-dsl-for-architecture-diagrams
 ```

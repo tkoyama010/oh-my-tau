@@ -19,9 +19,11 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 
+
 #: ../index.md:51
 msgid "Installation"
 msgstr "インストール"
+
 
 
 #: ../index.md:51
@@ -29,9 +31,11 @@ msgid "Getting Started"
 msgstr "はじめに"
 
 
+
 #: ../index.md:59
 msgid "Contents"
 msgstr "目次"
+
 
 
 #: ../../README.md:1
@@ -69,6 +73,7 @@ msgid ""
 "agent."
 msgstr "小さく読めるコーディングエージェント [Tau](https://github.com/huggingface/tau) のための、全部入り"
 "ディストリビューション。"
+
 
 
 #: ../../README.md:10
@@ -126,6 +131,7 @@ msgid "Install"
 msgstr "インストール"
 
 
+
 #: ../../README.md:38
 msgid ""
 "Tau is installed as a dependency, and that installed copy is the one that"
@@ -136,6 +142,7 @@ msgstr ""
 #: ../../README.md:42
 msgid "Usage"
 msgstr "使い方"
+
 
 
 #: ../../README.md:48
@@ -149,9 +156,11 @@ msgid "To check which distribution is loaded, run `/omt` inside a session."
 msgstr "どのディストリビューションが読み込まれているかは、セッション内で `/omt` を実行すると確認できます。"
 
 
+
 #: ../../README.md:58
 msgid "Not a fork"
 msgstr "フォークではない"
+
 
 
 #: ../../README.md:60
@@ -189,6 +198,7 @@ msgid "Layout"
 msgstr "構成"
 
 
+
 #: ../../README.md:85
 msgid ""
 "Bundled extensions are loaded with `tau --extension <dir>`, the same "
@@ -201,6 +211,7 @@ msgid "Development"
 msgstr "開発"
 
 
+
 #: ../../README.md:97
 msgid ""
 "See [CONTRIBUTING.md](CONTRIBUTING.md) for the full setup and the review "
@@ -210,6 +221,7 @@ msgstr ""
 #: ../../README.md:99
 msgid "Naming"
 msgstr "名前"
+
 
 
 #: ../../README.md:101
@@ -224,6 +236,7 @@ msgid "Contributing"
 msgstr "コントリビュート"
 
 
+
 #: ../../README.md:107
 msgid ""
 "Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md)"
@@ -235,12 +248,14 @@ msgid "`main` is protected: every change lands through a pull request."
 msgstr "`main` は保護されています。すべての変更はプルリクエスト経由で取り込まれます。"
 
 
+
 #: ../../README.md:111
 msgid ""
 "Commit messages and pull request titles follow [Conventional "
 "Commits](https://www.conventionalcommits.org/)."
 msgstr "コミットメッセージとプルリクエストのタイトルは [Conventional Commits](https://www.conventiona"
 "lcommits.org/) に従います。"
+
 
 
 #: ../../README.md:113
@@ -250,9 +265,11 @@ msgid ""
 msgstr "リリースは Release Please で自動化されています。タグを手で作成することはありません。"
 
 
+
 #: ../../README.md:115
 msgid "License"
 msgstr "ライセンス"
+
 
 
 #: ../../README.md:117
@@ -264,9 +281,11 @@ msgid "How-To Guides"
 msgstr "ハウツーガイド"
 
 
+
 #: ../index.md:14
 msgid "Focused guides for common tasks."
 msgstr "よくある作業のための簡潔なガイド。"
+
 
 
 #: ../index.md:17
@@ -274,9 +293,11 @@ msgid "Explanation"
 msgstr "解説"
 
 
+
 #: ../index.md:22
 msgid "Why this project is shaped the way it is."
 msgstr "このプロジェクトがこの形になっている理由。"
+
 
 
 #: ../index.md:25
@@ -284,9 +305,11 @@ msgid "Reference"
 msgstr "リファレンス"
 
 
+
 #: ../index.md:30
 msgid "No fuss facts."
 msgstr "簡潔な事実。"
+
 
 
 #: ../index.md:33
@@ -294,9 +317,11 @@ msgid "Decisions"
 msgstr "決定記録"
 
 
+
 #: ../index.md:38
 msgid "Architecture decision records."
 msgstr "アーキテクチャ決定記録。"
+
 
 
 #: ../index.md:45
@@ -304,9 +329,11 @@ msgid "Links"
 msgstr "リンク"
 
 
+
 #: ../index.md:47
 msgid "[GitHub Repository](https://github.com/tkoyama010/oh-my-tau)"
 msgstr "[GitHub リポジトリ](https://github.com/tkoyama010/oh-my-tau)"
+
 
 
 #: ../index.md:48
@@ -314,8 +341,7 @@ msgid "[Issue Tracker](https://github.com/tkoyama010/oh-my-tau/issues)"
 msgstr "[イシュートラッカー](https://github.com/tkoyama010/oh-my-tau/issues)"
 
 
+
 #: ../index.md:49
 msgid "[PyPI](https://pypi.org/project/oh-my-tau/)"
 msgstr "[PyPI](https://pypi.org/project/oh-my-tau/)"
-
-

@@ -21,6 +21,7 @@ msgstr ""
 
 
 
+
 #: ../decisions/0002-automate-releases-with-release-please.md:9
 msgid "Automate Releases with Release Please"
 msgstr ""

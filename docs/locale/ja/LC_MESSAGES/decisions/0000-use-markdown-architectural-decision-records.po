@@ -21,6 +21,7 @@ msgstr ""
 
 
 
+
 #: ../decisions/0000-use-markdown-architectural-decision-records.md:9
 msgid "Use Markdown Architectural Decision Records"
 msgstr ""

@@ -21,9 +21,11 @@ msgstr ""
 
 
 
+
 #: ../explanation/release-process.md:1
 msgid "Release Process"
 msgstr "リリース手順"
+
 
 
 
@@ -39,9 +41,11 @@ msgstr "リリースは、`main` に入る Conventional Commits 形式のコミ�
 
 
 
+
 #: ../explanation/release-process.md:6
 msgid "The flow"
 msgstr "流れ"
+
 
 
 
@@ -53,11 +57,13 @@ msgstr "変更は Conventional Commits 形式のコミットメッセージで `
 
 
 
+
 #: ../explanation/release-process.md:9
 msgid ""
 "Release Please opens a pull request containing the version bump and the "
 "changelog entry."
 msgstr "Release Please が、バージョン更新と changelog の項目を含むプルリクエストを作成します。"
+
 
 
 
@@ -74,11 +80,13 @@ msgstr "メンテナがそのプルリクエストのワークフロー実行を
 
 
 
+
 #: ../explanation/release-process.md:15
 msgid ""
 "Merging the pull request creates the tag and the GitHub release, and the "
 "same workflow publishes to PyPI."
 msgstr "プルリクエストをマージするとタグと GitHub リリースが作成され、同じワークフローが PyPI に公開します。"
+
 
 
 
@@ -94,9 +102,11 @@ msgstr "リリースジョブと公開ジョブは 1 つのワークフローに
 
 
 
+
 #: ../explanation/release-process.md:22
 msgid "Why the publishing workflow is still called `publish.yml`"
 msgstr "公開ワークフローのファイル名が今も `publish.yml` である理由"
+
 
 
 
@@ -112,9 +122,11 @@ msgstr "ワークフローのファイル名は、リポジトリ名・環境名
 
 
 
+
 #: ../explanation/release-process.md:28
 msgid "Publishing"
 msgstr "公開"
+
 
 
 
@@ -130,6 +142,7 @@ msgstr "パッケージは OIDC trusted publishing で PyPI に送られます�
 
 
 
+
 #: ../explanation/release-process.md:34
 msgid ""
 "The reasoning behind all of this is recorded in "
@@ -140,9 +153,11 @@ msgstr "この一連の理由は [ADR-0002](../decisions/0002-automate-releases-
 
 
 
+
 #: ../explanation/release-process.md:37
 msgid "Version numbers"
 msgstr "バージョン番号"
+
 
 
 
