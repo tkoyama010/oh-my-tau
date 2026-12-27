@@ -107,9 +107,9 @@ Releases are automated with [Release Please](https://github.com/googleapis/relea
 Do not create tags or GitHub releases by hand.
 
 1. Merge changes into `main` with Conventional Commit messages.
-2. Release Please opens a pull request containing the version bump and the
+1. Release Please opens a pull request containing the version bump and the
    changelog entry.
-3. Merge that pull request. The tag is created, and the same workflow publishes
+1. Merge that pull request. The tag is created, and the same workflow publishes
    the package to PyPI with build provenance attestations.
 
 ## Reporting Issues

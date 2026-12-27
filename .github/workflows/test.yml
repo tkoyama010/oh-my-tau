@@ -4,7 +4,8 @@ on:
   push:
     branches: [ main ]
     tags:
-      - 'v*'  # Triggers on version tags like v1.0.0, v0.1.0, etc.
+      - 'v*'
+      - 'oh-my-tau-v*'  # Release Please tags are component prefixed.
   pull_request:
     branches: [ main ]
 
