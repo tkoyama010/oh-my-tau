@@ -9,10 +9,7 @@ from pathlib import Path
 BUNDLED_EXTENSIONS = Path(__file__).parent / "extensions"
 
 
-def build_argv(
-    argv: list[str],
-    extension_dir: Path = BUNDLED_EXTENSIONS,
-) -> list[str]:
+def build_argv(argv: list[str], extension_dir: Path | None = None) -> list[str]:
     """Return the Tau command line that loads the bundled extensions.
 
     >>> build_argv(["--print", "hi"], Path("/nonexistent"))
@@ -20,9 +17,10 @@ def build_argv(
     >>> build_argv(["hi"], BUNDLED_EXTENSIONS)[:2]
     ['tau', '--extension']
     """
-    if not extension_dir.is_dir():
+    directory = BUNDLED_EXTENSIONS if extension_dir is None else extension_dir
+    if not directory.is_dir():
         return ["tau", *argv]
-    return ["tau", "--extension", str(extension_dir), *argv]
+    return ["tau", "--extension", str(directory), *argv]
 
 
 def prefer_bundled_tau(environment: dict[str, str] | None = None) -> None:
