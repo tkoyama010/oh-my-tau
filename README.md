@@ -81,6 +81,7 @@ core, or the provider runtime itself.
 src/oh_my_tau/cli.py                       entry point: execs tau with --extension
 src/oh_my_tau/extensions/omt/              bundled extension: the /omt command
 src/oh_my_tau/extensions/rtk/              bundled extension: bash rewrites via rtk
+src/oh_my_tau/extensions/web_access/       bundled extension: web_search, web_fetch
 ```
 
 The extensions are loaded with `tau --extension`, so they are ordinary Tau
