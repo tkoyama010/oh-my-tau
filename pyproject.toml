@@ -4,7 +4,7 @@ requires = [ "hatchling" ]
 
 [project]
 name = "oh-my-tau"
-version = "0.1.1"
+version = "0.2.0"
 description = "Batteries-included distribution for Tau, the small readable coding agent."
 readme = "README.md"
 keywords = [ "agent", "cli", "coding-agent", "tau" ]
