@@ -21,9 +21,11 @@ msgstr ""
 
 
 
+
 #: ../cli/index.md:1
 msgid "CLI"
 msgstr "CLI"
+
 
 
 
@@ -35,9 +37,11 @@ msgstr "パッケージをインストールすると、コンソールスクリ
 
 
 
+
 #: ../cli/index.md:9 ../cli/index.md:24
 msgid "What it does"
 msgstr "動作"
+
 
 
 
@@ -51,9 +55,11 @@ msgstr "このスクリプトは、このディストリビューションに同
 
 
 
+
 #: ../cli/index.md:20
 msgid "`oh-my-tau --help` prints Tau's own help, because Tau is what runs."
 msgstr "`oh-my-tau --help` は Tau 自身のヘルプを表示します。実際に実行されるのは Tau だからです。"
+
 
 
 
@@ -65,6 +71,7 @@ msgstr "同梱の拡張機能"
 
 
 
+
 #: ../cli/index.md:24
 msgid "Command"
 msgstr "コマンド"
@@ -72,9 +79,11 @@ msgstr "コマンド"
 
 
 
+
 #: ../cli/index.md:24
 msgid "Extension"
 msgstr "拡張機能"
+
 
 
 
@@ -94,9 +103,11 @@ msgstr "`oh-my-tau` と Tau のバージョンを表示します"
 
 
 
+
 #: ../cli/index.md:28
 msgid "Environment"
 msgstr "環境変数"
+
 
 
 
@@ -108,9 +119,11 @@ msgstr "変数"
 
 
 
+
 #: ../cli/index.md:30
 msgid "Effect"
 msgstr "効果"
+
 
 
 
@@ -126,6 +139,7 @@ msgstr "Tau がセッション、認証情報、状態を保存する場所 (既
 
 
 
+
 #: ../cli/index.md:33
 msgid "`TAU_DISABLED_EXTENSIONS`"
 msgstr ""
@@ -133,6 +147,7 @@ msgstr ""
 #: ../cli/index.md:33
 msgid "Extensions to skip for one run"
 msgstr "1 回の実行でスキップする拡張機能"
+
 
 
 
@@ -146,6 +161,7 @@ msgid ""
 "`oh-my-tau` puts its own environment first, so the Tau it was tested with"
 " runs"
 msgstr "`oh-my-tau` は自身の環境を先頭に置くため、テスト済みの Tau が実行されます"
+
 
 
 
