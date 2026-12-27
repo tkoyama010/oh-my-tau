@@ -1,0 +1,216 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Tetsuo Koyama
+# This file is distributed under the same license as the oh-my-tau package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: oh-my-tau\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 14:49+0900\n"
+"PO-Revision-Date: 2026-12-27 15:00+0900\n"
+"Last-Translator: Tetsuo Koyama <contact@tetsuo-koyama.dev>\n"
+"Language: ja\n"
+"Language-Team: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+
+
+
+#: ../howtos/add-an-extension.md:1
+msgid "Add an Extension"
+msgstr "拡張機能を追加する"
+
+
+
+
+#: ../howtos/add-an-extension.md:3
+msgid ""
+"Bundled extensions live in `src/oh_my_tau/extensions/`, one directory per"
+" extension, and are loaded with `tau --extension <dir>`."
+msgstr "同梱の拡張機能は `src/oh_my_tau/extensions/` に 1 拡張機能 1 ディレクトリで置き、`tau --exten"
+"sion <dir>` で読み込みます。"
+
+
+
+
+#: ../howtos/add-an-extension.md:6
+msgid "Write the extension"
+msgstr "拡張機能を書く"
+
+
+
+
+#: ../howtos/add-an-extension.md:8
+msgid ""
+"An extension is a Python file that defines `setup(tau)`. Tau hands it the"
+" extension API, and everything the extension offers is registered through"
+" it:"
+msgstr "拡張機能は `setup(tau)` を定義した Python ファイルです。Tau が拡張 API を渡し、拡張機能が提供するものはすべて"
+"それを通じて登録します:"
+
+
+
+
+#: ../howtos/add-an-extension.md:31
+msgid ""
+"Save it as `src/oh_my_tau/extensions/example/extension.py`. The directory"
+" name becomes the extension name in `/extensions`."
+msgstr "`src/oh_my_tau/extensions/example/extension.py` として保存します。ディレクトリ名が `/ex"
+"tensions` での拡張機能名になります。"
+
+
+
+
+#: ../howtos/add-an-extension.md:34
+msgid "What the API offers"
+msgstr "API でできること"
+
+
+
+
+#: ../howtos/add-an-extension.md:36
+msgid "The same API Tau documents for any extension:"
+msgstr "Tau がどの拡張機能にも用意している API です:"
+
+
+
+
+#: ../howtos/add-an-extension.md:38
+msgid "What you want"
+msgstr "やりたいこと"
+
+
+
+
+#: ../howtos/add-an-extension.md:38
+msgid "Where it goes"
+msgstr "使う場所"
+
+
+
+
+#: ../howtos/add-an-extension.md:40
+msgid "A tool the model can call"
+msgstr "モデルが呼べるツール"
+
+
+
+
+#: ../howtos/add-an-extension.md:40
+msgid "`tau.register_tool(...)`"
+msgstr ""
+
+#: ../howtos/add-an-extension.md:41
+msgid "A slash command"
+msgstr "スラッシュコマンド"
+
+
+
+
+#: ../howtos/add-an-extension.md:41
+msgid "`tau.register_command(...)`"
+msgstr ""
+
+#: ../howtos/add-an-extension.md:42
+msgid "A permission gate or audit hook"
+msgstr "権限ゲートや監査フック"
+
+
+
+
+#: ../howtos/add-an-extension.md:42
+msgid "`tau.on(\"tool_call\", ...)`"
+msgstr ""
+
+#: ../howtos/add-an-extension.md:43
+msgid "Always-on context for the model"
+msgstr "モデルに常時与える文脈"
+
+
+
+
+#: ../howtos/add-an-extension.md:43
+msgid "`tau.add_prompt_section(...)`, `tau.add_prompt_guideline(...)`"
+msgstr ""
+
+#: ../howtos/add-an-extension.md:44
+msgid "A replacement for a built-in tool"
+msgstr "組み込みツールの置き換え"
+
+
+
+
+#: ../howtos/add-an-extension.md:44
+#, python-brace-format
+msgid "register the new tool, then `tau.set_disabled_tools({\"edit\"})`"
+msgstr ""
+
+#: ../howtos/add-an-extension.md:45
+msgid "A model provider"
+msgstr "モデルプロバイダ"
+
+
+
+
+#: ../howtos/add-an-extension.md:45
+msgid "`tau.register_provider(...)`, `tau.register_local_backend(...)`"
+msgstr ""
+
+#: ../howtos/add-an-extension.md:46
+msgid "A command in headless mode"
+msgstr "ヘッドレスモードのコマンド"
+
+
+
+
+#: ../howtos/add-an-extension.md:46
+msgid "`tau.register_rpc_command(...)`"
+msgstr ""
+
+#: ../howtos/add-an-extension.md:48
+msgid ""
+"See the [Tau extension guide](https://twotimespi.dev/guides/extensions/) "
+"for the full surface."
+msgstr "API の全体像は [Tau の拡張ガイド](https://twotimespi.dev/guides/extensions/) を参照し"
+"てください。"
+
+
+
+
+#: ../howtos/add-an-extension.md:51
+msgid "Test it"
+msgstr "テストする"
+
+
+
+
+#: ../howtos/add-an-extension.md:57
+msgid ""
+"The bundled `/omt` extension and its tests are the smallest worked "
+"example: `src/oh_my_tau/extensions/omt/extension.py` and "
+"`tests/test_extension.py`."
+msgstr "同梱の `/omt` 拡張機能とそのテストが最小の実例です: `src/oh_my_tau/extensions/omt/extension"
+".py` と `tests/test_extension.py`。"
+
+
+
+
+#: ../howtos/add-an-extension.md:60
+msgid "Ship it"
+msgstr "配布する"
+
+
+
+
+#: ../howtos/add-an-extension.md:62
+msgid ""
+"Bundled extensions ship inside the wheel, because the whole "
+"`src/oh_my_tau/extensions/` tree is part of the package. Nothing extra is"
+" needed to publish one."
+msgstr "`src/oh_my_tau/extensions/` ツリー全体がパッケージの一部であるため、同梱の拡張機能は wheel に入って配布さ"
+"れます。公開に追加の作業は不要です。"

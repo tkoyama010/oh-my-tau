@@ -1,0 +1,49 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Tetsuo Koyama
+# This file is distributed under the same license as the oh-my-tau package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: oh-my-tau \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 14:49+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../howtos/install.md:1
+msgid "Install"
+msgstr ""
+
+#: ../howtos/install.md:3
+msgid "`oh-my-tau` is installed with [uv](https://docs.astral.sh/uv/), which also installs the Tau version it was tested against:"
+msgstr ""
+
+#: ../howtos/install.md:10
+msgid "Tau itself is a dependency, and the copy installed next to this package is the one that runs. Provider credentials and sessions stay in Tau's own home (`~/.tau`), so a Tau you already configured keeps working."
+msgstr ""
+
+#: ../howtos/install.md:14
+msgid "To upgrade later:"
+msgstr ""
+
+#: ../howtos/install.md:20
+msgid "Run"
+msgstr ""
+
+#: ../howtos/install.md:22
+msgid "Start a session:"
+msgstr ""
+
+#: ../howtos/install.md:28
+msgid "Every Tau flag and subcommand passes through unchanged, so anything you already do with `tau` works with `oh-my-tau`:"
+msgstr ""
+
+#: ../howtos/install.md:36
+msgid "Inside a session, `/omt` reports which distribution is running."
+msgstr ""

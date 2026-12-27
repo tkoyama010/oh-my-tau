@@ -1,0 +1,245 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Tetsuo Koyama
+# This file is distributed under the same license as the oh-my-tau package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: oh-my-tau \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 14:52+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../index.md:51
+msgid "Installation"
+msgstr ""
+
+#: ../index.md:51
+msgid "Getting Started"
+msgstr ""
+
+#: ../index.md:59
+msgid "Contents"
+msgstr ""
+
+#: ../../README.md:1
+msgid "oh-my-tau"
+msgstr ""
+
+#: ../../README.md:3
+msgid "[![Documentation Status](https://readthedocs.org/projects/oh-my-tau/badge/?version=latest)](https://oh-my-tau.readthedocs.io/en/latest/?badge=latest) [![PyPI](https://img.shields.io/pypi/v/oh-my-tau)](https://pypi.org/project/oh-my-tau/) [![standard-readme compliant](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg)](https://github.com/RichardLitt/standard-readme)"
+msgstr ""
+
+#: ../../README.md:3
+msgid "Documentation Status"
+msgstr ""
+
+#: ../../README.md:3
+msgid "PyPI"
+msgstr ""
+
+#: ../../README.md:3
+msgid "standard-readme compliant"
+msgstr ""
+
+#: ../../README.md:7
+msgid "A batteries-included distribution for [Tau](https://github.com/huggingface/tau), the small, readable coding agent."
+msgstr ""
+
+#: ../../README.md:10
+msgid "Tau ships a minimal core and an extension API. `oh-my-tau` keeps that core untouched and adds the things you would otherwise assemble by hand: a curated extension set, prompt guidelines, skills, and a theme, all installed in one step. It is deliberately a distribution rather than a fork, so upgrading is a dependency bump instead of a rebase."
+msgstr ""
+
+#: ../../README.md:16
+msgid "Table of Contents"
+msgstr ""
+
+#: ../../README.md:20
+msgid "[Table of Contents](#table-of-contents)"
+msgstr ""
+
+#: ../../README.md:21
+msgid "[Install](#install)"
+msgstr ""
+
+#: ../../README.md:22
+msgid "[Usage](#usage)"
+msgstr ""
+
+#: ../../README.md:23
+msgid "[Not a fork](#not-a-fork)"
+msgstr ""
+
+#: ../../README.md:24
+msgid "[Layout](#layout)"
+msgstr ""
+
+#: ../../README.md:25
+msgid "[Development](#development)"
+msgstr ""
+
+#: ../../README.md:26
+msgid "[Naming](#naming)"
+msgstr ""
+
+#: ../../README.md:27
+msgid "[Contributing](#contributing)"
+msgstr ""
+
+#: ../../README.md:28
+msgid "[License](#license)"
+msgstr ""
+
+#: ../../README.md:32
+msgid "Install"
+msgstr ""
+
+#: ../../README.md:38
+msgid "Tau is installed as a dependency, and that installed copy is the one that runs. Provider credentials and sessions live in Tau's own home (`~/.tau`), so a Tau you already have keeps working."
+msgstr ""
+
+#: ../../README.md:42
+msgid "Usage"
+msgstr ""
+
+#: ../../README.md:48
+msgid "The command runs Tau with this distribution's bundled extensions loaded. Every Tau flag and subcommand passes through unchanged:"
+msgstr ""
+
+#: ../../README.md:56
+msgid "To check which distribution is loaded, run `/omt` inside a session."
+msgstr ""
+
+#: ../../README.md:58
+msgid "Not a fork"
+msgstr ""
+
+#: ../../README.md:60
+msgid "`oh-my-tau` is a distribution, not a fork. Tau is a dependency:"
+msgstr ""
+
+#: ../../README.md:66
+msgid "Tau's extension API already covers most of what a batteries-included agent needs — tools, slash commands, lifecycle hooks, permission gates, system-prompt sections, providers, RPC commands, and custom message renderers. Building on that API instead of forking means:"
+msgstr ""
+
+#: ../../README.md:71
+msgid "upgrades are a dependency bump, not a rebase;"
+msgstr ""
+
+#: ../../README.md:72
+msgid "Tau's test suite keeps guarding the code we build on;"
+msgstr ""
+
+#: ../../README.md:73
+msgid "nothing in the core diverges from upstream."
+msgstr ""
+
+#: ../../README.md:75
+msgid "A fork is only justified when a change has to live in the agent loop, the TUI core, or the provider runtime itself."
+msgstr ""
+
+#: ../../README.md:78
+msgid "Layout"
+msgstr ""
+
+#: ../../README.md:85
+msgid "Bundled extensions are loaded with `tau --extension <dir>`, the same mechanism any other Tau extension uses. Nothing is patched or monkey-patched."
+msgstr ""
+
+#: ../../README.md:88
+msgid "Development"
+msgstr ""
+
+#: ../../README.md:97
+msgid "See [CONTRIBUTING.md](CONTRIBUTING.md) for the full setup and the review gates."
+msgstr ""
+
+#: ../../README.md:99
+msgid "Naming"
+msgstr ""
+
+#: ../../README.md:101
+msgid "The console script is `oh-my-tau`. The shorter `omt` is deliberately not used: it is the release binary of an unrelated project that happens to share the name."
+msgstr ""
+
+#: ../../README.md:105
+msgid "Contributing"
+msgstr ""
+
+#: ../../README.md:107
+msgid "Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md) first."
+msgstr ""
+
+#: ../../README.md:110
+msgid "`main` is protected: every change lands through a pull request."
+msgstr ""
+
+#: ../../README.md:111
+msgid "Commit messages and pull request titles follow [Conventional Commits](https://www.conventionalcommits.org/)."
+msgstr ""
+
+#: ../../README.md:113
+msgid "Releases are automated with Release Please; tags are never created by hand."
+msgstr ""
+
+#: ../../README.md:115
+msgid "License"
+msgstr ""
+
+#: ../../README.md:117
+msgid "MIT"
+msgstr ""
+
+#: ../index.md:9
+msgid "How-To Guides"
+msgstr ""
+
+#: ../index.md:14
+msgid "Focused guides for common tasks."
+msgstr ""
+
+#: ../index.md:17
+msgid "Explanation"
+msgstr ""
+
+#: ../index.md:22
+msgid "Why this project is shaped the way it is."
+msgstr ""
+
+#: ../index.md:25
+msgid "Reference"
+msgstr ""
+
+#: ../index.md:30
+msgid "No fuss facts."
+msgstr ""
+
+#: ../index.md:33
+msgid "Decisions"
+msgstr ""
+
+#: ../index.md:38
+msgid "Architecture decision records."
+msgstr ""
+
+#: ../index.md:45
+msgid "Links"
+msgstr ""
+
+#: ../index.md:47
+msgid "[GitHub Repository](https://github.com/tkoyama010/oh-my-tau)"
+msgstr ""
+
+#: ../index.md:48
+msgid "[Issue Tracker](https://github.com/tkoyama010/oh-my-tau/issues)"
+msgstr ""
+
+#: ../index.md:49
+msgid "[PyPI](https://pypi.org/project/oh-my-tau/)"
+msgstr ""

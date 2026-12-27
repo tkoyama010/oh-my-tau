@@ -1,0 +1,77 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Tetsuo Koyama
+# This file is distributed under the same license as the oh-my-tau package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: oh-my-tau \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 14:49+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../explanation/release-process.md:1
+msgid "Release Process"
+msgstr ""
+
+#: ../explanation/release-process.md:3
+msgid "Releases are produced by [Release Please](https://github.com/googleapis/release-please) from the Conventional Commit messages that land on `main`."
+msgstr ""
+
+#: ../explanation/release-process.md:6
+msgid "The flow"
+msgstr ""
+
+#: ../explanation/release-process.md:8
+msgid "A change is merged into `main` with a Conventional Commit message."
+msgstr ""
+
+#: ../explanation/release-process.md:9
+msgid "Release Please opens a pull request containing the version bump and the changelog entry."
+msgstr ""
+
+#: ../explanation/release-process.md:11
+msgid "The maintainer approves the workflow runs on that pull request. Its head commit is pushed by a bot, so GitHub starts the runs in the `action_required` state, and the required status checks on `main` cannot pass until they are approved."
+msgstr ""
+
+#: ../explanation/release-process.md:15
+msgid "Merging the pull request creates the tag and the GitHub release, and the same workflow publishes to PyPI."
+msgstr ""
+
+#: ../explanation/release-process.md:18
+msgid "The release job and the publish job live in one workflow, so no personal access token is needed to chain them: a release created with `GITHUB_TOKEN` does not trigger other workflows."
+msgstr ""
+
+#: ../explanation/release-process.md:22
+msgid "Why the publishing workflow is still called `publish.yml`"
+msgstr ""
+
+#: ../explanation/release-process.md:24
+msgid "The workflow filename is part of the trusted publisher identity registered on PyPI, next to the repository and the environment name. Renaming the file would break publishing until PyPI is updated to match."
+msgstr ""
+
+#: ../explanation/release-process.md:28
+msgid "Publishing"
+msgstr ""
+
+#: ../explanation/release-process.md:30
+msgid "The package goes to PyPI through OIDC trusted publishing, with Sigstore build provenance attestations, from an ephemeral runner with minimal permissions. No API token is stored in the repository."
+msgstr ""
+
+#: ../explanation/release-process.md:34
+msgid "The reasoning behind all of this is recorded in [ADR-0002](../decisions/0002-automate-releases-with-release-please.md)."
+msgstr ""
+
+#: ../explanation/release-process.md:37
+msgid "Version numbers"
+msgstr ""
+
+#: ../explanation/release-process.md:39
+msgid "Versions follow Conventional Commits: `feat` is a minor release, `fix` is a patch, and a `!` after the type marks a breaking change. Tags are component prefixed, for example `oh-my-tau-v0.2.0`."
+msgstr ""

@@ -1,0 +1,102 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Tetsuo Koyama
+# This file is distributed under the same license as the oh-my-tau package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: oh-my-tau \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 14:49+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../cli/index.md:1
+msgid "CLI"
+msgstr ""
+
+#: ../cli/index.md:3
+msgid "Installing the package provides one console script, `oh-my-tau`:"
+msgstr ""
+
+#: ../cli/index.md:9
+#: ../cli/index.md:24
+msgid "What it does"
+msgstr ""
+
+#: ../cli/index.md:11
+msgid "The script runs Tau with this distribution's bundled extension directory, and passes every argument through untouched:"
+msgstr ""
+
+#: ../cli/index.md:20
+msgid "`oh-my-tau --help` prints Tau's own help, because Tau is what runs."
+msgstr ""
+
+#: ../cli/index.md:22
+msgid "Bundled extensions"
+msgstr ""
+
+#: ../cli/index.md:24
+msgid "Command"
+msgstr ""
+
+#: ../cli/index.md:24
+msgid "Extension"
+msgstr ""
+
+#: ../cli/index.md:26
+msgid "`/omt`"
+msgstr ""
+
+#: ../cli/index.md:26
+msgid "`omt`"
+msgstr ""
+
+#: ../cli/index.md:26
+msgid "Reports the `oh-my-tau` and Tau versions"
+msgstr ""
+
+#: ../cli/index.md:28
+msgid "Environment"
+msgstr ""
+
+#: ../cli/index.md:30
+msgid "Variable"
+msgstr ""
+
+#: ../cli/index.md:30
+msgid "Effect"
+msgstr ""
+
+#: ../cli/index.md:32
+msgid "`TAU_HOME`"
+msgstr ""
+
+#: ../cli/index.md:32
+msgid "Where Tau keeps sessions, credentials and state (default `~/.tau`)"
+msgstr ""
+
+#: ../cli/index.md:33
+msgid "`TAU_DISABLED_EXTENSIONS`"
+msgstr ""
+
+#: ../cli/index.md:33
+msgid "Extensions to skip for one run"
+msgstr ""
+
+#: ../cli/index.md:34
+msgid "`PATH`"
+msgstr ""
+
+#: ../cli/index.md:34
+msgid "`oh-my-tau` puts its own environment first, so the Tau it was tested with runs"
+msgstr ""
+
+#: ../cli/index.md:36
+msgid "See the [Tau CLI reference](https://twotimespi.dev/reference/cli/) for the arguments themselves."
+msgstr ""
