@@ -18,10 +18,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-
-
-
-
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:9
 msgid "Ship as a Distribution over Tau, Not a Fork"
 msgstr ""

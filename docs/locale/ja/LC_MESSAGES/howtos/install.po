@@ -18,17 +18,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-
-
-
-
 #: ../howtos/install.md:1
 msgid "Install"
 msgstr "インストール"
-
-
-
-
 
 #: ../howtos/install.md:3
 msgid ""
@@ -36,10 +28,6 @@ msgid ""
 "also installs the Tau version it was tested against:"
 msgstr "`oh-my-tau` は [uv](https://docs.astral.sh/uv/) でインストールします。テスト済みの Tau の"
 "バージョンも同時にインストールされます:"
-
-
-
-
 
 #: ../howtos/install.md:10
 msgid ""
@@ -49,33 +37,17 @@ msgid ""
 msgstr "Tau 自体が依存関係であり、このパッケージの隣にインストールされたコピーが実行されます。プロバイダの認証情報とセッションは Tau 自身の"
 "ホーム (`~/.tau`) に残るため、すでに設定済みの Tau はそのまま動作します。"
 
-
-
-
-
 #: ../howtos/install.md:14
 msgid "To upgrade later:"
 msgstr "後でアップグレードするには:"
-
-
-
-
 
 #: ../howtos/install.md:20
 msgid "Run"
 msgstr "実行"
 
-
-
-
-
 #: ../howtos/install.md:22
 msgid "Start a session:"
 msgstr "セッションを開始します:"
-
-
-
-
 
 #: ../howtos/install.md:28
 msgid ""
@@ -83,10 +55,6 @@ msgid ""
 "already do with `tau` works with `oh-my-tau`:"
 msgstr "Tau のすべてのフラグとサブコマンドはそのまま渡されるため、`tau` で行っている操作は `oh-my-tau` でもそのまま動作します"
 ":"
-
-
-
-
 
 #: ../howtos/install.md:36
 msgid "Inside a session, `/omt` reports which distribution is running."

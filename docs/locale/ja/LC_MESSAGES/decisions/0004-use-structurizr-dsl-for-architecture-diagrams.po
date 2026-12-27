@@ -525,4 +525,3 @@ msgid ""
 "[ADR-0000](0000-use-markdown-architectural-decision-records.md) for the "
 "record format used here."
 msgstr ""
-

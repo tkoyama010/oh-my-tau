@@ -18,27 +18,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-
-
-
-
 #: ../api/index.md:1
 msgid "API Reference"
 msgstr "API リファレンス"
-
-
-
-
 
 #: ../api/index.md:3
 msgid ""
 "The Python API is small: one module, `oh_my_tau.cli`, plus the bundled "
 "extensions."
 msgstr "Python API は小さく、1 つのモジュール `oh_my_tau.cli` と同梱の拡張機能だけです。"
-
-
-
-
 
 #: ../api/index.md:11:<autosummary>:1
 msgid ":py:obj:`oh_my_tau.cli <oh_my_tau.cli>`"
