@@ -1,37 +1,109 @@
 [build-system]
-requires = ["hatchling"]
 build-backend = "hatchling.build"
+requires = [ "hatchling" ]
 
 [project]
 name = "oh-my-tau"
-dynamic = ["version"]
 description = "Batteries-included distribution for Tau, the small readable coding agent."
 readme = "README.md"
-requires-python = ">=3.12"
+keywords = [ "agent", "cli", "coding-agent", "tau" ]
 license = "MIT"
-license-files = ["LICENSE"]
-authors = [{ name = "Tetsuo Koyama" }]
-keywords = ["agent", "coding-agent", "tau", "cli"]
+license-files = [ "LICENSE" ]
+authors = [ { name = "Tetsuo Koyama", email = "contact@tetsuo-koyama.dev" } ]
+# Dependency upper bounds are project policy: they keep a breaking major
+# release of Tau from reaching users without a deliberate decision here.
+requires-python = ">=3.12,<3.15"
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Environment :: Console",
   "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Topic :: Software Development",
 ]
-dependencies = ["tau>=0.5.0"]
+dynamic = [ "version" ]
+dependencies = [ "tau>=0.5,<0.6" ]
+urls.Homepage = "https://github.com/tkoyama010/oh-my-tau"
+urls.Issues = "https://github.com/tkoyama010/oh-my-tau/issues"
+urls.Repository = "https://github.com/tkoyama010/oh-my-tau"
+scripts.oh-my-tau = "oh_my_tau.cli:main"
 
-[project.urls]
-Homepage = "https://github.com/tkoyama010/oh-my-tau"
-Repository = "https://github.com/tkoyama010/oh-my-tau"
-Issues = "https://github.com/tkoyama010/oh-my-tau/issues"
+[dependency-groups]
+dev = [
+  "mypy>=1.0.1,<2.4.2",
+  "pre-commit>=3.0.1,<4.7.1",
+  "ruff>=0.1.1,<1.0.1",
+  "tox>=4.0.1,<5.0.1",
+  { include-group = "test" },
+]
+test = [
+  "pytest>=7.0.1,<9.2.1",
+  "pytest-cov>=5.0.1,<8.0.1",
+]
 
-[project.scripts]
-oh-my-tau = "oh_my_tau.cli:main"
+[tool.hatch]
+version.path = "src/oh_my_tau/__init__.py"
+build.targets.wheel.packages = [ "src/oh_my_tau" ]
 
-[tool.hatch.version]
-path = "src/oh_my_tau/__init__.py"
+[tool.ruff]
+line-length = 100
+lint.select = [ "ALL" ]
+lint.ignore = [
+  "CPY001", # missing copyright notice - not used in this project
+]
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/oh_my_tau"]
+[tool.ruff.lint.per-file-ignores]
+"src/oh_my_tau/cli.py" = [
+  "S606", # starting a process without a shell - replacing this process with Tau is the point
+]
+"tests/*" = [
+  "ANN",     # missing type annotations - not critical for tests
+  "ARG",     # unused arguments - test doubles accept unused callbacks
+  "INP001",  # implicit namespace package
+  "PLR2004", # magic values - normal for test data
+  "S101",    # assert - normal for pytest
+  "SLF001",  # private member access - testing private APIs
+]
+
+[tool.ruff.lint.flake8-pytest-style]
+parametrize-names-type = "tuple"
+parametrize-values-row-type = "tuple"
+parametrize-values-type = "list"
+
+[tool.mypy]
+python_version = "3.12"
+disallow_any_generics = false
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+check_untyped_defs = false
+warn_redundant_casts = true
+warn_unused_ignores = false
+warn_return_any = false
+warn_unreachable = true
+enable_error_code = [
+  "ignore-without-code",
+  "redundant-expr",
+  "truthy-bool",
+]
+strict_equality = true
+strict = false
+warn_unused_configs = true
+no_implicit_optional = true
+
+[tool.pytest]
+ini_options.minversion = "6.0"
+ini_options.testpaths = [ "tests" ]
+ini_options.addopts = [
+  "-ra",
+  "--strict-config",
+  "--strict-markers",
+  "--doctest-modules",
+  "--import-mode=importlib",
+]
+ini_options.xfail_strict = true
+ini_options.filterwarnings = [ "error" ]
+ini_options.log_level = "INFO"
+ini_options.log_cli_level = "INFO"
