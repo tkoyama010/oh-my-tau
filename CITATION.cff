@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "oh-my-tau: A batteries-included distribution for the Tau coding agent"
+version: 0.1.1
+date-released: "2026-12-27"
+license: MIT
+repository-code: "https://github.com/tkoyama010/oh-my-tau"
+url: "https://oh-my-tau.readthedocs.io/"
+authors:
+  - family-names: Koyama
+    given-names: Tetsuo
+    orcid: "https://orcid.org/0000-0001-9859-9565"
+keywords:
+  - Python
+  - coding agent
+  - Tau
+  - CLI
+  - extensions
+abstract: >-
+  oh-my-tau is a distribution rather than a fork: it depends on Tau and adds a
+  curated extension set, prompt guidelines, skills and a theme through Tau's
+  extension API. Upgrading is a dependency bump instead of a rebase, and the
+  upstream agent is left unmodified.
