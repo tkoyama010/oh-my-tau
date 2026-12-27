@@ -26,5 +26,8 @@ Thumbs.db
 htmlcov/
 coverage.xml
 
+# tox
+.tox/
+
 # uv
 .uv/
