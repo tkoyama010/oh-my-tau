@@ -18,15 +18,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-
-
-
 #: ../explanation/release-process.md:1
 msgid "Release Process"
 msgstr "リリース手順"
-
-
-
 
 #: ../explanation/release-process.md:3
 msgid ""
@@ -36,31 +30,19 @@ msgid ""
 msgstr "リリースは、`main` に入る Conventional Commits 形式のコミットメッセージから [Release Please]("
 "https://github.com/googleapis/release-please) が作成します。"
 
-
-
-
 #: ../explanation/release-process.md:6
 msgid "The flow"
 msgstr "流れ"
 
-
-
-
 #: ../explanation/release-process.md:8
 msgid "A change is merged into `main` with a Conventional Commit message."
 msgstr "変更は Conventional Commits 形式のコミットメッセージで `main` にマージされます。"
-
-
-
 
 #: ../explanation/release-process.md:9
 msgid ""
 "Release Please opens a pull request containing the version bump and the "
 "changelog entry."
 msgstr "Release Please が、バージョン更新と changelog の項目を含むプルリクエストを作成します。"
-
-
-
 
 #: ../explanation/release-process.md:11
 msgid ""
@@ -71,17 +53,11 @@ msgid ""
 msgstr "メンテナがそのプルリクエストのワークフロー実行を承認します。先頭のコミットは bot が push するため、GitHub は実行を `ac"
 "tion_required` 状態で開始し、承認するまで `main` の必須ステータスチェックは通りません。"
 
-
-
-
 #: ../explanation/release-process.md:15
 msgid ""
 "Merging the pull request creates the tag and the GitHub release, and the "
 "same workflow publishes to PyPI."
 msgstr "プルリクエストをマージするとタグと GitHub リリースが作成され、同じワークフローが PyPI に公開します。"
-
-
-
 
 #: ../explanation/release-process.md:18
 msgid ""
@@ -91,15 +67,9 @@ msgid ""
 msgstr "リリースジョブと公開ジョブは 1 つのワークフローにあります。`GITHUB_TOKEN` で作成したリリースは他のワークフローを起動しない"
 "ため、両者をつなぐのに個人アクセストークンは不要です。"
 
-
-
-
 #: ../explanation/release-process.md:22
 msgid "Why the publishing workflow is still called `publish.yml`"
 msgstr "公開ワークフローのファイル名が今も `publish.yml` である理由"
-
-
-
 
 #: ../explanation/release-process.md:24
 msgid ""
@@ -109,15 +79,9 @@ msgid ""
 msgstr "ワークフローのファイル名は、リポジトリ名・環境名と並んで PyPI に登録された trusted publisher の同一性の一部です。フ"
 "ァイル名を変えると、PyPI 側を合わせて更新するまで公開が壊れます。"
 
-
-
-
 #: ../explanation/release-process.md:28
 msgid "Publishing"
 msgstr "公開"
-
-
-
 
 #: ../explanation/release-process.md:30
 msgid ""
@@ -127,9 +91,6 @@ msgid ""
 msgstr "パッケージは OIDC trusted publishing で PyPI に送られます。Sigstore のビルド来歴 attestati"
 "on が付き、最小権限の一時的なランナーで実行されます。API トークンはリポジトリに保存しません。"
 
-
-
-
 #: ../explanation/release-process.md:34
 msgid ""
 "The reasoning behind all of this is recorded in "
@@ -137,15 +98,9 @@ msgid ""
 msgstr "この一連の理由は [ADR-0002](../decisions/0002-automate-releases-with-release-p"
 "lease.md) に記録しています。"
 
-
-
-
 #: ../explanation/release-process.md:37
 msgid "Version numbers"
 msgstr "バージョン番号"
-
-
-
 
 #: ../explanation/release-process.md:39
 msgid ""

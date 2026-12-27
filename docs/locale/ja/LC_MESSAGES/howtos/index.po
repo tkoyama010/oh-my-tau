@@ -18,15 +18,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-
-
-
 #: ../howtos/index.md:1
 msgid "How-To Guides"
 msgstr "ハウツーガイド"
-
-
-
 
 #: ../howtos/index.md:3
 msgid "Focused guides for common tasks."

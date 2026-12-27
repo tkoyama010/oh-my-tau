@@ -18,15 +18,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-
-
-
 #: ../explanation/index.md:1
 msgid "Explanation"
 msgstr "解説"
-
-
-
 
 #: ../explanation/index.md:3
 msgid "Background and design reasoning."

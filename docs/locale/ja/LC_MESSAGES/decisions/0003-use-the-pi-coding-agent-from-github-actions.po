@@ -18,9 +18,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-
-
-
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:9
 msgid "Use the Pi Coding Agent from GitHub Actions"
 msgstr ""

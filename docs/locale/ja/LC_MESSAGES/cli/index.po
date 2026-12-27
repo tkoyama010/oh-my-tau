@@ -18,29 +18,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-
-
-
 #: ../cli/index.md:1
 msgid "CLI"
 msgstr "CLI"
-
-
-
 
 #: ../cli/index.md:3
 msgid "Installing the package provides one console script, `oh-my-tau`:"
 msgstr "パッケージをインストールすると、コンソールスクリプト `oh-my-tau` が 1 つ利用できるようになります:"
 
-
-
-
 #: ../cli/index.md:9 ../cli/index.md:24
 msgid "What it does"
 msgstr "動作"
-
-
-
 
 #: ../cli/index.md:11
 msgid ""
@@ -48,36 +36,21 @@ msgid ""
 " and passes every argument through untouched:"
 msgstr "このスクリプトは、このディストリビューションに同梱された拡張機能ディレクトリを指定して Tau を実行し、すべての引数をそのまま渡します:"
 
-
-
-
 #: ../cli/index.md:20
 msgid "`oh-my-tau --help` prints Tau's own help, because Tau is what runs."
 msgstr "`oh-my-tau --help` は Tau 自身のヘルプを表示します。実際に実行されるのは Tau だからです。"
-
-
-
 
 #: ../cli/index.md:22
 msgid "Bundled extensions"
 msgstr "同梱の拡張機能"
 
-
-
-
 #: ../cli/index.md:24
 msgid "Command"
 msgstr "コマンド"
 
-
-
-
 #: ../cli/index.md:24
 msgid "Extension"
 msgstr "拡張機能"
-
-
-
 
 #: ../cli/index.md:26
 msgid "`/omt`"
@@ -91,29 +64,17 @@ msgstr ""
 msgid "Reports the `oh-my-tau` and Tau versions"
 msgstr "`oh-my-tau` と Tau のバージョンを表示します"
 
-
-
-
 #: ../cli/index.md:28
 msgid "Environment"
 msgstr "環境変数"
-
-
-
 
 #: ../cli/index.md:30
 msgid "Variable"
 msgstr "変数"
 
-
-
-
 #: ../cli/index.md:30
 msgid "Effect"
 msgstr "効果"
-
-
-
 
 #: ../cli/index.md:32
 msgid "`TAU_HOME`"
@@ -123,9 +84,6 @@ msgstr ""
 msgid "Where Tau keeps sessions, credentials and state (default `~/.tau`)"
 msgstr "Tau がセッション、認証情報、状態を保存する場所 (既定は `~/.tau`)"
 
-
-
-
 #: ../cli/index.md:33
 msgid "`TAU_DISABLED_EXTENSIONS`"
 msgstr ""
@@ -133,9 +91,6 @@ msgstr ""
 #: ../cli/index.md:33
 msgid "Extensions to skip for one run"
 msgstr "1 回の実行でスキップする拡張機能"
-
-
-
 
 #: ../cli/index.md:34
 msgid "`PATH`"
@@ -146,9 +101,6 @@ msgid ""
 "`oh-my-tau` puts its own environment first, so the Tau it was tested with"
 " runs"
 msgstr "`oh-my-tau` は自身の環境を先頭に置くため、テスト済みの Tau が実行されます"
-
-
-
 
 #: ../cli/index.md:36
 msgid ""

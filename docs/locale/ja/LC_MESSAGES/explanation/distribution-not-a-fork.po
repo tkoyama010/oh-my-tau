@@ -18,22 +18,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-
-
-
 #: ../explanation/distribution-not-a-fork.md:1
 msgid "Distribution, Not a Fork"
 msgstr "フォークではなくディストリビューション"
 
-
-
-
 #: ../explanation/distribution-not-a-fork.md:3
 msgid "`oh-my-tau` does not modify Tau. It depends on it:"
 msgstr "`oh-my-tau` は Tau を改変しません。Tau に依存します:"
-
-
-
 
 #: ../explanation/distribution-not-a-fork.md:9
 msgid ""
@@ -42,15 +33,9 @@ msgid ""
 msgstr "エントリポイントは `tau --extension <同梱ディレクトリ>` を実行して、あとは身を引きます。このプロジェクトが追加するもの"
 "はすべて Tau の拡張 API を通じて提供されます。"
 
-
-
-
 #: ../explanation/distribution-not-a-fork.md:12
 msgid "Why"
 msgstr "理由"
-
-
-
 
 #: ../explanation/distribution-not-a-fork.md:14
 msgid ""
@@ -61,9 +46,6 @@ msgid ""
 msgstr "動きの速い上流のフォークは、リリースごとにリベースのコストがかかり、ユーザーがすでに持っている Tau と競合する 2 つ目の Tau を配"
 "布することになります。ディストリビューションならコストはバージョン更新だけですみ、Tau 自身のテストスイートがこのプロジェクトの土台を守り"
 "続けます。"
-
-
-
 
 #: ../explanation/distribution-not-a-fork.md:19
 msgid ""
@@ -76,36 +58,21 @@ msgstr "このトレードオフは現実のものです。エージェントル
 "。そこがフォークが必要になる地点であり、その判断は根拠となる拡張 API の調査とともに [ADR-0001](../decisions/0"
 "001-ship-as-a-distribution-not-a-fork.md) に記録しています。"
 
-
-
-
 #: ../explanation/distribution-not-a-fork.md:25
 msgid "What that buys, concretely"
 msgstr "具体的に何が得られるか"
-
-
-
 
 #: ../explanation/distribution-not-a-fork.md:27
 msgid "Concern"
 msgstr "関心事"
 
-
-
-
 #: ../explanation/distribution-not-a-fork.md:27
 msgid "Where it lives"
 msgstr "置き場所"
 
-
-
-
 #: ../explanation/distribution-not-a-fork.md:29
 msgid "Tools, commands, hooks, providers"
 msgstr "ツール、コマンド、フック、プロバイダ"
-
-
-
 
 #: ../explanation/distribution-not-a-fork.md:29
 msgid "`src/oh_my_tau/extensions/`"
@@ -115,9 +82,6 @@ msgstr ""
 msgid "Which Tau version is supported"
 msgstr "対応する Tau のバージョン"
 
-
-
-
 #: ../explanation/distribution-not-a-fork.md:30
 msgid "`dependencies = [\"tau>=0.5,<0.6\"]`"
 msgstr ""
@@ -126,15 +90,9 @@ msgstr ""
 msgid "Upstream API drift"
 msgstr "上流 API の変化"
 
-
-
-
 #: ../explanation/distribution-not-a-fork.md:31
 msgid "the weekly prerelease job (`.github/workflows/nightly.yml`)"
 msgstr "毎週のプレリリースジョブ (`.github/workflows/nightly.yml`)"
-
-
-
 
 #: ../explanation/distribution-not-a-fork.md:33
 msgid ""
@@ -144,15 +102,9 @@ msgid ""
 msgstr "上限は破壊的な Tau がユーザーに届くのを防ぎます。毎晩のジョブは、上限を引き上げる必要が出る前にプロジェクトが破壊的変更に気づくようにし"
 "ます。"
 
-
-
-
 #: ../explanation/distribution-not-a-fork.md:36
 msgid "Related"
 msgstr "関連"
-
-
-
 
 #: ../explanation/distribution-not-a-fork.md:38
 msgid ""
@@ -160,9 +112,6 @@ msgid ""
 "-ship-as-a-distribution-not-a-fork.md)"
 msgstr "[ADR-0001: フォークではなく Tau 上のディストリビューションとして配布する](../decisions/0001-ship-a"
 "s-a-distribution-not-a-fork.md)"
-
-
-
 
 #: ../explanation/distribution-not-a-fork.md:39
 msgid "[Add an Extension](../howtos/add-an-extension.md)"

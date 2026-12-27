@@ -18,9 +18,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-
-
-
 #: ../decisions/0002-automate-releases-with-release-please.md:9
 msgid "Automate Releases with Release Please"
 msgstr ""
