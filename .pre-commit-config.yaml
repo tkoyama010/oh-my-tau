@@ -70,6 +70,11 @@ repos:
     hooks:
       - id: codespell
 
+  - repo: https://github.com/tkoyama010/standard-readme-pre-commit
+    rev: edcf5d5d60ddb7ad3edb0fbc6c2164fa35e9a8ee
+    hooks:
+      - id: standard-readme
+
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
     rev: v1.33.1
     hooks:
