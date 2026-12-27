@@ -4,6 +4,7 @@ requires = [ "hatchling" ]
 
 [project]
 name = "oh-my-tau"
+version = "0.1.1"
 description = "Batteries-included distribution for Tau, the small readable coding agent."
 readme = "README.md"
 keywords = [ "agent", "cli", "coding-agent", "tau" ]
@@ -24,7 +25,6 @@ classifiers = [
   "Programming Language :: Python :: 3.14",
   "Topic :: Software Development",
 ]
-dynamic = [ "version" ]
 dependencies = [ "tau>=0.5,<0.6" ]
 urls.Homepage = "https://github.com/tkoyama010/oh-my-tau"
 urls.Issues = "https://github.com/tkoyama010/oh-my-tau/issues"
@@ -45,7 +45,6 @@ test = [
 ]
 
 [tool.hatch]
-version.path = "src/oh_my_tau/__init__.py"
 build.targets.wheel.packages = [ "src/oh_my_tau" ]
 
 [tool.ruff]

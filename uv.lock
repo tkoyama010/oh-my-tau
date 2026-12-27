@@ -477,6 +477,7 @@ wheels = [
 
 [[package]]
 name = "oh-my-tau"
+version = "0.1.1"
 source = { editable = "." }
 dependencies = [
     { name = "tau" },
@@ -497,7 +498,7 @@ test = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "tau", specifier = ">=0.5.0,<0.6.0" }]
+requires-dist = [{ name = "tau", specifier = ">=0.5,<0.6" }]
 
 [package.metadata.requires-dev]
 dev = [
