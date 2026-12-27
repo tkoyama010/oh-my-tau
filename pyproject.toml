@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "oh-my-tau"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Batteries-included distribution for Tau, the small readable coding agent."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -29,6 +29,9 @@ Issues = "https://github.com/tkoyama010/oh-my-tau/issues"
 
 [project.scripts]
 oh-my-tau = "oh_my_tau.cli:main"
+
+[tool.hatch.version]
+path = "src/oh_my_tau/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/oh_my_tau"]
