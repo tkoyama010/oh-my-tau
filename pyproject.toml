@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "oh-my-tau"
+version = "0.1.0"
+description = "Batteries-included distribution for Tau, the small readable coding agent."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Tetsuo Koyama" }]
+keywords = ["agent", "coding-agent", "tau", "cli"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development",
+]
+dependencies = ["tau>=0.5.0"]
+
+[project.urls]
+Homepage = "https://github.com/tkoyama010/oh-my-tau"
+Repository = "https://github.com/tkoyama010/oh-my-tau"
+Issues = "https://github.com/tkoyama010/oh-my-tau/issues"
+
+[project.scripts]
+oh-my-tau = "oh_my_tau.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/oh_my_tau"]
