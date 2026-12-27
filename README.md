@@ -34,8 +34,9 @@ core, or the provider runtime itself.
 uv tool install oh-my-tau
 ```
 
-Tau is installed as a dependency. Provider credentials and sessions live in
-Tau's own home (`~/.tau`), so a Tau you already have keeps working.
+Tau is installed as a dependency, and that installed copy is the one that
+runs. Provider credentials and sessions live in Tau's own home (`~/.tau`), so a
+Tau you already have keeps working.
 
 ## Usage
 
