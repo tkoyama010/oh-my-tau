@@ -24,6 +24,7 @@ oh-my-tau sessions
 | Command | Extension | What it does |
 | --- | --- | --- |
 | `/omt` | `omt` | Reports the `oh-my-tau` and Tau versions |
+| — | `anchored_edit` | Adds the `edit_anchored` tool |
 | `/approve` | `approval_gate` | Confirms `bash`, `write` and `edit` before they run |
 | — | `curated` | Curated providers, theme and distribution guidelines |
 | — | `rtk` | Rewrites `bash` commands through `rtk` for token savings |
@@ -65,6 +66,24 @@ it survives the session. `/approve` lists the durable entries, and
 Without an interactive UI the gate fails closed: the call is blocked and the
 reason names the key that would allow it. `OMT_APPROVAL_GATE=off` turns the
 gate off for a run that is already trusted, such as CI.
+
+
+### anchored_edit
+
+The `anchored_edit` extension adds `edit_anchored`, which edits a file against
+the content the model expects to find. Every `edits[].anchor` must match exactly
+one place in the file, ignoring surrounding whitespace; a missing or ambiguous
+anchor is an error that quotes the anchor back, and the file is left unchanged.
+That makes a stale or reformatted file an error rather than a wrong edit.
+
+The replacement is written verbatim, except that a replacement whose first line
+carries no indentation inherits the indentation of the line it replaces. Edits
+in one call apply in order, and a failure in any of them leaves the file
+untouched.
+
+The built-in `edit` tool stays registered, so both ways to edit a file are
+available. Disable `edit` with `set_disabled_tools({"edit"})` from another
+extension to make the anchored tool the only one.
 
 
 ### web_access
