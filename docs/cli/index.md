@@ -24,8 +24,31 @@ oh-my-tau sessions
 | Command | Extension | What it does |
 | --- | --- | --- |
 | `/omt` | `omt` | Reports the `oh-my-tau` and Tau versions |
+| — | `curated` | Curated providers, theme and distribution guidelines |
 | — | `rtk` | Rewrites `bash` commands through `rtk` for token savings |
 | — | `web_access` | Adds the `web_search` and `web_fetch` tools |
+
+### curated
+
+The `curated` extension is the distribution's opinion about day-one defaults.
+It ships a provider catalog fragment, a theme and a prompt guideline.
+
+The catalog fragment adds the providers worth having without hunting for a
+`base_url`: Ollama, Perplexity, Alibaba DashScope and DeepInfra, in Tau's own
+user-catalog format. The extension merges them into `<Tau home>/catalog.toml`
+once. A provider the user already defined there, or one Tau already ships, is
+never touched, so the fragment cannot override a user's own configuration; from
+the first merge on the entries belong to the user's file.
+
+The theme is `oh-my-tau`, shipped in the package and copied into
+`<Tau home>/themes`. It is selected in `tui.json` while the user has not chosen
+a theme of their own, and left alone once they have.
+
+The prompt guideline tells the model that `oh-my-tau` is a distribution of Tau
+rather than a fork, so it describes this project correctly when asked.
+
+Every write is atomic and idempotent, and a read-only Tau home does not fail
+the session.
 
 ### web_access
 

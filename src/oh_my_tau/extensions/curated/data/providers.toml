@@ -1,0 +1,57 @@
+# oh-my-tau curated provider presets.
+#
+# The `curated` extension merges these entries into the user-level catalog
+# (<Tau home>/catalog.toml) once, and only for provider names the user has not
+# defined and Tau does not already ship, so nothing here can override a user's
+# own configuration. Edit the user-level file to change a preset; the extension
+# leaves an entry alone from then on.
+
+schema_version = 1
+
+[[providers]]
+name = "ollama"
+display_name = "Ollama (local)"
+kind = "openai-compatible"
+base_url = "http://localhost:11434/v1"
+api_key_env = "OLLAMA_API_KEY"
+credential_name = "ollama"
+models = ["llama3.3", "qwen3", "deepseek-r1", "gemma3", "gpt-oss"]
+default_model = "qwen3"
+docs_url = "https://docs.ollama.com/openai"
+api = "openai-completions"
+
+[[providers]]
+name = "perplexity"
+display_name = "Perplexity"
+kind = "openai-compatible"
+base_url = "https://api.perplexity.ai"
+api_key_env = "PERPLEXITY_API_KEY"
+credential_name = "perplexity"
+models = ["sonar", "sonar-pro", "sonar-reasoning-pro", "sonar-deep-research"]
+default_model = "sonar-pro"
+docs_url = "https://docs.perplexity.ai"
+api = "openai-completions"
+
+[[providers]]
+name = "dashscope"
+display_name = "Alibaba DashScope"
+kind = "openai-compatible"
+base_url = "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
+api_key_env = "DASHSCOPE_API_KEY"
+credential_name = "dashscope"
+models = ["qwen-max", "qwen-plus", "qwen-turbo"]
+default_model = "qwen-plus"
+docs_url = "https://www.alibabacloud.com/help/en/model-studio/compatibility-of-openai-with-dashscope"
+api = "openai-completions"
+
+[[providers]]
+name = "deepinfra"
+display_name = "DeepInfra"
+kind = "openai-compatible"
+base_url = "https://api.deepinfra.com/v1/openai"
+api_key_env = "DEEPINFRA_API_KEY"
+credential_name = "deepinfra"
+models = ["deepseek-ai/DeepSeek-V3", "meta-llama/Llama-3.3-70B-Instruct"]
+default_model = "deepseek-ai/DeepSeek-V3"
+docs_url = "https://deepinfra.com/docs/openai_api"
+api = "openai-completions"
