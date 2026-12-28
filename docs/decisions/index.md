@@ -17,6 +17,7 @@ worked example.
 - [0002](0002-automate-releases-with-release-please.md) — Automate Releases with Release Please
 - [0003](0003-use-the-pi-coding-agent-from-github-actions.md) — Use the Pi Coding Agent from GitHub Actions
 - [0004](0004-use-structurizr-dsl-for-architecture-diagrams.md) — Keep Architecture Diagrams as Mermaid C4 Fences
+- [0005](0005-use-the-tau-coding-agent-action-from-github-actions.md) — Use the Tau Coding Agent Action from GitHub Actions
 
 ```{toctree}
 :maxdepth: 1
@@ -27,4 +28,5 @@ worked example.
 0002-automate-releases-with-release-please
 0003-use-the-pi-coding-agent-from-github-actions
 0004-use-structurizr-dsl-for-architecture-diagrams
+0005-use-the-tau-coding-agent-action-from-github-actions
 ```
