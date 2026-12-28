@@ -1,6 +1,6 @@
 ---
-status: accepted
-date: 2026-12-27
+status: superseded by ADR-0005
+date: 2026-12-29
 decision-makers: [tkoyama010]
 consulted: []
 informed: []

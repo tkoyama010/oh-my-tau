@@ -1,0 +1,84 @@
+# Runs the tau coding agent manually from the Actions tab, following ADR-0005
+# (docs/decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md).
+#
+# Triggers only via workflow_dispatch, so only users with Actions write
+# access can invoke it (no comment-triggered path).
+#
+# The agent makes a change and the action opens the pull request, so this
+# workflow is for tasks that end in a diff. Reading an issue or a pull
+# request and reporting back needs the agent's own GitHub tools, which this
+# action does not have.
+#
+# Required repository configuration:
+#   secret   OMT_TOKEN          API token for the OpenRouter provider, which
+#                              serves the deepseek/deepseek-v4-flash model the
+#                              action asks for by default
+#   secret   TKOYAMA010_TOKEN  PAT belonging to tkoyama010 (contents/issues/
+#                              pull-requests write scopes). Optional: without
+#                              it the pull request is opened with the workflow's
+#                              own token and its checks wait for approval.
+
+name: Tau Agent
+
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: 'Task for the tau agent'
+        required: true
+        type: string
+      issue_number:
+        description: 'Optional issue number to resolve; the agent opens a pull request closing it'
+        required: false
+        type: number
+      title:
+        description: 'Optional pull request title; must follow Conventional Commits'
+        required: false
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: tau-agent
+  cancel-in-progress: false
+
+jobs:
+  tau-agent:
+    permissions:
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # actionlint cannot parse the `$/` self-repository form yet
+      # (rhysd/actionlint#711), so zizmor's self-repository audit is off here.
+      - name: Run the tau coding agent
+        uses: ./.github/actions/tau-coding-agent  # zizmor: ignore[self-repository]
+        with:
+          github_token: ${{ secrets.TKOYAMA010_TOKEN }}
+          token: ${{ secrets.OMT_TOKEN }}
+          branch: tau/agent-${{ github.run_id }}
+          title: >-
+            ${{
+              inputs.title
+              || (inputs.issue_number && format('fix: resolve issue #{0}', inputs.issue_number))
+              || 'chore: apply the tau coding agent'
+            }}
+          body: >-
+            ${{
+              inputs.issue_number
+              && format('Closes #{0}. Opened by the tau coding agent.', inputs.issue_number)
+              || 'Opened by the tau coding agent.'
+            }}
+          prompt: |-
+            ${{
+              inputs.issue_number
+              && format('Resolve issue #{0}: read it and its comments with `gh issue view {0} --comments`, make the change, and run `uv run pytest tests/ src/` before you finish. Leave your changes uncommitted and unpushed: the workflow commits them and opens the pull request. Task: ', inputs.issue_number)
+              || ''
+            }}${{ inputs.prompt }}

@@ -107,6 +107,9 @@ jobs:
     # The prompt is built from this workflow's own context, so nothing a
     # contributor can write reaches the agent. The issue is opened just above
     # and the run log is the failing run of this workflow.
+    #
+    # TKOYAMA010_TOKEN is the maintainer's PAT. Without it the pull request is
+    # opened with the workflow's own token and its checks wait for approval.
     - name: Ask the Tau coding agent to fix the failure
       # actionlint cannot parse the `$/` self-repository form yet
       # (rhysd/actionlint#711), so zizmor's self-repository audit is off here.
