@@ -24,6 +24,7 @@ oh-my-tau sessions
 | Command | Extension | What it does |
 | --- | --- | --- |
 | `/omt` | `omt` | Reports the `oh-my-tau` and Tau versions |
+| `/approve` | `approval_gate` | Confirms `bash`, `write` and `edit` before they run |
 | — | `curated` | Curated providers, theme and distribution guidelines |
 | — | `rtk` | Rewrites `bash` commands through `rtk` for token savings |
 | — | `web_access` | Adds the `web_search` and `web_fetch` tools |
@@ -50,6 +51,22 @@ rather than a fork, so it describes this project correctly when asked.
 Every write is atomic and idempotent, and a read-only Tau home does not fail
 the session.
 
+### approval_gate
+
+The `approval_gate` extension stops `bash`, `write` and `edit` on a `tool_call`
+hook and asks before they run. Read-only tools are never gated.
+
+An approval is a `tool:subject` key: the command for `bash`, the file path for
+`write` and `edit`. A "yes" approves that key for the rest of the process;
+`/approve add bash:git status` writes it to `<Tau home>/approvals.json`, where
+it survives the session. `/approve` lists the durable entries, and
+`/approve remove <key>` and `/approve clear` take them away.
+
+Without an interactive UI the gate fails closed: the call is blocked and the
+reason names the key that would allow it. `OMT_APPROVAL_GATE=off` turns the
+gate off for a run that is already trusted, such as CI.
+
+
 ### web_access
 
 The `web_access` extension gives the agent two tools. `web_search` queries the
@@ -72,6 +89,7 @@ extension only delegates.
 | --- | --- |
 | `TAU_HOME` | Where Tau keeps sessions, credentials and state (default `~/.tau`) |
 | `TAU_DISABLED_EXTENSIONS` | Extensions to skip for one run |
+| `OMT_APPROVAL_GATE` | `off` turns the `approval_gate` extension off for one run |
 | `PATH` | `oh-my-tau` puts its own environment first, so the Tau it was tested with runs |
 
 See the [Tau CLI reference](https://twotimespi.dev/reference/cli/) for the
