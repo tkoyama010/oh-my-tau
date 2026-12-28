@@ -35,10 +35,15 @@ jobs:
 
     # The upper bound on Tau in pyproject.toml is deliberately ignored here:
     # the point of this job is to find out when an upcoming Tau breaks us.
+    #
+    # `--prerelease-package=tau=allow` keeps prereleases to Tau itself. Plain
+    # `--pre` applies to the whole dependency graph, which pulled a prerelease
+    # httpx that broke Tau's own import, and the resulting issue said nothing
+    # about this distribution.
     - name: Install the package with a prerelease Tau
       run: |
         uv pip install --system -e .
-        uv pip install --system --pre --upgrade tau
+        uv pip install --system --upgrade --prerelease-package=tau=allow tau
 
     - name: Install test dependencies
       run: |
