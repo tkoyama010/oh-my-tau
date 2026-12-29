@@ -5,8 +5,9 @@
 # access can invoke it (no comment-triggered path).
 #
 # Required repository configuration:
-#   secret   PI_TOKEN          API token for the opencode provider, which
-#                              serves the deepseek-v4.1-flash model used below
+#   secret   PI_TOKEN          API token for the OpenRouter provider, which
+#                              serves the deepseek/deepseek-v4.1-flash model
+#                              used below
 #   secret   TKOYAMA010_TOKEN  PAT belonging to tkoyama010 (contents/issues/
 #                              pull-requests write scopes), used to check out the
 #                              repository and open PRs so they are attributed to
@@ -82,8 +83,8 @@ jobs:
         uses: shaftoe/pi-coding-agent-action@63671c46f45edadc66938a67fa13c590773f803f  # v2.31.0
         with:
           github_token: ${{ secrets.TKOYAMA010_TOKEN }}
-          provider: opencode
-          model: deepseek-v4.1-flash
+          provider: openrouter
+          model: deepseek/deepseek-v4.1-flash
           token: ${{ secrets.PI_TOKEN }}
           prompt: |-
             ${{
