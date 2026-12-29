@@ -24,6 +24,8 @@ oh-my-tau sessions
 | Command | Extension | What it does |
 | --- | --- | --- |
 | `/omt` | `omt` | Reports the `oh-my-tau` and Tau versions |
+| — | `dap` | Adds the `debug_*` tools over a debug adapter |
+| `OMT_DAP_ADAPTER_<LANGUAGE>` | Overrides one language's debug adapter command |
 | — | `lsp` | Adds the `lsp_hover`, `lsp_definition`, `lsp_references` and `lsp_rename` tools |
 | — | `memory` | Adds the `memory_add` and `memory_search` tools |
 | — | `anchored_edit` | Adds the `edit_anchored` tool |
@@ -123,6 +125,27 @@ being waited on.
 changed. A server that asks to create, rename or delete files is refused,
 because that is a decision for the user rather than a side effect of a tool
 call.
+
+
+### dap
+
+The `dap` extension runs a program under a debug adapter and reports what
+actually happened. `debug_launch` starts the adapter for a language, launches a
+program and returns the first stop; `debug_breakpoint` adds breakpoints,
+`debug_continue` and `debug_step` resume it, `debug_stack` lists the frames of
+the stopped thread, `debug_evaluate` evaluates an expression in a frame, and
+`debug_terminate` ends the session.
+
+The adapter command comes from a table keyed by language: `python -m
+debugpy.adapter` for Python, `dlv dap` for Go, and `lldb-dap` for Rust, C and
+C++. `OMT_DAP_ADAPTER_<LANGUAGE>` overrides one language for a run, for the
+adapters whose path this distribution cannot guess. An unknown language is
+refused with the list of known ones.
+
+One adapter runs per session. It is terminated by `debug_terminate`, by the
+next launch, or by the session ending, and any tool that finds the adapter
+broken or hung stops it before reporting the failure, so an adapter is never
+left running behind an error.
 
 
 ### web_access
