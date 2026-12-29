@@ -24,6 +24,7 @@ oh-my-tau sessions
 | Command | Extension | What it does |
 | --- | --- | --- |
 | `/omt` | `omt` | Reports the `oh-my-tau` and Tau versions |
+| — | `memory` | Adds the `memory_add` and `memory_search` tools |
 | — | `anchored_edit` | Adds the `edit_anchored` tool |
 | `/approve` | `approval_gate` | Confirms `bash`, `write` and `edit` before they run |
 | — | `curated` | Curated providers, theme and distribution guidelines |
@@ -84,6 +85,21 @@ untouched.
 The built-in `edit` tool stays registered, so both ways to edit a file are
 available. Disable `edit` with `set_disabled_tools({"edit"})` from another
 extension to make the anchored tool the only one.
+
+
+### memory
+
+The `memory` extension keeps conclusions across sessions. `memory_add` records
+a note, `memory_search` finds one again — a case-insensitive substring search
+over the note and its tags, newest first, with an empty query listing the
+newest notes.
+
+Notes live in a JSONL file per project under `<Tau home>/memory`, keyed by the
+project directory, so the project itself stays clean and a note outlives the
+session that wrote it. At session start the newest notes are added to the system
+prompt as a `Project memory` section. That section is capped at 4000
+characters, and when notes are left out it says how many, so the limit is never
+crossed silently.
 
 
 ### web_access
