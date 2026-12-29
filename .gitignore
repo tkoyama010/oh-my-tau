@@ -38,6 +38,8 @@ coverage.xml
 .tox/
 
 # Docs
+*.doctree
+.doctrees/
 api/_autosummary/
 docs/_build/
 docs/api/_autosummary/

@@ -18,7 +18,7 @@ help:
 
 # Generate message catalogs (.pot files) for translation
 gettext:
-	@$(SPHINXBUILD) -b gettext "$(SOURCEDIR)" "$(POTDIR)" $(SPHINXOPTS) $(O)
+	@$(SPHINXBUILD) -b gettext "$(SOURCEDIR)" "$(POTDIR)" -d "$(BUILDDIR)/.doctrees-gettext" $(SPHINXOPTS) $(O)
 	@echo
 	@echo "Build finished. The message catalogs are in $(POTDIR)."
 
