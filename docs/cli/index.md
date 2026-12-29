@@ -24,6 +24,7 @@ oh-my-tau sessions
 | Command | Extension | What it does |
 | --- | --- | --- |
 | `/omt` | `omt` | Reports the `oh-my-tau` and Tau versions |
+| `/plan` | `plan_mode` | Plans without touching the working tree |
 | — | `browser` | Adds the `browser_*` tools, when the optional extra is installed |
 | — | `dap` | Adds the `debug_*` tools over a debug adapter |
 | `OMT_DAP_ADAPTER_<LANGUAGE>` | Overrides one language's debug adapter command |
@@ -168,6 +169,21 @@ playwright install chromium
 The tools register only when the extra is importable; a session without it is
 told how to get them instead of being handed tools that fail. One Chromium page
 serves the session and is closed with it.
+
+
+### plan_mode
+
+The `plan_mode` extension adds `/plan`, which turns the session into a
+planning session: the `edit` and `write` tools are hidden through Tau's
+disabled-tool set, so the model cannot change the working tree while it works
+out what to change. `/plan off` leaves the mode and restores the tools.
+`/plan status` reports the current mode. Plan mode is a property of one
+session; a second session in the same process starts outside it.
+
+The extension registers a prompt section that explains the mode and says that
+plan mode is on exactly when `edit` and `write` are missing from the tool list.
+Tau's extension API can add a prompt section but not remove one, so the section
+is always present rather than added and dropped with the mode.
 
 
 ### web_access
