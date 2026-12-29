@@ -26,6 +26,7 @@ classifiers = [
   "Topic :: Software Development",
 ]
 dependencies = [ "tau>=0.5,<0.6" ]
+optional-dependencies.browser = [ "playwright>=1.40,<2" ]
 optional-dependencies.docs = [
   "myst-parser>=4,<6",
   "sphinx>=8.2,<10",
@@ -112,6 +113,11 @@ enable_error_code = [
 strict_equality = true
 strict = false
 warn_unused_configs = true
+overrides = [
+  # Playwright is an optional extra: it is imported only when the browser tools
+  # are loaded, so a type check without it installed must still pass.
+  { module = [ "playwright.*" ], ignore_missing_imports = true },
+]
 no_implicit_optional = true
 
 [tool.pytest]

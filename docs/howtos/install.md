@@ -34,3 +34,16 @@ oh-my-tau --mode json "add tests for cli.py"
 ```
 
 Inside a session, `/omt` reports which distribution is running.
+
+## Optional extras
+
+The browser tools need Playwright, which is not installed by default because it
+is heavy. Ask for the extra and install a browser:
+
+```console
+uv tool install --force 'oh-my-tau[browser]'
+playwright install chromium
+```
+
+Without the extra the browser tools are not registered, and a session says so
+rather than failing when they are called.

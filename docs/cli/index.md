@@ -24,6 +24,7 @@ oh-my-tau sessions
 | Command | Extension | What it does |
 | --- | --- | --- |
 | `/omt` | `omt` | Reports the `oh-my-tau` and Tau versions |
+| — | `browser` | Adds the `browser_*` tools, when the optional extra is installed |
 | — | `dap` | Adds the `debug_*` tools over a debug adapter |
 | `OMT_DAP_ADAPTER_<LANGUAGE>` | Overrides one language's debug adapter command |
 | — | `lsp` | Adds the `lsp_hover`, `lsp_definition`, `lsp_references` and `lsp_rename` tools |
@@ -146,6 +147,27 @@ One adapter runs per session. It is terminated by `debug_terminate`, by the
 next launch, or by the session ending, and any tool that finds the adapter
 broken or hung stops it before reporting the failure, so an adapter is never
 left running behind an error.
+
+
+### browser
+
+The `browser` extension drives a headless Chromium page. `browser_navigate`
+opens a URL and returns the text after scripts have run, `browser_read` returns
+the rendered text of the page or of one element, `browser_click` and
+`browser_type` operate the page, and `browser_screenshot` returns the screenshot
+as image content rather than as a file the model has to open.
+
+Playwright is an optional extra, because it is heavy and most sessions do not
+need it:
+
+```console
+uv tool install --force 'oh-my-tau[browser]'
+playwright install chromium
+```
+
+The tools register only when the extra is importable; a session without it is
+told how to get them instead of being handed tools that fail. One Chromium page
+serves the session and is closed with it.
 
 
 ### web_access
