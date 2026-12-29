@@ -45,8 +45,15 @@ class BrowserError(RuntimeError):
 
 
 def playwright_available() -> bool:
-    """Return whether the optional Playwright extra is installed."""
-    return find_spec("playwright.async_api") is not None
+    """Return whether the optional Playwright extra is installed.
+
+    ``find_spec`` imports the parent package, so an extra that is not installed
+    at all raises rather than returning ``None``.
+    """
+    try:
+        return find_spec("playwright.async_api") is not None
+    except ImportError:
+        return False
 
 
 def clamp(value: object, *, default: int, minimum: int, maximum: int) -> int:

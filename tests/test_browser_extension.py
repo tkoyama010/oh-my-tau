@@ -258,6 +258,12 @@ def test_the_session_end_closes_the_browser(
     assert extension.active_browser() is None
 
 
-def test_the_extension_module_loads_without_playwright() -> None:
-    """Test that importing the extension does not require the optional extra."""
-    assert isinstance(extension.playwright_available(), bool)
+def test_a_missing_playwright_reads_as_absent(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Test that an extra which is not installed at all is not an error."""
+
+    def missing(name: str) -> object:
+        del name
+        raise ModuleNotFoundError
+
+    monkeypatch.setattr(extension, "find_spec", missing)
+    assert extension.playwright_available() is False
