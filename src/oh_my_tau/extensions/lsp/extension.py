@@ -54,6 +54,8 @@ SERVER_CANDIDATES: dict[str, tuple[tuple[str, ...], ...]] = {
 }
 MAX_RESULT_ITEMS = 20
 _MAX_BMP_CODE_POINT = 0xFFFF
+# A Windows file URI is `/C:/...`, so the drive letter sits at this offset.
+_DRIVE_LETTER_OFFSET = 2
 
 # Servers by the binary that started them, plus the session directory. One
 # process hosts one session.
@@ -146,9 +148,25 @@ async def _prepare(arguments: Mapping[str, JSONValue]) -> tuple[LanguageServer, 
 
 
 def _uri_path(uri: str) -> str:
-    """Return a readable path for a ``file://`` URI."""
+    """Return a readable path for a ``file://`` URI.
+
+    A Windows file URI is ``file:///C:/dir/file`` and a share is
+    ``file://server/share/file``; neither is a POSIX path, so both are put back
+    into the shape the platform expects.
+    """
     parsed = urlparse(uri)
-    return unquote(parsed.path) if parsed.scheme == "file" else uri
+    if parsed.scheme != "file":
+        return uri
+    path = unquote(parsed.path)
+    if parsed.netloc:
+        return f"//{parsed.netloc}{path}"
+    if (
+        len(path) > _DRIVE_LETTER_OFFSET
+        and path.startswith("/")
+        and path[_DRIVE_LETTER_OFFSET] == ":"
+    ):
+        return path[1:]
+    return path
 
 
 def format_hover(result: object) -> str:

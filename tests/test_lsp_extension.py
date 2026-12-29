@@ -331,6 +331,21 @@ def test_edits_apply_from_the_end(tmp_path: Path) -> None:
     assert path.read_text(encoding="utf-8") == "XbcYef\n"
 
 
+@pytest.mark.parametrize(
+    ("uri", "expected"),
+    [
+        ("file:///repo/other.py", "/repo/other.py"),
+        ("file:///C:/code/app.py", "C:/code/app.py"),
+        ("file://server/share/app.py", "//server/share/app.py"),
+        ("https://example.com/app.py", "https://example.com/app.py"),
+        ("file:///repo/a%20b.py", "/repo/a b.py"),
+    ],
+)
+def test_uri_paths_are_readable(uri: str, expected: str) -> None:
+    """Test that a file URI becomes a path, on Windows and on POSIX."""
+    assert extension._uri_path(uri) == expected
+
+
 def test_hover_shapes_are_all_readable() -> None:
     """Test the hover formatting for the shapes a server may use."""
     assert extension.format_hover(None) == "No hover information."
