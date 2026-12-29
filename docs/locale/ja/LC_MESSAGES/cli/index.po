@@ -514,7 +514,7 @@ msgstr "効果"
 
 #: ../cli/index.md:209
 msgid "`TAU_HOME`"
-msgstr "テスト単語"
+msgstr "`TAU_HOME`"
 
 #: ../cli/index.md:209
 msgid "Where Tau keeps sessions, credentials and state (default `~/.tau`)"
