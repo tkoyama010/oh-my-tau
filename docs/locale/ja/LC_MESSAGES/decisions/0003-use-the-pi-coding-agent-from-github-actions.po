@@ -1,288 +1,315 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2026, Tetsuo Koyama
+# Copyright (C) 2023, Tetsuo Koyama
 # This file is distributed under the same license as the oh-my-tau package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
-#
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Tetsuo Koyama <tkoyama010@gmail.com>, 2026
+# 
+#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: oh-my-tau\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:49+0900\n"
-"PO-Revision-Date: 2026-12-27 15:00+0900\n"
-"Last-Translator: Tetsuo Koyama <contact@tetsuo-koyama.dev>\n"
-"Language: ja\n"
-"Language-Team: ja\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"POT-Creation-Date: 2023-11-14 22:13+0000\n"
+"PO-Revision-Date: 2026-12-27 07:55+0000\n"
+"Last-Translator: Tetsuo Koyama <tkoyama010@gmail.com>, 2026\n"
+"Language-Team: Japanese (https://app.transifex.com/tkoyama010/teams/312789/ja/)\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:9
 msgid "Use the Pi Coding Agent from GitHub Actions"
-msgstr ""
+msgstr "GitHub ActionsからPiコーディングエージェントを使用する"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:11
 msgid "Context and Problem Statement"
-msgstr ""
+msgstr "コンテキストと問題の説明"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:13
 msgid ""
 "Some work on this repository is mechanical: resolving a small issue, "
 "adapting to a Tau API change that the weekly prerelease job reported, or "
 "turning a written request into a pull request. The maintainer's other "
-"repositories run the Pi coding agent from GitHub Actions for exactly "
-"this, triggered manually from the Actions tab. Should this repository do "
-"the same, and if so, how should the agent be wired so that its access to "
-"a write-capable token does not become a liability?"
+"repositories run the Pi coding agent from GitHub Actions for exactly this, "
+"triggered manually from the Actions tab. Should this repository do the same,"
+" and if so, how should the agent be wired so that its access to a write-"
+"capable token does not become a liability?"
 msgstr ""
+"このリポジトリでの作業の一部は機械的です。小さな問題の解決、週次のプレリリースジョブが報告したTau "
+"APIの変更への適応、または書面でのリクエストをプルリクエストに変換することなどです。メンテナーの他のリポジトリでは、Actionsタブから手動でトリガーして、まさにこのためにPiコーディングエージェントをGitHub"
+" "
+"Actionsから実行しています。このリポジトリも同じことをすべきでしょうか？もしそうなら、書き込み可能なトークンへのアクセスが責任にならないように、エージェントをどのように配線すべきでしょうか？"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:15
 msgid "Decision Drivers"
-msgstr ""
+msgstr "決定の要因"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:17
 msgid ""
-"The agent needs repository write access to open pull requests, which "
-"makes its trigger surface a security boundary."
-msgstr ""
+"The agent needs repository write access to open pull requests, which makes "
+"its trigger surface a security boundary."
+msgstr "エージェントはプルリクエストを開くためにリポジトリへの書き込みアクセスを必要とし、そのトリガー表面をセキュリティ境界にします。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:18
 msgid "Secrets must not be reachable from a fork's pull request."
-msgstr ""
+msgstr "シークレットはフォークのプルリクエストから到達可能であってはいけません。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:19
 msgid ""
-"Commits and pull requests should be attributable to the maintainer rather"
-" than to a bot account."
-msgstr ""
+"Commits and pull requests should be attributable to the maintainer rather "
+"than to a bot account."
+msgstr "コミットとプルリクエストはボットアカウントではなくメンテナーに帰属するべきです。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:20
 msgid "The capability should be opt-in and reviewable, not automatic."
-msgstr ""
+msgstr "機能は自動的ではなく、オプトインでレビュー可能であるべきです。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:21
 msgid "Consistency with the maintainer's other repositories."
-msgstr ""
+msgstr "メンテナーの他のリポジトリとの一貫性。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:23
 msgid "Considered Options"
-msgstr ""
+msgstr "検討した選択肢"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:25
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:56
 msgid "A manually dispatched workflow using `shaftoe/pi-coding-agent-action`"
-msgstr ""
+msgstr "`shaftoe/pi-coding-agent-action`を使用した手動ディスパッチワークフロー"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:26
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:64
 msgid "A workflow triggered by a comment on an issue or pull request"
-msgstr ""
+msgstr "イシューまたはプルリクエストのコメントによってトリガーされるワークフロー"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:27
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:72
 msgid "No agent in CI; run Pi locally when wanted"
-msgstr ""
+msgstr "CIにエージェントなし。必要なときにローカルでPiを実行"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:29
 msgid "Decision Outcome"
-msgstr ""
+msgstr "決定結果"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:31
 msgid ""
 "Chosen option: \"A manually dispatched workflow using `shaftoe/pi-coding-"
-"agent-action`\", because `workflow_dispatch` is only reachable by users "
-"with Actions write access, which keeps the write-capable token behind a "
+"agent-action`\", because `workflow_dispatch` is only reachable by users with"
+" Actions write access, which keeps the write-capable token behind a "
 "permission the maintainer already controls."
 msgstr ""
+"選択したオプション：「`shaftoe/pi-coding-agent-"
+"action`を使用した手動ディスパッチワークフロー」。なぜなら、`workflow_dispatch`はActions書き込みアクセスを持つユーザーのみが到達可能であり、書き込み可能なトークンをメンテナーが既に制御している権限の背後に保持するからです。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:33
 msgid ""
 "The workflow checks out with a personal access token belonging to the "
-"maintainer so that the commits and the pull request carry the "
-"maintainer's identity, and it refuses to check out a pull request head "
-"that comes from a fork. The agent can still read a fork's diff through "
-"its GitHub tools."
+"maintainer so that the commits and the pull request carry the maintainer's "
+"identity, and it refuses to check out a pull request head that comes from a "
+"fork. The agent can still read a fork's diff through its GitHub tools."
 msgstr ""
+"ワークフローはメンテナーに属する個人アクセストークンでチェックアウトし、コミットとプルリクエストがメンテナーのIDを持つようにします。また、フォークから来たプルリクエストヘッドのチェックアウトを拒否します。エージェントはそのGitHubツールを通じてフォークの差分を読み取ることができます。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:35
 msgid "Consequences"
-msgstr ""
+msgstr "結果"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:37
 msgid ""
 "Good, because the trigger requires Actions write access, so a public "
 "repository does not expose the token to anonymous users."
-msgstr ""
+msgstr "良い点：トリガーにActions書き込みアクセスが必要なため、公開リポジトリが匿名ユーザーにトークンを公開しないため。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:38
 msgid ""
-"Good, because the agent's pull requests arrive like any other pull "
-"request and go through the same review and CI gates."
-msgstr ""
+"Good, because the agent's pull requests arrive like any other pull request "
+"and go through the same review and CI gates."
+msgstr "良い点：エージェントのプルリクエストが他のプルリクエストと同様に到着し、同じレビューとCIゲートを通過するため。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:39
 msgid ""
 "Good, because the prompt is an input, so the same workflow covers issue "
 "resolution, review follow-up and ad-hoc tasks."
-msgstr ""
+msgstr "良い点：プロンプトが入力であるため、同じワークフローが問題解決、レビューフォローアップ、アドホックタスクをカバーするため。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:40
 msgid ""
 "Good, because no comment-triggered path exists, which removes the usual "
 "prompt-injection route from untrusted issue bodies."
-msgstr ""
+msgstr "良い点：コメントトリガーのパスが存在しないため、信頼できないイシュー本文からの通常のプロンプトインジェクション経路が除去されるため。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:41
 msgid ""
 "Bad, because two repository secrets must exist (`PI_TOKEN` for the model "
-"provider, `TKOYAMA010_TOKEN` for git and pull requests) before the "
-"workflow can be used."
+"provider, `TKOYAMA010_TOKEN` for git and pull requests) before the workflow "
+"can be used."
 msgstr ""
+"悪い点：ワークフローを使用する前に2つのリポジトリシークレット（モデルプロバイダー用の`PI_TOKEN`、gitとプルリクエスト用の`TKOYAMA010_TOKEN`）が存在しなければならないため。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:42
 msgid ""
-"Bad, because a workflow that runs with a personal access token is a "
-"larger blast radius than one that runs with `GITHUB_TOKEN`; the fork "
-"check and the manual trigger are the mitigations."
+"Bad, because a workflow that runs with a personal access token is a larger "
+"blast radius than one that runs with `GITHUB_TOKEN`; the fork check and the "
+"manual trigger are the mitigations."
 msgstr ""
+"悪い点：個人アクセストークンで実行されるワークフローは、`GITHUB_TOKEN`で実行されるものよりも爆発半径が大きいため。フォークチェックと手動トリガーが緩和策です。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:43
 msgid ""
 "Neutral, because the agent is unavailable to contributors who are not "
 "maintainers, which is acceptable for a single-maintainer project."
-msgstr ""
+msgstr "中立：エージェントがメンテナーではないコントリビューターには利用できないため。これは単一メンテナープロジェクトでは許容可能です。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:45
 msgid "Confirmation"
-msgstr ""
+msgstr "確認"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:47
 msgid "Compliance with this decision is confirmed by:"
-msgstr ""
+msgstr "この決定の遵守は以下によって確認されます："
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:49
 msgid ""
-"`.github/workflows/pi-agent.yml` triggers only on `workflow_dispatch`, "
-"with no comment or label trigger."
+"`.github/workflows/pi-agent.yml` triggers only on `workflow_dispatch`, with "
+"no comment or label trigger."
 msgstr ""
+"`.github/workflows/pi-"
+"agent.yml`はコメントやラベルトリガーなしで`workflow_dispatch`のみでトリガーされます。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:50
 msgid "The workflow rejects fork pull request heads before checking out."
-msgstr ""
+msgstr "ワークフローはチェックアウト前にフォークのプルリクエストヘッドを拒否します。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:51
 msgid ""
 "The agent's pull requests are authored by the maintainer, not by `github-"
 "actions[bot]`."
-msgstr ""
+msgstr "エージェントのプルリクエストは`github-actions[bot]`ではなく、メンテナーによって作成されます。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:52
 msgid ""
 "The workflow requests `contents`, `issues` and `pull-requests` write "
-"permissions only for the agent job, and the workflow-level permissions "
-"are empty."
+"permissions only for the agent job, and the workflow-level permissions are "
+"empty."
 msgstr ""
+"ワークフローはエージェントジョブに対してのみ`contents`、`issues`、`pull-"
+"requests`の書き込み権限を要求し、ワークフローレベルの権限は空です。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:54
 msgid "Pros and Cons of the Options"
-msgstr ""
+msgstr "各オプションの長所と短所"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:58
 msgid "Good, because only users with Actions write access can start it."
-msgstr ""
+msgstr "良い点：Actions書き込みアクセスを持つユーザーのみが開始できるため。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:59
 msgid ""
-"Good, because it reuses an action the maintainer already operates "
-"elsewhere."
-msgstr ""
+"Good, because it reuses an action the maintainer already operates elsewhere."
+msgstr "良い点：メンテナーが既に他の場所で運用しているアクションを再利用するため。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:60
 msgid ""
-"Good, because an optional pull request or issue number lets the agent "
-"work on existing context."
-msgstr ""
+"Good, because an optional pull request or issue number lets the agent work "
+"on existing context."
+msgstr "良い点：オプションのプルリクエストまたはイシュー番号により、エージェントが既存のコンテキストで作業できるため。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:61
-msgid "Neutral, because it needs a provider token and a personal access token."
-msgstr ""
+msgid ""
+"Neutral, because it needs a provider token and a personal access token."
+msgstr "中立：プロバイダートークンと個人アクセストークンが必要なため。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:62
 msgid ""
-"Bad, because the result depends on a model, so the output needs review "
-"like any other contribution."
-msgstr ""
+"Bad, because the result depends on a model, so the output needs review like "
+"any other contribution."
+msgstr "悪い点：結果がモデルに依存するため、出力は他のコントリビューションと同様にレビューが必要なため。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:66
-msgid "Good, because it is convenient: a comment is enough to start the agent."
-msgstr ""
+msgid ""
+"Good, because it is convenient: a comment is enough to start the agent."
+msgstr "良い点：便利であるため。コメントだけでエージェントを開始できるため。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:67
-msgid "Good, because it can be scoped with a permission check on the commenter."
-msgstr ""
+msgid ""
+"Good, because it can be scoped with a permission check on the commenter."
+msgstr "良い点：コメント投稿者に対する権限チェックでスコープを制御できるため。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:68
-msgid "Neutral, because it requires an extra check that the commenter is trusted."
-msgstr ""
+msgid ""
+"Neutral, because it requires an extra check that the commenter is trusted."
+msgstr "中立：コメント投稿者が信頼できるかどうかの追加チェックが必要なため。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:69
 msgid ""
-"Bad, because untrusted issue and comment bodies become part of the "
-"agent's context, which is a prompt-injection route to a write-capable "
-"token."
+"Bad, because untrusted issue and comment bodies become part of the agent's "
+"context, which is a prompt-injection route to a write-capable token."
 msgstr ""
+"悪い点：信頼できないイシューとコメント本文がエージェントのコンテキストの一部になり、書き込み可能なトークンへのプロンプトインジェクション経路になるため。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:70
 msgid "Bad, because the failure mode of a wrong permission check is silent."
-msgstr ""
+msgstr "悪い点：誤った権限チェックの障害モードが静かであるため。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:74
 msgid "Good, because there is no token in the repository at all."
-msgstr ""
+msgstr "良い点：リポジトリにトークンがまったくないため。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:75
 msgid "Good, because there is no new workflow to maintain."
-msgstr ""
+msgstr "良い点：維持する新しいワークフローがないため。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:76
 msgid "Neutral, because it does not preclude adding the workflow later."
-msgstr ""
+msgstr "中立：後でワークフローを追加することを妨げないため。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:77
 msgid ""
-"Bad, because the work has to happen on a machine that has the secrets, "
-"which is exactly what the workflow exists to avoid."
-msgstr ""
+"Bad, because the work has to happen on a machine that has the secrets, which"
+" is exactly what the workflow exists to avoid."
+msgstr "悪い点：作業がシークレットを持つマシンで行われなければならないため。これはまさにワークフローが回避するために存在するものです。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:78
 msgid ""
 "Bad, because it diverges from the maintainer's other repositories for no "
 "benefit."
-msgstr ""
+msgstr "悪い点：利益なしにメンテナーの他のリポジトリから逸脱するため。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:80
 msgid "More Information"
-msgstr ""
+msgstr "詳細情報"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:82
 msgid ""
 "`shaftoe/pi-coding-agent-action`: [https://github.com/shaftoe/pi-coding-"
 "agent-action](https://github.com/shaftoe/pi-coding-agent-action)"
 msgstr ""
+"`shaftoe/pi-coding-agent-action`: [https://github.com/shaftoe/pi-coding-"
+"agent-action](https://github.com/shaftoe/pi-coding-agent-action)"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:83
 msgid ""
 "[ADR-0001](0001-ship-as-a-distribution-not-a-fork.md) — the weekly "
-"prerelease job that produces some of the work this workflow can be "
-"pointed at."
+"prerelease job that produces some of the work this workflow can be pointed "
+"at."
 msgstr ""
+"[ADR-0001](0001-ship-as-a-distribution-not-a-fork.md) — "
+"このワークフローの対象となる作業の一部を生成する週次のプレリリースジョブ。"
 
 #: ../decisions/0003-use-the-pi-coding-agent-from-github-actions.md:84
 msgid ""
 "GitHub Actions `workflow_dispatch`: "
-"[https://docs.github.com/en/actions/reference/workflows-and-actions"
-"/events-that-trigger-"
-"workflows#workflow_dispatch](https://docs.github.com/en/actions/reference"
-"/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch)"
+"[https://docs.github.com/en/actions/reference/workflows-and-actions/events-"
+"that-trigger-"
+"workflows#workflow_dispatch](https://docs.github.com/en/actions/reference/workflows-"
+"and-actions/events-that-trigger-workflows#workflow_dispatch)"
 msgstr ""
+"GitHub Actions `workflow_dispatch`: "
+"[https://docs.github.com/en/actions/reference/workflows-and-actions/events-"
+"that-trigger-"
+"workflows#workflow_dispatch](https://docs.github.com/en/actions/reference/workflows-"
+"and-actions/events-that-trigger-workflows#workflow_dispatch)"
