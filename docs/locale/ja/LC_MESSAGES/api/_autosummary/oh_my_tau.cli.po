@@ -1,69 +1,78 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2026, Tetsuo Koyama
+# Copyright (C) 2023, Tetsuo Koyama
 # This file is distributed under the same license as the oh-my-tau package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
-#
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Tetsuo Koyama <tkoyama010@gmail.com>, 2026
+# 
+#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: oh-my-tau\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:51+0900\n"
-"PO-Revision-Date: 2026-12-27 15:00+0900\n"
-"Last-Translator: Tetsuo Koyama <contact@tetsuo-koyama.dev>\n"
-"Language: ja\n"
-"Language-Team: ja\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"POT-Creation-Date: 2023-11-14 22:13+0000\n"
+"PO-Revision-Date: 2026-12-27 07:55+0000\n"
+"Last-Translator: Tetsuo Koyama <tkoyama010@gmail.com>, 2026\n"
+"Language-Team: Japanese (https://app.transifex.com/tkoyama010/teams/312789/ja/)\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 #: ../api/_autosummary/oh_my_tau.cli.rst:2
 msgid "oh\\_my\\_tau.cli"
-msgstr ""
+msgstr "oh\\_my\\_tau.cli"
 
-#: of oh_my_tau.cli:1
-msgid "Console entry point: run Tau with this distribution's bundled extensions."
-msgstr ""
+#: ../../src/oh_my_tau/cli.pydocstring of oh_my_tau.cli:1
+msgid ""
+"Console entry point: run Tau with this distribution's bundled extensions."
+msgstr "コンソールエントリポイント：このディストリビューションのバンドル拡張機能でTauを実行します。"
 
 #: ../api/_autosummary/oh_my_tau.cli.rst:8
 msgid "Functions"
-msgstr ""
+msgstr "関数"
 
 #: ../api/_autosummary/oh_my_tau.cli.rst:13:<autosummary>:1
 msgid ""
 ":py:obj:`build_argv <oh_my_tau.cli.build_argv>`\\ \\(argv\\[\\, "
 "extension\\_dir\\]\\)"
 msgstr ""
+":py:obj:`build_argv <oh_my_tau.cli.build_argv>`\\ \\(argv\\[\\, "
+"extension\\_dir\\]\\)"
 
-#: ../api/_autosummary/oh_my_tau.cli.rst:13:<autosummary>:1 of
-#: oh_my_tau.cli.build_argv:1
+#: ../api/_autosummary/oh_my_tau.cli.rst:13:<autosummary>:1
+#: ../../src/oh_my_tau/cli.pydocstring of oh_my_tau.cli.build_argv:1
 msgid "Return the Tau command line that loads the bundled extensions."
-msgstr ""
+msgstr "バンドル拡張機能をロードするTauコマンドラインを返します。"
 
 #: ../api/_autosummary/oh_my_tau.cli.rst:13:<autosummary>:1
 msgid ":py:obj:`main <oh_my_tau.cli.main>`\\ \\(\\)"
-msgstr ""
+msgstr ":py:obj:`main <oh_my_tau.cli.main>`\\ \\(\\)"
 
-#: ../api/_autosummary/oh_my_tau.cli.rst:13:<autosummary>:1 of
-#: oh_my_tau.cli.main:1
+#: ../api/_autosummary/oh_my_tau.cli.rst:13:<autosummary>:1
+#: ../../src/oh_my_tau/cli.pydocstring of oh_my_tau.cli.main:1
 msgid "Replace this process with Tau, or explain why that is not possible."
-msgstr ""
+msgstr "このプロセスをTauで置き換えるか、それが不可能な理由を説明します。"
 
 #: ../api/_autosummary/oh_my_tau.cli.rst:13:<autosummary>:1
 msgid ""
 ":py:obj:`prefer_bundled_tau <oh_my_tau.cli.prefer_bundled_tau>`\\ "
 "\\(\\[environment\\]\\)"
 msgstr ""
+":py:obj:`prefer_bundled_tau <oh_my_tau.cli.prefer_bundled_tau>`\\ "
+"\\(\\[environment\\]\\)"
 
-#: ../api/_autosummary/oh_my_tau.cli.rst:13:<autosummary>:1 of
-#: oh_my_tau.cli.prefer_bundled_tau:1
+#: ../api/_autosummary/oh_my_tau.cli.rst:13:<autosummary>:1
+#: ../../src/oh_my_tau/cli.pydocstring of oh_my_tau.cli.prefer_bundled_tau:1
 msgid "Put this package's own environment first on PATH."
-msgstr ""
+msgstr "このパッケージ自身の環境をPATHの先頭に置きます。"
 
-#: of oh_my_tau.cli.prefer_bundled_tau:3
+#: ../../src/oh_my_tau/cli.pydocstring of oh_my_tau.cli.prefer_bundled_tau:3
 msgid ""
-"Tau is a dependency, so the version installed next to this package is the"
-" one the distribution was tested against. Without this, `tau` resolves "
+"Tau is a dependency, so the version installed next to this package is the "
+"one the distribution was tested against. Without this, `tau` resolves "
 "against whatever the user happens to have on PATH, or nothing at all."
 msgstr ""
+"Tauは依存関係であるため、このパッケージの隣にインストールされたバージョンがディストリビューションのテスト対象です。これがないと、`tau`はユーザーがたまたまPATHに持っているもの、または何もないものに対して解決されます。"
