@@ -1,3 +1,13 @@
+# Pushes the refreshed lock file to the release pull request's branch with the
+# maintainer's token, not with GITHUB_TOKEN. A commit that GITHUB_TOKEN pushed
+# does not start the workflows that run on the pull request, so pushing with it
+# would send the required checks straight back to `action_required` and undo
+# what the release workflow just fixed.
+#
+# Required repository configuration:
+#   secret   TKOYAMA010_TOKEN  PAT belonging to tkoyama010 (contents write),
+#                              used to push the updated lock file.
+
 name: Update uv.lock
 
 on:
@@ -31,10 +41,10 @@ jobs:
 
       - name: Commit uv.lock
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.TKOYAMA010_TOKEN }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "tkoyama010"
+          git config user.email "tkoyama010@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git add uv.lock
           git diff --cached --quiet || git commit -m "chore: update uv.lock"

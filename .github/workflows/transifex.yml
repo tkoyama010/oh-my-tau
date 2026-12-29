@@ -1,5 +1,14 @@
 name: Transifex Sync
 
+# Opens the pull request with the maintainer's token rather than with
+# GITHUB_TOKEN: a pull request that GITHUB_TOKEN created does not start the
+# workflows that run on it, so the required checks never report.
+#
+# Required repository configuration:
+#   secret   TKOYAMA010_TOKEN  PAT belonging to tkoyama010 (contents and
+#                              pull-requests write), used to open the pull
+#                              request.
+
 on:
   push:
     branches: [ main ]
@@ -46,6 +55,7 @@ jobs:
       - name: Create pull request for updated .pot files
         uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03  # v8.1.4
         with:
+          token: ${{ secrets.TKOYAMA010_TOKEN }}
           commit-message: 'chore: update pot files'
           branch: chore/update-pot-files
           title: 'chore: update pot files'
