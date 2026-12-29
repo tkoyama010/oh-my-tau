@@ -1,0 +1,92 @@
+# Runs the tau coding agent from the Actions tab to update Transifex
+# translations, following ADR-0005
+# (docs/decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md).
+#
+# The agent writes translations through the Transifex API with curl. It never
+# edits docs/pot/ or docs/locale/ directly (those files are machine-generated
+# and repopulated from Transifex), so the working tree should stay clean and
+# no pull request should be opened.
+#
+# This job has no write permission of its own: the agent's changes go to
+# Transifex, not to the repository. A dirty working tree therefore fails the
+# run instead of opening a pull request, which is the signal we want.
+#
+# Triggers only via workflow_dispatch, so only users with Actions write
+# access can invoke it.
+#
+# Required repository configuration:
+#   secret   OMT_TOKEN  API token for the OpenRouter provider, which serves the
+#                      deepseek/deepseek-v4-flash model the action asks for by
+#                      default
+#   secret   TX_TOKEN  Transifex API token
+
+name: Tau Transifex Update
+
+on:
+  workflow_dispatch:
+    inputs:
+      lang:
+        description: 'Target language code (e.g. ja); empty means all languages'
+        required: false
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: tau-transifex
+  cancel-in-progress: false
+
+jobs:
+  tau-transifex:
+    permissions: {}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      # actionlint cannot parse the `$/` self-repository form yet
+      # (rhysd/actionlint#711), so zizmor's self-repository audit is off here.
+      - name: Run the tau coding agent
+        uses: ./.github/actions/tau-coding-agent  # zizmor: ignore[self-repository]
+        env:
+          # Environment variables set on this step reach the steps inside the
+          # composite action, which is how the agent gets the Transifex token.
+          TX_TOKEN: ${{ secrets.TX_TOKEN }}
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.OMT_TOKEN }}
+          branch: chore/transifex-${{ github.run_id }}
+          title: 'chore: update Transifex translations'
+          body: 'Translations written through the Transifex API by the tau coding agent.'
+          prompt: |-
+            Update the Transifex translations for this repository (${{ github.repository }}).
+            Organization: tkoyama010, project: oh-my-tau, resource: all resources.
+            Target language: ${{ inputs.lang && inputs.lang || 'all languages' }}.
+
+            Translations live in Transifex, not in this repository: do not edit
+            docs/pot/ or docs/locale/, which are machine-generated from Transifex.
+            Use the Transifex API v3 with curl instead, authenticating with the
+            TX_TOKEN environment variable as an `Authorization: Bearer $TX_TOKEN`
+            header. The API wants `application/vnd.api+json` on writes, and its
+            filters use the id form `o:tkoyama010:p:oh-my-tau:r:<resource>`.
+
+            1. `GET https://rest.api.transifex.com/projects?filter[organization]=o:tkoyama010`
+               lists the project id, and
+               `GET https://rest.api.transifex.com/resources?filter[project]=o:tkoyama010:p:oh-my-tau`
+               lists its resources.
+            2. `GET https://rest.api.transifex.com/resource_translations?filter[resource]=<resource id>&filter[language]=l:<lang>`
+               returns one item per source string. An item whose `strings` is null
+               is untranslated; its `id` and its `strings` key are what you need.
+            3. `PATCH https://rest.api.transifex.com/resource_translations` writes
+               up to 150 translations at once, with a JSON:API body of the shape
+               `{"data":[{"type":"resource_translations","id":"<id>","attributes":{"strings":{"<source string>":"<translation>"}}}]}`.
+
+            Follow the `links.next` cursor to page through results. Translate
+            every untranslated string you find, keeping the markup and the
+            placeholders of the source string intact. When you are done, report
+            how many strings you translated per language and list the strings you
+            skipped, for example markup-only placeholders. Leave the working tree
+            untouched.
