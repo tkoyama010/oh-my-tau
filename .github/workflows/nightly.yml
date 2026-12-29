@@ -12,7 +12,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      issues: write
     strategy:
       fail-fast: false
       matrix:
@@ -53,16 +52,34 @@ jobs:
       run: |
         pytest tests/ src/
 
-    - name: Open issue on failure
-      if: failure() && github.event_name == 'schedule'
+  # One issue and one agent run for the whole nightly run. The matrix legs
+  # fail together far more often than not, so a job per leg would open three
+  # issues for one root cause and start three agents racing to fix it.
+  report:
+    needs: nightly
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+
+    - name: Open an issue for the failure
+      id: issue
       uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v7
       with:
         script: |
-          const title = `Nightly test failure (Python ${{ matrix.python-version }}) - ${new Date().toISOString().slice(0, 10)}`;
+          const title = `Nightly test failure - ${new Date().toISOString().slice(0, 10)}`;
           const body = [
             'Nightly tests failed against the latest prerelease of Tau.',
             '',
-            `- **Python version**: ${{ matrix.python-version }}`,
             `- **Workflow run**: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
             '',
             'A prerelease Tau has probably changed the extension API this distribution uses.',
@@ -77,12 +94,47 @@ jobs:
           });
 
           const duplicate = issues.find(issue => issue.title === title);
-          if (!duplicate) {
-            await github.rest.issues.create({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              title,
-              body,
-              labels: ['nightly'],
-            });
-          }
+          const issue = duplicate ?? (await github.rest.issues.create({
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            title,
+            body,
+            labels: ['nightly'],
+          })).data;
+
+          core.setOutput('number', issue.number);
+
+    # The prompt is built from this workflow's own context, so nothing a
+    # contributor can write reaches the agent. The issue is opened just above
+    # and the run log is the failing run of this workflow.
+    - name: Ask the Tau coding agent to fix the failure
+      # actionlint cannot parse the `$/` self-repository form yet
+      # (rhysd/actionlint#711), so zizmor's self-repository audit is off here.
+      uses: ./.github/actions/tau-coding-agent  # zizmor: ignore[self-repository]
+      with:
+        github_token: ${{ secrets.TKOYAMA010_TOKEN }}
+        token: ${{ secrets.OMT_TOKEN }}  # the OpenRouter API key
+        branch: fix/nightly-${{ github.run_id }}
+        title: 'fix(ci): repair the nightly test failure'
+        body: |-
+          The weekly nightly job failed while running the test suite against the
+          latest prerelease of Tau.
+
+          - Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+          Closes #${{ steps.issue.outputs.number }}
+        prompt: |-
+          The weekly nightly job of ${{ github.repository }} failed while running
+          the test suite against the latest prerelease of Tau. Read the failure
+          first:
+
+              gh run view ${{ github.run_id }} --log-failed
+
+          Find the root cause and fix it in this repository. An upcoming Tau
+          changing the extension API this distribution uses is the likely cause:
+          adapt the distribution to the change, and narrow the Tau upper bound in
+          pyproject.toml only when the change cannot be adapted to.
+
+          Run `uv run pytest tests/ src/` before you finish. Leave your changes
+          uncommitted and unpushed: the workflow commits them and opens the pull
+          request that closes issue #${{ steps.issue.outputs.number }}.

@@ -1,0 +1,109 @@
+# Runs the Tau coding agent on a prompt and opens a pull request with what it
+# changed, following ADR-0005
+# (docs/decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md).
+#
+# The caller checks the repository out first. The agent only edits files; the
+# commit, the branch and the pull request are made here, so the agent never
+# needs push credentials of its own.
+
+name: Tau Coding Agent
+description: Run the Tau coding agent on a prompt and open a pull request with its changes.
+
+inputs:
+  github_token:
+    description: >-
+      Token used to push the branch and open the pull request. Pass a personal
+      access token so the pull request's checks start on their own; without one
+      the workflow's own token is used, and the runs it starts wait for a
+      maintainer to approve them.
+    required: false
+    default: ''
+  token:
+    description: API token for the model provider.
+    required: true
+  api_key_env:
+    description: Environment variable the provider reads its API token from.
+    required: false
+    default: OPENROUTER_API_KEY
+  provider:
+    description: Provider name from Tau's catalog.
+    required: false
+    default: openrouter
+  model:
+    description: >-
+      Model to request from the provider. Tau validates it against its own
+      catalog, so it has to be a model Tau lists for the provider.
+    required: false
+    default: deepseek/deepseek-v4-flash
+  prompt:
+    description: Task for the agent.
+    required: true
+  branch:
+    description: Branch the agent's changes are pushed to.
+    required: false
+    default: tau-agent
+  title:
+    description: Pull request title; also the commit message.
+    required: false
+    default: 'chore: apply the tau coding agent'
+  body:
+    description: Pull request body.
+    required: false
+    default: ''
+  git_name:
+    description: Name on the commit and the pull request.
+    required: false
+    default: tkoyama010
+  git_email:
+    description: Email on the commit and the pull request.
+    required: false
+    default: tkoyama010@users.noreply.github.com
+
+runs:
+  using: composite
+  steps:
+    - name: Install uv
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+
+    - name: Install the Tau coding agent
+      shell: bash
+      env:
+        UV_TOOL_BIN_DIR: ${{ runner.temp }}/tau-tool-bin
+      run: uv tool install --force oh-my-tau
+
+    - name: Run the agent
+      shell: bash
+      env:
+        UV_TOOL_BIN_DIR: ${{ runner.temp }}/tau-tool-bin
+        TAU_PROVIDER_TOKEN: ${{ inputs.token }}
+        TAU_API_KEY_ENV: ${{ inputs.api_key_env }}
+        TAU_PROVIDER: ${{ inputs.provider }}
+        TAU_MODEL: ${{ inputs.model }}
+        TAU_PROMPT: ${{ inputs.prompt }}
+        # The agent reads the issue and the failed run with `gh`.
+        GH_TOKEN: ${{ inputs.github_token || github.token }}
+      run: |
+        export "${TAU_API_KEY_ENV}=${TAU_PROVIDER_TOKEN}"
+        # `--approve` trusts the checked-out project, so the agent loads the
+        # AGENTS.md and the skills this repository commits. Project trust
+        # decides which project inputs load; it is not a sandbox.
+        "${UV_TOOL_BIN_DIR}/oh-my-tau" --provider "${TAU_PROVIDER}" \
+          --model "${TAU_MODEL}" --approve --print "${TAU_PROMPT}"
+
+    - name: Warn when no personal access token was given
+      if: inputs.github_token == ''
+      shell: bash
+      run: |-
+        echo "::warning::No github_token input was given, so the pull request is opened with the workflow's own token and its checks wait for a maintainer to approve them. Set a personal access token and pass it as github_token to avoid that."
+
+    - name: Open a pull request
+      uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03  # v8.1.4
+      with:
+        token: ${{ inputs.github_token || github.token }}
+        branch: ${{ inputs.branch }}
+        base: main
+        title: ${{ inputs.title }}
+        body: ${{ inputs.body }}
+        commit-message: ${{ inputs.title }}
+        author: '${{ inputs.git_name }} <${{ inputs.git_email }}>'
+        committer: '${{ inputs.git_name }} <${{ inputs.git_email }}>'
