@@ -24,6 +24,7 @@ oh-my-tau sessions
 | Command | Extension | What it does |
 | --- | --- | --- |
 | `/omt` | `omt` | Reports the `oh-my-tau` and Tau versions |
+| — | `lsp` | Adds the `lsp_hover`, `lsp_definition`, `lsp_references` and `lsp_rename` tools |
 | — | `memory` | Adds the `memory_add` and `memory_search` tools |
 | — | `anchored_edit` | Adds the `edit_anchored` tool |
 | `/approve` | `approval_gate` | Confirms `bash`, `write` and `edit` before they run |
@@ -100,6 +101,28 @@ session that wrote it. At session start the newest notes are added to the system
 prompt as a `Project memory` section. That section is capped at 4000
 characters, and when notes are left out it says how many, so the limit is never
 crossed silently.
+
+
+### lsp
+
+The `lsp` extension reads code the way an editor does. `lsp_hover`,
+`lsp_definition`, `lsp_references` and `lsp_rename` ask the language server for
+the file's language, so an answer comes from the compiler rather than from a
+text search. Positions are 1-based, the way a model counts lines, and are
+converted to LSP's 0-based UTF-16 positions by the extension.
+
+A server is discovered per file type — `pyright-langserver` or `pylsp` for
+Python, `typescript-language-server` for TypeScript and JavaScript,
+`rust-analyzer`, `gopls`, `clangd` — started on first use, kept for the
+session, and shut down with it. When none is installed the tool says which
+commands it looked for, so a missing server is a next step rather than a hang.
+Every request has a timeout, and a server that misses one is stopped instead of
+being waited on.
+
+`lsp_rename` applies the server's `WorkspaceEdit` and reports the files it
+changed. A server that asks to create, rename or delete files is refused,
+because that is a decision for the user rather than a side effect of a tool
+call.
 
 
 ### web_access
