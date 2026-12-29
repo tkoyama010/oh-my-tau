@@ -1,408 +1,446 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2026, Tetsuo Koyama
+# Copyright (C) 2023, Tetsuo Koyama
 # This file is distributed under the same license as the oh-my-tau package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
-#
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Tetsuo Koyama <tkoyama010@gmail.com>, 2026
+# 
+#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: oh-my-tau\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 15:08+0900\n"
-"PO-Revision-Date: 2026-12-27 15:00+0900\n"
-"Last-Translator: Tetsuo Koyama <contact@tetsuo-koyama.dev>\n"
-"Language: ja\n"
-"Language-Team: ja\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"POT-Creation-Date: 2023-11-14 22:13+0000\n"
+"PO-Revision-Date: 2026-12-27 07:55+0000\n"
+"Last-Translator: Tetsuo Koyama <tkoyama010@gmail.com>, 2026\n"
+"Language-Team: Japanese (https://app.transifex.com/tkoyama010/teams/312789/ja/)\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:9
 msgid "Keep Architecture Diagrams as Mermaid C4 Fences, Not Structurizr DSL"
-msgstr ""
+msgstr "アーキテクチャ図はStructurizr DSLではなくMermaid C4フェンスとして維持する"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:11
 msgid "Context and Problem Statement"
-msgstr ""
+msgstr "コンテキストと問題の説明"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:13
 msgid ""
 "oh-my-tau has no architecture diagram. The only description of how the "
 "pieces fit together is prose: the README's \"Not a fork\" section and "
-"[docs/explanation/distribution-not-a-fork.md](../explanation"
-"/distribution-not-a-fork.md) explain that a console script execs Tau with"
-" a bundled extension directory, that one extension registers a slash "
-"command, and that Tau itself is a dependency rather than vendored code. "
-"The release and documentation tooling around that is described in "
-"separate pages. A reader who wants to know which component talks to which"
-" still has to reconstruct it from the source."
+"[docs/explanation/distribution-not-a-fork.md](../explanation/distribution-"
+"not-a-fork.md) explain that a console script execs Tau with a bundled "
+"extension directory, that one extension registers a slash command, and that "
+"Tau itself is a dependency rather than vendored code. The release and "
+"documentation tooling around that is described in separate pages. A reader "
+"who wants to know which component talks to which still has to reconstruct it"
+" from the source."
 msgstr ""
+"oh-my-tauにはアーキテクチャ図がありません。各部分がどのように組み合わさっているかの説明は散文のみです。READMEの「Not a "
+"fork」セクションと[docs/explanation/distribution-not-a-"
+"fork.md](../explanation/distribution-not-a-"
+"fork.md)では、コンソールスクリプトがバンドルされた拡張ディレクトリでTauを実行すること、1つの拡張機能がスラッシュコマンドを登録すること、Tau自体がベンダリングされたコードではなく依存関係であることを説明しています。その周辺のリリースとドキュメンテーションツールは別のページで説明されています。どのコンポーネントがどのコンポーネントと通信するのかを知りたい読者は、依然としてソースから再構築する必要があります。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:15
 msgid ""
 "[Structurizr DSL](https://docs.structurizr.com/dsl) is the C4 model's "
 "reference implementation: one text model from which several C4 views are "
 "generated, so a renamed container changes in one place. Should oh-my-tau "
-"adopt Structurizr DSL as the source of truth for its architecture "
-"diagrams, or describe its architecture with a lighter diagrams-as-code "
-"tool?"
+"adopt Structurizr DSL as the source of truth for its architecture diagrams, "
+"or describe its architecture with a lighter diagrams-as-code tool?"
 msgstr ""
+"[Structurizr "
+"DSL](https://docs.structurizr.com/dsl)はC4モデルのリファレンス実装です。1つのテキストモデルから複数のC4ビューが生成されるため、名前が変更されたコンテナは1箇所で変更されます。oh-"
+"my-tauはアーキテクチャ図の信頼できる情報源としてStructurizr DSLを採用すべきでしょうか、それともより軽量なdiagrams-as-"
+"codeツールでアーキテクチャを記述すべきでしょうか？"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:17
 msgid "Decision Drivers"
-msgstr ""
+msgstr "決定の要因"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:19
 msgid ""
 "**Toolchain already in place**: contributors install `uv` only (see "
-"[AGENTS.md](../../AGENTS.md)). This repository has no JavaScript build "
-"and no second runtime. A diagram tool must not be the reason a third one "
-"appears on every machine and in CI."
+"[AGENTS.md](../../AGENTS.md)). This repository has no JavaScript build and "
+"no second runtime. A diagram tool must not be the reason a third one appears"
+" on every machine and in CI."
 msgstr ""
+"**ツールチェーンは既に整っている**：コントリビューターは`uv`のみをインストールします（[AGENTS.md](../../AGENTS.md)参照）。このリポジトリにはJavaScriptビルドもセカンドランタイムもありません。図ツールが、すべてのマシンとCIに3つ目のツールが出現する理由になってはいけません。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:20
 msgid ""
 "**Reviewable in a PR diff**: diagram source must be plain text that a "
 "reviewer reads in the GitHub diff, like the code it describes."
 msgstr ""
+"**PR差分でレビュー可能**：図のソースは、それが記述するコードと同様に、レビュアーがGitHub差分で読めるプレーンテキストでなければなりません。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:21
 msgid ""
-"**Rendered where it lives**: GitHub renders Mermaid fences in Markdown, "
-"and the documentation build is Sphinx with MyST for Read the Docs. A "
-"diagram that needs a pre-render step is a diagram that goes stale."
+"**Rendered where it lives**: GitHub renders Mermaid fences in Markdown, and "
+"the documentation build is Sphinx with MyST for Read the Docs. A diagram "
+"that needs a pre-render step is a diagram that goes stale."
 msgstr ""
+"**その場でレンダリング**：GitHubはMarkdown内のMermaidフェンスをレンダリングし、ドキュメンテーションビルドはRead the "
+"Docs用にMySTを使用したSphinxです。プリレンダリングステップが必要な図は、古くなる図です。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:22
 msgid ""
 "**Generated-artifact policy**: `dist/` is built, not committed, and "
-"AGENTS.md forbids committing generated artifacts. Exported SVG, PNG or "
-"HTML diagrams would violate the same rule."
+"AGENTS.md forbids committing generated artifacts. Exported SVG, PNG or HTML "
+"diagrams would violate the same rule."
 msgstr ""
+"**生成成果物ポリシー**：`dist/`はビルドされ、コミットされません。AGENTS.mdは生成された成果物のコミットを禁止しています。エクスポートされたSVG、PNG、HTML図は同じルールに違反します。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:23
 msgid ""
 "**Model size**: the system is one console entry point, one bundled "
-"extension, and one dependency. That is a context view and a container "
-"view, not a component catalogue."
+"extension, and one dependency. That is a context view and a container view, "
+"not a component catalogue."
 msgstr ""
+"**モデルサイズ**：システムは1つのコンソールエントリポイント、1つのバンドル拡張機能、1つの依存関係です。それはコンテキストビューとコンテナビューであり、コンポーネントカタログではありません。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:24
 msgid ""
 "**Consistency across views**: a modelling tool earns its cost only when "
 "several views must agree with each other; hand-maintained views drift."
 msgstr ""
+"**ビュー間の一貫性**：モデリングツールは、複数のビューが互いに一致しなければならない場合にのみコストに見合います。手動で維持されるビューは乖離します。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:25
 msgid ""
-"**Maintenance cost**: a single maintainer carries every pinned dependency"
-" and CI step added here."
-msgstr ""
+"**Maintenance cost**: a single maintainer carries every pinned dependency "
+"and CI step added here."
+msgstr "**メンテナンスコスト**：単一のメンテナーが、ここで追加されたすべての固定依存関係とCIステップを負担します。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:26
 msgid ""
 "**Cross-repository consistency**: the same question is open for the "
-"maintainer's other packages, so this record should be readable as a "
-"decision that can be reused there rather than one that quietly commits "
-"them."
+"maintainer's other packages, so this record should be readable as a decision"
+" that can be reused there rather than one that quietly commits them."
 msgstr ""
+"**リポジトリ間の一貫性**：同じ質問がメンテナーの他のパッケージにも開かれています。そのため、この記録はそれらを静かにコミットするものではなく、そこで再利用できる決定として読めるべきです。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:28
 msgid "Considered Options"
-msgstr ""
+msgstr "検討した選択肢"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:30
 msgid "Do nothing; keep the architecture description in prose."
-msgstr ""
+msgstr "何もしない。アーキテクチャの説明を散文のまま維持する。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:31
 msgid ""
 "Write Mermaid C4 fences in Markdown, rendered by GitHub and by the docs "
 "build."
-msgstr ""
+msgstr "MarkdownにMermaid C4フェンスを書き、GitHubとドキュメントビルドでレンダリングする。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:32
 msgid ""
 "Use Structurizr DSL as the model, exporting Mermaid or PlantUML for "
 "embedding."
-msgstr ""
+msgstr "Structurizr DSLをモデルとして使用し、埋め込み用にMermaidまたはPlantUMLをエクスポートする。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:33
 msgid ""
 "Adopt Structurizr DSL here as a pilot for the maintainer's other "
 "repositories."
-msgstr ""
+msgstr "メンテナーの他のリポジトリのパイロットとして、ここでStructurizr DSLを採用する。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:34
 msgid "Write C4-PlantUML text and render it in the docs build."
-msgstr ""
+msgstr "C4-PlantUMLテキストを書き、ドキュメントビルドでレンダリングする。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:36
 msgid "Decision Outcome"
-msgstr ""
+msgstr "決定結果"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:38
 msgid ""
-"Chosen option: \"Write Mermaid C4 fences in Markdown, rendered by GitHub "
-"and by the docs build\" (proposed, not yet accepted), because it renders "
-"where the documentation already lives with no build step and no third "
-"runtime, while Structurizr DSL would add a Java or Docker toolchain to "
-"contributor machines and CI to produce views for a model that has two "
-"levels."
+"Chosen option: \"Write Mermaid C4 fences in Markdown, rendered by GitHub and"
+" by the docs build\" (proposed, not yet accepted), because it renders where "
+"the documentation already lives with no build step and no third runtime, "
+"while Structurizr DSL would add a Java or Docker toolchain to contributor "
+"machines and CI to produce views for a model that has two levels."
 msgstr ""
+"選択したオプション：「MarkdownにMermaid "
+"C4フェンスを書き、GitHubとドキュメントビルドでレンダリングする」（提案済み、未承認）。なぜなら、ビルドステップやサードランタイムなしでドキュメントが既に存在する場所でレンダリングされる一方、Structurizr"
+" DSLは2つのレベルを持つモデルのビューを生成するために、コントリビューターマシンとCIにJavaまたはDockerツールチェーンを追加するからです。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:40
 msgid ""
-"Structurizr's distinguishing feature is one model generating many "
-"consistent views, and that feature does not pay for its toolchain at this"
-" model size. The trade is recorded honestly below: Mermaid C4 is not the "
-"C4 reference implementation, and nothing checks the views against each "
-"other. If the architecture grows to the point where several views must "
-"stay consistent, the third option becomes the cheaper one and this record"
-" should be superseded."
+"Structurizr's distinguishing feature is one model generating many consistent"
+" views, and that feature does not pay for its toolchain at this model size. "
+"The trade is recorded honestly below: Mermaid C4 is not the C4 reference "
+"implementation, and nothing checks the views against each other. If the "
+"architecture grows to the point where several views must stay consistent, "
+"the third option becomes the cheaper one and this record should be "
+"superseded."
 msgstr ""
+"Structurizrの特徴は1つのモデルから多くの一貫したビューを生成することですが、その特徴はこのモデルサイズではツールチェーンのコストに見合いません。このトレードオフは以下に正直に記録されています。Mermaid"
+" "
+"C4はC4のリファレンス実装ではなく、ビュー同士をチェックするものもありません。アーキテクチャが複数のビューを一貫させなければならないほど成長した場合、3つ目のオプションがより安価になり、この記録は置き換えられるべきです。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:42
 msgid ""
 "This is deliberately the same conclusion the maintainer's other packages "
 "reached for the same question. It is recorded here as well because the "
 "reasoning is easiest to check against the smallest system, and because a "
-"reusable decision needs a home that is not tied to the package that "
-"raised it."
+"reusable decision needs a home that is not tied to the package that raised "
+"it."
 msgstr ""
+"これは意図的に、メンテナーの他のパッケージが同じ質問に対して到達したのと同じ結論です。ここにも記録されているのは、その推論が最小のシステムに対して最もチェックしやすく、再利用可能な決定にはそれを提起したパッケージに結びつかない拠点が必要だからです。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:44
 msgid "Consequences"
-msgstr ""
+msgstr "結果"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:46
 msgid ""
-"Good, because a diagram is a fenced block in a Markdown or MyST file: it "
-"is reviewed in the diff, and GitHub renders it with no build step."
+"Good, because a diagram is a fenced block in a Markdown or MyST file: it is "
+"reviewed in the diff, and GitHub renders it with no build step."
 msgstr ""
+"良い点：図がMarkdownまたはMySTファイルのフェンスブロックであるため。差分でレビューされ、GitHubがビルドステップなしでレンダリングします。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:47
 msgid ""
-"Good, because no contributor installs Java or Docker, and no CI step, "
-"pinned action, or generated image is added to a repository whose "
-"contributor toolchain is `uv` alone."
+"Good, because no contributor installs Java or Docker, and no CI step, pinned"
+" action, or generated image is added to a repository whose contributor "
+"toolchain is `uv` alone."
 msgstr ""
+"良い点：コントリビューターがJavaやDockerをインストールする必要がなく、コントリビューターツールチェーンが`uv`のみのリポジトリにCIステップ、固定アクション、生成画像が追加されないため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:48
 msgid ""
-"Good, because the same fence renders in the Sphinx docs, so the diagram "
-"and the surrounding prose cannot diverge across two copies."
-msgstr ""
+"Good, because the same fence renders in the Sphinx docs, so the diagram and "
+"the surrounding prose cannot diverge across two copies."
+msgstr "良い点：同じフェンスがSphinxドキュメントでもレンダリングされるため、図と周囲の散文が2つのコピー間で乖離できないため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:49
 msgid ""
 "Good, because the decision transfers to the maintainer's other packages "
 "without a trial period, since it adds nothing that would have to be "
 "trialled."
-msgstr ""
+msgstr "良い点：この決定は試用期間なしでメンテナーの他のパッケージに移行できるため。試行する必要があるものを何も追加しないからです。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:50
 msgid ""
-"Bad, because Mermaid's C4 syntax mirrors PlantUML's and covers a subset "
-"of the notation, so the diagrams are C4-shaped rather than strict C4."
+"Bad, because Mermaid's C4 syntax mirrors PlantUML's and covers a subset of "
+"the notation, so the diagrams are C4-shaped rather than strict C4."
 msgstr ""
+"悪い点：MermaidのC4構文がPlantUMLのものを模倣しており、表記法のサブセットをカバーしているため、図は厳密なC4ではなくC4風になるため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:51
 msgid ""
-"Bad, because Mermaid offers little control over layout, so a large "
-"diagram has to be split rather than rearranged."
-msgstr ""
+"Bad, because Mermaid offers little control over layout, so a large diagram "
+"has to be split rather than rearranged."
+msgstr "悪い点：Mermaidはレイアウトの制御がほとんどできないため、大きな図は再配置ではなく分割する必要があるため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:52
 msgid ""
-"Bad, because nothing enforces agreement between the context and container"
-" views; a rename must be applied by hand in each fence."
-msgstr ""
+"Bad, because nothing enforces agreement between the context and container "
+"views; a rename must be applied by hand in each fence."
+msgstr "悪い点：コンテキストビューとコンテナビューの間の一致を強制するものがないため。名前の変更は各フェンスで手動で適用する必要があります。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:53
 msgid ""
 "Bad, because there is no machine-readable architecture model for other "
 "tooling to consume later."
-msgstr ""
+msgstr "悪い点：後で他のツールが利用するための機械可読なアーキテクチャモデルがないため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:54
 msgid ""
 "Neutral, because the documentation build needs a Mermaid directive "
-"(`sphinxcontrib-mermaid`) for the fences to render on Read the Docs; that"
-" is one documentation-only dependency, added when the first diagram lands"
-" rather than now."
+"(`sphinxcontrib-mermaid`) for the fences to render on Read the Docs; that is"
+" one documentation-only dependency, added when the first diagram lands "
+"rather than now."
 msgstr ""
+"中立：ドキュメントビルドがRead the DocsでフェンスをレンダリングするためにMermaidディレクティブ（`sphinxcontrib-"
+"mermaid`）を必要とするため。それは1つのドキュメント専用依存関係で、今ではなく最初の図が追加されたときに追加されます。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:56
 msgid "Confirmation"
-msgstr ""
+msgstr "確認"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:58
 msgid ""
-"Compliance is confirmed at review time: a diagram added under `docs/` is "
-"a `mermaid` fence in a Markdown or MyST file, and a pull request that "
-"adds a diagram toolchain (Java, Docker, or a Node diagram CLI), a "
-"committed generated diagram image, or a new CI step for diagrams is "
-"rejected unless it supersedes this record. The ADR status moves from "
-"`proposed` to `accepted` or `rejected` after discussion in the pull "
-"request that carries this record."
+"Compliance is confirmed at review time: a diagram added under `docs/` is a "
+"`mermaid` fence in a Markdown or MyST file, and a pull request that adds a "
+"diagram toolchain (Java, Docker, or a Node diagram CLI), a committed "
+"generated diagram image, or a new CI step for diagrams is rejected unless it"
+" supersedes this record. The ADR status moves from `proposed` to `accepted` "
+"or `rejected` after discussion in the pull request that carries this record."
 msgstr ""
+"遵守はレビュー時に確認されます。`docs/`の下に追加された図はMarkdownまたはMySTファイルの`mermaid`フェンスであり、図ツールチェーン（Java、Docker、Node図CLI）、コミットされた生成図画像、または図用の新しいCIステップを追加するプルリクエストは、この記録を置き換えない限り拒否されます。ADRステータスは、この記録を運ぶプルリクエストでの議論の後、`proposed`から`accepted`または`rejected`に移行します。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:60
 msgid "Pros and Cons of the Options"
-msgstr ""
+msgstr "各オプションの長所と短所"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:62
 msgid "Do nothing; keep the architecture description in prose"
-msgstr ""
+msgstr "何もしない。アーキテクチャの説明を散文のまま維持する"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:64
 msgid ""
-"Leave [docs/explanation/distribution-not-a-fork.md](../explanation"
-"/distribution-not-a-fork.md) and the README as the description of the "
-"architecture."
+"Leave [docs/explanation/distribution-not-a-"
+"fork.md](../explanation/distribution-not-a-fork.md) and the README as the "
+"description of the architecture."
 msgstr ""
+"[docs/explanation/distribution-not-a-fork.md](../explanation/distribution-"
+"not-a-fork.md)とREADMEをアーキテクチャの説明として残す。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:66
 msgid ""
-"Good, because it adds nothing to maintain and nothing to the "
-"contributor's toolchain."
-msgstr ""
+"Good, because it adds nothing to maintain and nothing to the contributor's "
+"toolchain."
+msgstr "良い点：維持するものもコントリビューターツールチェーンに追加するものもないため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:67
 msgid ""
-"Good, because prose can explain intent and history, which a diagram "
-"cannot."
-msgstr ""
+"Good, because prose can explain intent and history, which a diagram cannot."
+msgstr "良い点：散文が意図と歴史を説明できるため。図ではできません。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:68
 msgid ""
-"Bad, because a reader still reconstructs the component boundaries and the"
-" data flow from source."
-msgstr ""
+"Bad, because a reader still reconstructs the component boundaries and the "
+"data flow from source."
+msgstr "悪い点：読者が依然としてソースからコンポーネントの境界とデータフローを再構築する必要があるため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:69
 msgid ""
-"Bad, because the description can drift from the code with nothing to "
-"compare it against."
-msgstr ""
+"Bad, because the description can drift from the code with nothing to compare"
+" it against."
+msgstr "悪い点：説明が比較対象なしにコードから乖離する可能性があるため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:71
 msgid "Write Mermaid C4 fences in Markdown (proposed)"
-msgstr ""
+msgstr "MarkdownにMermaid C4フェンスを書く（提案済み）"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:73
 msgid ""
-"Add `C4Context` and `C4Container` fences to the explanation pages; GitHub"
-" renders them, and the Sphinx build renders them for Read the Docs."
+"Add `C4Context` and `C4Container` fences to the explanation pages; GitHub "
+"renders them, and the Sphinx build renders them for Read the Docs."
 msgstr ""
+"説明ページに`C4Context`と`C4Container`フェンスを追加します。GitHubがレンダリングし、SphinxビルドがRead the "
+"Docs用にレンダリングします。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:75
 msgid ""
 "Good, because GitHub renders Mermaid in Markdown natively, with no build "
 "step and no CI job."
-msgstr ""
+msgstr "良い点：GitHubがMarkdown内のMermaidをネイティブにレンダリングし、ビルドステップもCIジョブも不要なため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:76
 msgid ""
-"Good, because the source is text and lives next to the prose it "
-"illustrates, so both change in one diff."
-msgstr ""
+"Good, because the source is text and lives next to the prose it illustrates,"
+" so both change in one diff."
+msgstr "良い点：ソースがテキストであり、説明する散文の隣にあるため、両方が1つの差分で変更されるため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:77
 msgid ""
-"Good, because Mermaid is already the diagram convention readers recognise"
-" in Markdown repositories, and it needs no runtime beyond the browser "
-"that renders it."
+"Good, because Mermaid is already the diagram convention readers recognise in"
+" Markdown repositories, and it needs no runtime beyond the browser that "
+"renders it."
 msgstr ""
+"良い点：Mermaidは既に読者がMarkdownリポジトリで認識する図の慣習であり、それをレンダリングするブラウザ以外のランタイムを必要としないため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:78
 msgid ""
-"Neutral, because the docs build needs a Mermaid directive "
-"(`sphinxcontrib-mermaid`) if the diagrams are to appear on Read the Docs;"
-" that is one documentation-only dependency."
+"Neutral, because the docs build needs a Mermaid directive (`sphinxcontrib-"
+"mermaid`) if the diagrams are to appear on Read the Docs; that is one "
+"documentation-only dependency."
 msgstr ""
+"中立：図をRead the Docsに表示する場合、ドキュメントビルドはMermaidディレクティブ（`sphinxcontrib-"
+"mermaid`）を必要とするため。それは1つのドキュメント専用依存関係です。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:79
 msgid ""
 "Bad, because Mermaid C4 is a PlantUML-compatible subset, not the C4 "
 "reference implementation."
-msgstr ""
+msgstr "悪い点：Mermaid C4はC4のリファレンス実装ではなく、PlantUML互換のサブセットであるため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:80
 msgid ""
 "Bad, because layout is largely automatic, so an over-full view cannot be "
 "hand-arranged."
-msgstr ""
+msgstr "悪い点：レイアウトがほぼ自動であるため、過密なビューを手動で配置できないため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:81
 msgid ""
-"Bad, because each view is a separate fence, so consistency between views "
-"is a review responsibility rather than a tool guarantee."
-msgstr ""
+"Bad, because each view is a separate fence, so consistency between views is "
+"a review responsibility rather than a tool guarantee."
+msgstr "悪い点：各ビューが別々のフェンスであるため、ビュー間の一貫性はツールの保証ではなくレビュー責任であるため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:83
 msgid "Use Structurizr DSL as the model"
-msgstr ""
+msgstr "Structurizr DSLをモデルとして使用する"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:85
 msgid ""
 "Keep `workspace.dsl` in the repository, view it with the `playground` or "
-"`local` command, and `export` it to Mermaid, PlantUML, or a static HTML "
-"site for the docs."
+"`local` command, and `export` it to Mermaid, PlantUML, or a static HTML site"
+" for the docs."
 msgstr ""
+"`workspace.dsl`をリポジトリに保持し、`playground`または`local`コマンドで表示し、ドキュメント用にMermaid、PlantUML、または静的HTMLサイトに`export`します。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:87
 msgid ""
-"Good, because it is the C4 model's reference implementation, maintained "
-"by the author of C4, and Apache-2.0 licensed."
-msgstr ""
+"Good, because it is the C4 model's reference implementation, maintained by "
+"the author of C4, and Apache-2.0 licensed."
+msgstr "良い点：C4モデルのリファレンス実装であり、C4の作者によって維持され、Apache-2.0ライセンスであるため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:88
 msgid ""
 "Good, because one model generates every view, so a renamed container is "
 "corrected once."
-msgstr ""
+msgstr "良い点：1つのモデルがすべてのビューを生成するため、名前が変更されたコンテナは一度修正するだけですむため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:89
 msgid ""
-"Good, because `playground`, `local`, and `export` are free and open "
-"source, so no licence is needed for this use; only the `server` command "
-"is licensed."
+"Good, because `playground`, `local`, and `export` are free and open source, "
+"so no licence is needed for this use; only the `server` command is licensed."
 msgstr ""
+"良い点：`playground`、`local`、`export`は無料でオープンソースであるため、この使用にはライセンスは不要です。`server`コマンドのみがライセンスされています。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:90
 msgid ""
-"Neutral, because the export step is a build step: the exported Mermaid or"
-" PlantUML is a generated artifact, which this repository's policy says "
-"not to commit."
+"Neutral, because the export step is a build step: the exported Mermaid or "
+"PlantUML is a generated artifact, which this repository's policy says not to"
+" commit."
 msgstr ""
+"中立：エクスポートステップはビルドステップであるため。エクスポートされたMermaidまたはPlantUMLは生成された成果物であり、このリポジトリのポリシーはコミットしないとしています。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:91
 msgid ""
 "Bad, because the binaries ship as a Docker image or a Java `.war`, so "
 "contributors and CI need Docker or a Java runtime alongside `uv`."
 msgstr ""
+"悪い点：バイナリがDockerイメージまたはJavaの`.war`として提供されるため、コントリビューターとCIは`uv`に加えてDockerまたはJavaランタイムを必要とするため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:92
 msgid ""
-"Bad, because the export formats do not support all the shapes and "
-"features of the Structurizr renderer, so what reviewers see locally is "
-"not exactly what the docs show."
+"Bad, because the export formats do not support all the shapes and features "
+"of the Structurizr renderer, so what reviewers see locally is not exactly "
+"what the docs show."
 msgstr ""
+"悪い点：エクスポート形式がStructurizrレンダラーのすべての形状と機能をサポートしているわけではないため、レビュアーがローカルで見るものとドキュメントが表示するものが正確に一致しないため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:93
 msgid ""
 "Bad, because the value of a single model is only realised with several "
 "views; at two views it is toolchain cost without the payoff."
-msgstr ""
+msgstr "悪い点：単一モデルの価値は複数のビューでのみ実現されるため。2つのビューでは、見返りのないツールチェーンコストです。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:95
 msgid ""
 "Adopt Structurizr DSL here as a pilot for the maintainer's other "
 "repositories"
-msgstr ""
+msgstr "メンテナーの他のリポジトリのパイロットとして、ここでStructurizr DSLを採用する"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:97
 msgid ""
@@ -410,30 +448,31 @@ msgid ""
 "repository's documentation build, and let the result decide whether the "
 "other packages adopt it."
 msgstr ""
+"ここで`workspace.dsl`を保持し、このリポジトリのドキュメントビルドでDockerまたはJavaの依存関係を受け入れ、その結果が他のパッケージが採用するかどうかを決定するようにします。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:99
 msgid ""
-"Good, because this is the smallest model of the maintainer's "
-"repositories, so a toolchain cost is paid on the least complex system."
-msgstr ""
+"Good, because this is the smallest model of the maintainer's repositories, "
+"so a toolchain cost is paid on the least complex system."
+msgstr "良い点：これはメンテナーのリポジトリの中で最小のモデルであるため、ツールチェーンコストは最も複雑でないシステムで支払われるため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:100
 msgid ""
-"Good, because the playground runs in a browser with no install, so a "
-"pilot can start before any CI change is made."
-msgstr ""
+"Good, because the playground runs in a browser with no install, so a pilot "
+"can start before any CI change is made."
+msgstr "良い点：プレイグラウンドがインストール不要でブラウザで実行されるため、CI変更が行われる前にパイロットを開始できるため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:101
 msgid ""
-"Good, because a decision validated here is cheaper to apply elsewhere "
-"than a decision made on a larger system and then carried here."
-msgstr ""
+"Good, because a decision validated here is cheaper to apply elsewhere than a"
+" decision made on a larger system and then carried here."
+msgstr "良い点：ここで検証された決定は、より大きなシステムで行われた決定をここに持ち込むよりも、他の場所に適用するコストが低いため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:102
 msgid ""
 "Neutral, because a pilot only answers the question if the export step is "
 "exercised where it would be used, which is the part that costs."
-msgstr ""
+msgstr "中立：パイロットは、エクスポートステップが使用される場所で実行された場合にのみ質問に答えるため。それがコストのかかる部分です。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:103
 msgid ""
@@ -441,58 +480,62 @@ msgid ""
 "exactly the toolchain driver this repository currently does not have to "
 "trade away."
 msgstr ""
+"悪い点：ドキュメントビルドにDockerまたはJavaが必要になるため。これはまさにこのリポジトリが現在トレードアウェイする必要のないツールチェーンドライバーです。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:104
 msgid ""
 "Bad, because a pilot that is abandoned leaves a `workspace.dsl` and a CI "
 "step behind in a repository whose value is being small."
-msgstr ""
+msgstr "悪い点：放棄されたパイロットは、価値が小さいことにあるリポジトリに`workspace.dsl`とCIステップを残すため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:105
 msgid ""
 "Bad, because the pilot answers a question this repository does not need "
-"answered: its architecture has two levels, and the tool's advantage "
-"appears at three or more."
+"answered: its architecture has two levels, and the tool's advantage appears "
+"at three or more."
 msgstr ""
+"悪い点：パイロットがこのリポジトリが答える必要のない質問に答えるため。そのアーキテクチャは2つのレベルを持ち、ツールの利点は3つ以上で現れます。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:107
 msgid "Write C4-PlantUML text and render it in the docs build"
-msgstr ""
+msgstr "C4-PlantUMLテキストを書き、ドキュメントビルドでレンダリングする"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:109
 msgid ""
 "Keep `.puml` files with the C4-PlantUML standard library and render them "
 "during the Sphinx build."
-msgstr ""
+msgstr "C4-PlantUML標準ライブラリで`.puml`ファイルを保持し、Sphinxビルド中にレンダリングします。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:111
 msgid ""
-"Good, because C4-PlantUML implements the C4 notation closely, including "
-"the shapes Mermaid omits."
-msgstr ""
+"Good, because C4-PlantUML implements the C4 notation closely, including the "
+"shapes Mermaid omits."
+msgstr "良い点：C4-PlantUMLがMermaidが省略する形状を含め、C4表記法を忠実に実装しているため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:112
 msgid ""
 "Good, because Graphviz layout quality is better than Mermaid's on dense "
 "diagrams."
-msgstr ""
+msgstr "良い点：Graphvizのレイアウト品質が密集した図でMermaidよりも優れているため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:113
 msgid ""
-"Bad, because the docs build then needs a PlantUML renderer (Java or a "
-"remote service), which is the same toolchain objection raised against "
-"Structurizr DSL."
+"Bad, because the docs build then needs a PlantUML renderer (Java or a remote"
+" service), which is the same toolchain objection raised against Structurizr "
+"DSL."
 msgstr ""
+"悪い点：ドキュメントビルドにPlantUMLレンダラー（Javaまたはリモートサービス）が必要になるため。これはStructurizr "
+"DSLに対して提起されたのと同じツールチェーンの異議です。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:114
 msgid ""
-"Bad, because PlantUML source is not rendered by GitHub, so the diagram is"
-" invisible in the pull request diff."
-msgstr ""
+"Bad, because PlantUML source is not rendered by GitHub, so the diagram is "
+"invisible in the pull request diff."
+msgstr "悪い点：PlantUMLソースはGitHubによってレンダリングされないため、プルリクエストの差分で図が表示されないため。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:116
 msgid "More Information"
-msgstr ""
+msgstr "詳細情報"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:118
 msgid ""
@@ -502,25 +545,33 @@ msgid ""
 "licensing](https://docs.structurizr.com/commands), and "
 "[binaries](https://docs.structurizr.com/binaries)."
 msgstr ""
+"[Structurizr "
+"DSL](https://docs.structurizr.com/dsl)、[`export`コマンド](https://docs.structurizr.com/export)、[`local`コマンド](https://docs.structurizr.com/local)、[コマンドとライセンス](https://docs.structurizr.com/commands)、[バイナリ](https://docs.structurizr.com/binaries)。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:119
 msgid "[Mermaid C4 diagrams](https://mermaid.js.org/syntax/c4.html)."
-msgstr ""
+msgstr "[Mermaid C4図](https://mermaid.js.org/syntax/c4.html)。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:120
 msgid ""
-"[The C4 model](https://c4model.com/) and [C4-PlantUML](https://github.com"
-"/plantuml-stdlib/C4-PlantUML)."
+"[The C4 model](https://c4model.com/) and "
+"[C4-PlantUML](https://github.com/plantuml-stdlib/C4-PlantUML)."
 msgstr ""
+"[C4モデル](https://c4model.com/)と[C4-PlantUML](https://github.com/plantuml-"
+"stdlib/C4-PlantUML)。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:121
 msgid ""
-"[docs/explanation/distribution-not-a-fork.md](../explanation"
-"/distribution-not-a-fork.md), the prose this record would accompany."
+"[docs/explanation/distribution-not-a-fork.md](../explanation/distribution-"
+"not-a-fork.md), the prose this record would accompany."
 msgstr ""
+"[docs/explanation/distribution-not-a-fork.md](../explanation/distribution-"
+"not-a-fork.md)、この記録が伴う散文。"
 
 #: ../decisions/0004-use-structurizr-dsl-for-architecture-diagrams.md:122
 msgid ""
 "[ADR-0000](0000-use-markdown-architectural-decision-records.md) for the "
 "record format used here."
 msgstr ""
+"ここで使用されている記録形式については[ADR-0000](0000-use-markdown-architectural-decision-"
+"records.md)を参照。"
