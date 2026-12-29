@@ -1,0 +1,413 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2023, Tetsuo Koyama
+# This file is distributed under the same license as the oh-my-tau package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Tetsuo Koyama <tkoyama010@gmail.com>, 2026
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: oh-my-tau\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-11-14 22:13+0000\n"
+"PO-Revision-Date: 2026-12-29 06:47+0000\n"
+"Last-Translator: Tetsuo Koyama <tkoyama010@gmail.com>, 2026\n"
+"Language-Team: Japanese (https://app.transifex.com/tkoyama010/teams/312789/ja/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:9
+msgid "Use the Tau Coding Agent Action from GitHub Actions"
+msgstr "GitHub Actions からの Tau コーディングエージェントアクションの使用"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:11
+msgid "Context and Problem Statement"
+msgstr "コンテキストと問題の説明"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:13
+msgid ""
+"[ADR-0003](0003-use-the-pi-coding-agent-from-github-actions.md) wired the Pi"
+" coding agent into this repository for mechanical work. This repository is a"
+" distribution of Tau, so the agent that maintains it should be the agent it "
+"ships: pointing CI at Pi means the maintainer's automation tests a different"
+" harness from the one users run, and the extension API this distribution is "
+"built on goes unexercised by the agent that adapts to it."
+msgstr ""
+"[ADR-0003](0003-use-the-pi-coding-agent-from-github-actions.md) "
+"は、機械的な作業のためにPi コーディングエージェントをこのリポジトリに組み込みました。このリポジトリは Tau "
+"のディストリビューションであるため、それをメンテナンスするエージェントは、それが提供するエージェントであるべきです：CI を Pi "
+"に向けることは、メンテナーの自動化がユーザーが実行するものとは異なるハーネスをテストすることを意味し、このディストリビューションが構築されている拡張機能"
+" API は、それに適応するエージェントによって実行されないままになります。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:15
+msgid ""
+"There is no `tau-coding-agent` action to reuse. The Pi action is a bundled "
+"JavaScript program with its own GitHub tools, and nothing equivalent exists "
+"for Tau."
+msgstr ""
+"再利用可能な `tau-coding-agent` アクションはありません。Pi アクションは独自の GitHub ツールを持つバンドルされた "
+"JavaScript プログラムであり、Tau には同等のものは存在しません。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:17
+msgid ""
+"The weekly prerelease job ([ADR-0001](0001-ship-as-a-distribution-not-a-"
+"fork.md)) is the recurring case: it reports a failure by opening an issue "
+"whose body the workflow itself writes, and the fix is the same mechanical "
+"adaptation every time. Having that issue arrive with no pull request "
+"attached means a human retypes context the workflow already had."
+msgstr ""
+"毎週のプレリリースジョブ（[ADR-0001](0001-ship-as-a-distribution-not-a-"
+"fork.md)）は繰り返し発生するケースです：ワークフロー自体が本文を書く Issue を開いて失敗を報告し、修正は毎回同じ機械的な適応です。その "
+"Issue にプルリクエストが添付されずに届くことは、人間がワークフローが既に持っていたコンテキストを再入力することを意味します。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:19
+msgid "Decision Drivers"
+msgstr "決定要因"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:21
+msgid "The agent that maintains a Tau distribution should be Tau."
+msgstr "Tau ディストリビューションをメンテナンスするエージェントは Tau であるべきです。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:22
+msgid ""
+"No reusable action exists, so the action has to live here and be usable from"
+" the repository that owns it."
+msgstr "再利用可能なアクションは存在しないため、アクションはここに置かれ、それを所有するリポジトリから使用可能でなければなりません。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:23
+msgid ""
+"The weekly failure is the one case where the prompt can be built entirely "
+"from trusted workflow context."
+msgstr "毎週の失敗は、プロンプトが完全に信頼されたワークフローコンテキストから構築できる唯一のケースです。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:24
+msgid ""
+"A write-capable token in CI is a security boundary, so what can reach the "
+"agent matters more than what the agent can do."
+msgstr "CI での書き込み可能なトークンはセキュリティ境界であるため、エージェントに何が到達できるかが、エージェントが何ができるかよりも重要です。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:25
+msgid ""
+"The agent's pull requests should look like any other contribution: a branch,"
+" a pull request, the same review and CI gates."
+msgstr ""
+"エージェントのプルリクエストは他のどのコントリビューションとも同じように見えるべきです：ブランチ、プルリクエスト、同じレビューと CI ゲート。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:27
+msgid "Considered Options"
+msgstr "検討した選択肢"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:29
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:66
+msgid ""
+"A composite action in this repository that runs `oh-my-tau`, plus a "
+"scheduled job that hands it the nightly failure"
+msgstr "`oh-my-tau` を実行するこのリポジトリの複合アクションと、ナイトリーフェイルを渡すスケジュールジョブ"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:30
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:74
+msgid ""
+"A label-triggered workflow that runs the agent on any issue carrying the "
+"`nightly` label"
+msgstr "`nightly` ラベルが付いた任意の Issue でエージェントを実行するラベルトリガーワークフロー"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:31
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:82
+msgid ""
+"Reimplement the Pi action's bundled GitHub tools for Tau before switching"
+msgstr "切り替え前に Tau 用に Pi アクションのバンドルされた GitHub ツールを再実装する"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:33
+msgid "Decision Outcome"
+msgstr "決定結果"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:35
+msgid ""
+"Chosen option: \"A composite action in this repository that runs `oh-my-"
+"tau`, plus a scheduled job that hands it the nightly failure\", because it "
+"replaces the Pi action with the agent this repository distributes, and it "
+"starts the agent only from a prompt the repository itself composes."
+msgstr ""
+"選択した選択肢：「`oh-my-tau` を実行するこのリポジトリの複合アクションと、ナイトリーフェイルを渡すスケジュールジョブ」。Pi "
+"アクションをこのリポジトリが配布するエージェントに置き換え、リポジトリ自体が構成するプロンプトからのみエージェントを起動するため。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:37
+msgid ""
+"`.github/actions/tau-coding-agent/action.yml` installs `oh-my-tau` with `uv "
+"tool install` and runs one non-interactive prompt with `--approve`. The "
+"caller checks the repository out; the agent edits files and does not commit "
+"or push. The action itself commits the working tree, pushes a branch and "
+"opens the pull request with `peter-evans/create-pull-request`, so the agent "
+"never holds push credentials and its changes reach `main` the same way a "
+"person's do."
+msgstr ""
+"`.github/actions/tau-coding-agent/action.yml` は `uv tool install` で `oh-my-"
+"tau` をインストールし、`--approve` "
+"付きで1つの非対話型プロンプトを実行します。呼び出し元がリポジトリをチェックアウトし、エージェントはファイルを編集するだけでコミットやプッシュは行いません。アクション自体がワーキングツリーをコミットし、ブランチをプッシュし、`peter-"
+"evans/create-pull-request` "
+"でプルリクエストを開くため、エージェントはプッシュ認証情報を決して保持せず、その変更は人間のものと同じ方法で `main` に到達します。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:39
+msgid ""
+"The nightly workflow gained a `report` job that runs when the matrix fails "
+"on a scheduled run. It opens one issue for the run, then runs the action on "
+"a prompt naming the run and the issue. The prompt is built from "
+"`github.run_id` and the issue number; no contributor-writable text is in it."
+" The issue body is generated by the same job."
+msgstr ""
+"ナイトリーワークフローは、スケジュール実行でマトリックスが失敗したときに実行される `report` ジョブを獲得しました。実行ごとに1つの Issue"
+" を開き、実行と Issue に名前を付けるプロンプトでアクションを実行します。プロンプトは `github.run_id` と Issue "
+"番号から構築され、コントリビューターが書き込み可能なテキストは含まれません。Issue の本文は同じジョブによって生成されます。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:41
+msgid ""
+"The action stays available to `workflow_dispatch` callers, so the manual "
+"path ADR-0003 established — a prompt typed by a maintainer, optionally an "
+"issue number — survives the switch."
+msgstr ""
+"アクションは `workflow_dispatch` 呼び出し元にも利用可能なままであるため、ADR-0003 "
+"が確立した手動パス（メンテナーが入力したプロンプト、オプションで Issue 番号）は切り替え後も存続します。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:43
+msgid "Consequences"
+msgstr "結果"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:45
+msgid ""
+"Good, because the agent that adapts this distribution to a new Tau is the "
+"agent this distribution ships, so a broken extension API breaks the "
+"automation too instead of hiding behind a different harness."
+msgstr ""
+"良い点：このディストリビューションを新しい Tau "
+"に適応させるエージェントが、このディストリビューションが提供するエージェントであるため、壊れた拡張機能 API "
+"は別のハーネスの背後に隠れるのではなく、自動化も壊すため。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:46
+msgid ""
+"Good, because the nightly failure now arrives as a draft pull request, not "
+"only as an issue."
+msgstr "良い点：ナイトリーの失敗が Issue だけでなくドラフトプルリクエストとしても届くようになったため。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:47
+msgid ""
+"Good, because the agent holds no push credentials: it edits the working tree"
+" and the action does the git work with a token the agent cannot read."
+msgstr ""
+"良い点：エージェントはプッシュ認証情報を保持しないため：エージェントはワーキングツリーを編集し、アクションがエージェントが読み取れないトークンで git"
+" 作業を行うため。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:48
+msgid ""
+"Good, because the automatic path has no untrusted input, which keeps the "
+"prompt-injection surface ADR-0003 worried about at zero for that path."
+msgstr ""
+"良い点：自動パスには信頼されていない入力がないため、ADR-0003 が懸念していたプロンプトインジェクションの表面をそのパスではゼロに保つため。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:49
+msgid ""
+"Bad, because a wrong fix now costs a workflow run and a pull request that a "
+"human has to close."
+msgstr "悪い点：誤った修正がワークフロー実行と人間が閉じなければならないプルリクエストを消費するようになったため。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:50
+msgid ""
+"Bad, because two repository secrets must exist (`OMT_TOKEN` for the "
+"OpenRouter API key the action passes to Tau, and `TKOYAMA010_TOKEN` for the "
+"pull request) before the automatic path can open a pull request that starts "
+"its own checks."
+msgstr ""
+"悪い点：自動パスが独自のチェックを開始するプルリクエストを開く前に、2つのリポジトリシークレットが存在しなければならないため（アクションが Tau "
+"に渡す OpenRouter API キー用の `OMT_TOKEN`、プルリクエスト用の `TKOYAMA010_TOKEN`）。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:51
+msgid ""
+"Bad, because the action covers less than the Pi action did: no comment "
+"triggers, no built-in GitHub tools, no session sharing, no pull request "
+"review. Anything that needs those has to be built or done by hand."
+msgstr ""
+"悪い点：アクションのカバレッジが Pi アクションより少ないため：コメントトリガーなし、組み込み GitHub "
+"ツールなし、セッション共有なし、プルリクエストレビューなし。これらを必要とするものはすべて手動で構築または実行する必要があります。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:52
+msgid ""
+"Bad, because the action depends on `peter-evans/create-pull-request` and on "
+"`uv`, so the runner needs both."
+msgstr ""
+"悪い点：アクションが `peter-evans/create-pull-request` と `uv` "
+"に依存しているため、ランナーが両方を必要とするため。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:53
+msgid ""
+"Neutral, because the agent still runs with a personal access token belonging"
+" to the maintainer, so the blast radius ADR-0003 accepted is unchanged."
+msgstr ""
+"中立：エージェントが依然としてメンテナーに属する個人アクセストークンで実行されるため、ADR-0003 が受け入れた爆発半径は変わらないため。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:55
+msgid "Confirmation"
+msgstr "確認"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:57
+msgid "Compliance with this decision is confirmed by:"
+msgstr "この決定の準拠は以下によって確認されます："
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:59
+msgid ""
+"`.github/actions/tau-coding-agent/action.yml` exists, runs `oh-my-tau`, and "
+"opens the pull request itself."
+msgstr ""
+"`.github/actions/tau-coding-agent/action.yml` が存在し、`oh-my-tau` "
+"を実行し、プルリクエストを自分で開きます。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:60
+msgid ""
+"`.github/workflows/nightly.yml` composes the agent prompt from workflow "
+"context only, and passes no issue or comment body to it."
+msgstr ""
+"`.github/workflows/nightly.yml` はワークフローコンテキストからのみエージェントプロンプトを構成し、Issue "
+"やコメント本文を渡しません。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:61
+msgid ""
+"The agent's step runs with no push credentials, and the pull request is "
+"opened by the action rather than by the agent."
+msgstr "エージェントのステップはプッシュ認証情報なしで実行され、プルリクエストはエージェントではなくアクションによって開かれます。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:62
+msgid ""
+"The workflows that still call `shaftoe/pi-coding-agent-action` are replaced "
+"by this action, and ADR-0003 is marked superseded."
+msgstr ""
+"まだ `shaftoe/pi-coding-agent-action` を呼び出しているワークフローはこのアクションに置き換えられ、ADR-0003 "
+"は置き換え済みとしてマークされます。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:64
+msgid "Pros and Cons of the Options"
+msgstr "選択肢の長所と短所"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:68
+msgid ""
+"Good, because the action is the distribution's own command, so it exercises "
+"the same CLI and extensions users get."
+msgstr "良い点：アクションがディストリビューション自身のコマンドであるため、ユーザーが得るものと同じ CLI と拡張機能を実行するため。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:69
+msgid ""
+"Good, because a composite action is YAML in this repository, not a bundled "
+"program to trust and keep current."
+msgstr "良い点：複合アクションはこのリポジトリの YAML であり、信頼して最新に保つ必要のあるバンドルプログラムではないため。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:70
+msgid ""
+"Good, because the scheduled trigger carries no contributor-controlled text."
+msgstr "良い点：スケジュールトリガーはコントリビューターが制御するテキストを運ばないため。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:71
+msgid ""
+"Neutral, because the action has to be called from a checkout, which every "
+"workflow already does."
+msgstr "中立：アクションはチェックアウトから呼び出される必要がありますが、すべてのワークフローが既にそれを行っているため。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:72
+msgid ""
+"Bad, because the action is less capable than the Pi action and the "
+"difference has to be made up with prompts and shell."
+msgstr "悪い点：アクションは Pi アクションよりも能力が低く、その差をプロンプトとシェルで補う必要があるため。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:76
+msgid ""
+"Good, because it is convenient: labeling an issue is enough to start the "
+"agent."
+msgstr "良い点：便利であるため：Issue にラベルを付けるだけでエージェントを起動できるため。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:77
+msgid ""
+"Good, because it works for issues a person opens as well as for the "
+"scheduled ones."
+msgstr "良い点：人が開いた Issue でもスケジュールされたものでも機能するため。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:78
+msgid ""
+"Neutral, because labels are only writable by people with triage access, "
+"which is a permission check of a sort."
+msgstr "中立：ラベルはトリアージアクセスを持つ人だけが書き込み可能であり、これは一種の権限チェックであるため。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:79
+msgid ""
+"Bad, because the issue body becomes the agent's context, which is the "
+"prompt-injection route ADR-0003 rejected."
+msgstr "悪い点：Issue の本文がエージェントのコンテキストになり、ADR-0003 が拒否したプロンプトインジェクション経路となるため。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:80
+msgid ""
+"Bad, because the matrix opens one issue per failing Python version, so one "
+"root cause would start three agents that race to open three pull requests "
+"for the same fix."
+msgstr ""
+"悪い点：マトリックスが失敗した Python バージョンごとに1つの Issue "
+"を開くため、1つの根本原因が同じ修正のために3つのプルリクエストを競って開く3つのエージェントを起動する可能性があるため。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:84
+msgid "Good, because the automation would keep every capability it has today."
+msgstr "良い点：自動化が今日持っているすべての機能を維持するため。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:85
+msgid ""
+"Neutral, because the tools could live in the bundled extensions this "
+"distribution already ships."
+msgstr "中立：ツールはこのディストリビューションが既に提供しているバンドル拡張機能に存在できるため。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:86
+msgid ""
+"Bad, because it is a large piece of work in service of one repository's CI, "
+"and it delays the switch for no functional gain today."
+msgstr "悪い点：1つのリポジトリの CI のために大規模な作業であり、今日の機能的な利益なしに切り替えを遅らせるため。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:87
+msgid ""
+"Bad, because the tools would need their own tests and their own maintenance,"
+" which is the cost the Pi action externalised and this decision takes back "
+"on in the smallest form that works."
+msgstr ""
+"悪い点：ツールに独自のテストとメンテナンスが必要になり、それは Pi アクションが外部化したコストであり、この決定が機能する最小の形で引き受けるため。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:89
+msgid "More Information"
+msgstr "詳細情報"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:91
+msgid ""
+"[`.github/actions/tau-coding-agent/action.yml`](../../.github/actions/tau-"
+"coding-agent/action.yml) — the action this decision creates."
+msgstr ""
+"[`.github/actions/tau-coding-agent/action.yml`](../../.github/actions/tau-"
+"coding-agent/action.yml) — この決定が作成するアクション。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:92
+msgid ""
+"[`.github/workflows/nightly.yml`](../../.github/workflows/nightly.yml) — the"
+" scheduled caller."
+msgstr ""
+"[`.github/workflows/nightly.yml`](../../.github/workflows/nightly.yml) — "
+"スケジュールされた呼び出し元。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:93
+msgid ""
+"[ADR-0003](0003-use-the-pi-coding-agent-from-github-actions.md) — the "
+"decision this one supersedes."
+msgstr ""
+"[ADR-0003](0003-use-the-pi-coding-agent-from-github-actions.md) — "
+"この決定が置き換える決定。"
+
+#: ../decisions/0005-use-the-tau-coding-agent-action-from-github-actions.md:94
+msgid ""
+"[Tau print mode](https://twotimespi.dev/guides/print-mode/) — the non-"
+"interactive mode the action runs."
+msgstr ""
+"[Tau print mode](https://twotimespi.dev/guides/print-mode/) — "
+"アクションが実行する非対話型モード。"
