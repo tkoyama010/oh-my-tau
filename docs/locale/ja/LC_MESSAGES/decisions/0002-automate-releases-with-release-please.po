@@ -1,338 +1,368 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2026, Tetsuo Koyama
+# Copyright (C) 2023, Tetsuo Koyama
 # This file is distributed under the same license as the oh-my-tau package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
-#
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Tetsuo Koyama <tkoyama010@gmail.com>, 2026
+# 
+#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: oh-my-tau\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:49+0900\n"
-"PO-Revision-Date: 2026-12-27 15:00+0900\n"
-"Last-Translator: Tetsuo Koyama <contact@tetsuo-koyama.dev>\n"
-"Language: ja\n"
-"Language-Team: ja\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"POT-Creation-Date: 2023-11-14 22:13+0000\n"
+"PO-Revision-Date: 2026-12-27 07:55+0000\n"
+"Last-Translator: Tetsuo Koyama <tkoyama010@gmail.com>, 2026\n"
+"Language-Team: Japanese (https://app.transifex.com/tkoyama010/teams/312789/ja/)\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:9
 msgid "Automate Releases with Release Please"
-msgstr ""
+msgstr "Release Pleaseによるリリースの自動化"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:11
 msgid "Context and Problem Statement"
-msgstr ""
+msgstr "コンテキストと問題の説明"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:13
 msgid ""
-"The first two releases of this package were cut by hand: bump the "
-"version, commit, tag `v0.1.1`, create a GitHub release, and let the "
-"publishing workflow run. That works once and then becomes a source of "
-"small mistakes — a tag that does not match the packaged version, a "
-"forgotten changelog, or a release published from a commit that is not on "
-"`main`."
+"The first two releases of this package were cut by hand: bump the version, "
+"commit, tag `v0.1.1`, create a GitHub release, and let the publishing "
+"workflow run. That works once and then becomes a source of small mistakes — "
+"a tag that does not match the packaged version, a forgotten changelog, or a "
+"release published from a commit that is not on `main`."
 msgstr ""
+"このパッケージの最初の2つのリリースは手動で行われました。バージョンを上げ、コミットし、`v0.1.1`とタグ付けし、GitHubリリースを作成し、公開ワークフローを実行する。それは一度は機能しますが、その後は小さなミスの原因になります。パッケージ化されたバージョンと一致しないタグ、忘れられた変更ログ、または`main`にないコミットから公開されたリリースなどです。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:15
 msgid ""
-"The project also has a PyPI trusted publisher registered against a "
-"specific workflow filename, environment and repository. Any release "
-"automation has to keep those three facts stable, because changing them "
-"silently breaks publishing."
+"The project also has a PyPI trusted publisher registered against a specific "
+"workflow filename, environment and repository. Any release automation has to"
+" keep those three facts stable, because changing them silently breaks "
+"publishing."
 msgstr ""
+"このプロジェクトはまた、特定のワークフローファイル名、環境、リポジトリに対してPyPI信頼できるパブリッシャーを登録しています。リリース自動化はこれら3つの要素を安定に保つ必要があります。なぜなら、それらを変更すると静かに公開が壊れるからです。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:17
 msgid "How should releases be produced?"
-msgstr ""
+msgstr "リリースはどのように生成されるべきか？"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:19
 msgid "Decision Drivers"
-msgstr ""
+msgstr "決定の要因"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:21
 msgid "The version, the tag and the changelog must not be able to disagree."
-msgstr ""
+msgstr "バージョン、タグ、変更ログは矛盾してはいけません。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:22
 msgid ""
-"Publishing must stay on PyPI trusted publishing, with no long-lived token"
-" in the repository."
-msgstr ""
+"Publishing must stay on PyPI trusted publishing, with no long-lived token in"
+" the repository."
+msgstr "公開はPyPI信頼できる公開に留まり、リポジトリに長期有効なトークンを置かないでください。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:23
 msgid ""
 "The trusted publisher identity (owner / repository / workflow filename / "
 "environment) must not change."
-msgstr ""
+msgstr "信頼できるパブリッシャーの識別情報（所有者/リポジトリ/ワークフローファイル名/環境）は変更してはいけません。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:24
 msgid ""
 "The maintainer's other repositories already use Release Please, so the "
 "workflow should be familiar."
-msgstr ""
+msgstr "メンテナーの他のリポジトリは既にRelease Pleaseを使用しているため、ワークフローは馴染みがあるはずです。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:25
 msgid "A release should be reviewable before it happens."
-msgstr ""
+msgstr "リリースは実行前にレビュー可能であるべきです。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:27
 msgid "Considered Options"
-msgstr ""
+msgstr "検討した選択肢"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:29
 #: ../decisions/0002-automate-releases-with-release-please.md:64
 msgid "Cut releases by hand with `gh release create`"
-msgstr ""
+msgstr "`gh release create`で手動でリリースを作成する"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:30
 #: ../decisions/0002-automate-releases-with-release-please.md:73
 msgid "Release Please driven by Conventional Commits"
-msgstr ""
+msgstr "Conventional Commitsによって駆動されるRelease Please"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:31
 #: ../decisions/0002-automate-releases-with-release-please.md:82
 msgid "Release on every push to `main`"
-msgstr ""
+msgstr "`main`へのプッシュごとにリリースする"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:33
 msgid "Decision Outcome"
-msgstr ""
+msgstr "決定結果"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:35
 msgid ""
-"Chosen option: \"Release Please driven by Conventional Commits\", because"
-" it produces a reviewable release pull request that contains the version "
-"bump and the changelog, and it derives both from the commit messages that"
-" are already enforced on `main`."
+"Chosen option: \"Release Please driven by Conventional Commits\", because it"
+" produces a reviewable release pull request that contains the version bump "
+"and the changelog, and it derives both from the commit messages that are "
+"already enforced on `main`."
 msgstr ""
+"選択したオプション：「Conventional Commitsによって駆動されるRelease "
+"Please」。なぜなら、バージョンバンプと変更ログを含むレビュー可能なリリースプルリクエストを生成し、両方を`main`で既に強制されているコミットメッセージから導出するからです。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:37
 msgid ""
 "The release job and the publish job live in the *same workflow file*. A "
 "release created with the default `GITHUB_TOKEN` does not trigger other "
-"workflows, so a separate `release: published` workflow would need a "
-"personal access token to fire. Keeping both jobs together removes that "
-"token entirely."
+"workflows, so a separate `release: published` workflow would need a personal"
+" access token to fire. Keeping both jobs together removes that token "
+"entirely."
 msgstr ""
+"リリースジョブと公開ジョブは*同じワークフローファイル*にあります。デフォルトの`GITHUB_TOKEN`で作成されたリリースは他のワークフローをトリガーしないため、別の`release:"
+" "
+"published`ワークフローを起動するには個人アクセストークンが必要になります。両方のジョブを一緒に保つことで、そのトークンは完全に不要になります。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:39
 msgid ""
 "The file keeps the name `publish.yml` rather than becoming `release-"
-"please.yml`, because the workflow filename is part of the trusted "
-"publisher identity registered on PyPI. Renaming it would break publishing"
-" until PyPI is updated to match."
+"please.yml`, because the workflow filename is part of the trusted publisher "
+"identity registered on PyPI. Renaming it would break publishing until PyPI "
+"is updated to match."
 msgstr ""
+"ファイル名は`release-"
+"please.yml`ではなく`publish.yml`のままです。なぜなら、ワークフローファイル名はPyPIに登録された信頼できるパブリッシャーの識別情報の一部だからです。名前を変更すると、PyPIが一致するように更新されるまで公開が壊れます。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:41
 msgid "Consequences"
-msgstr ""
+msgstr "結果"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:43
 msgid ""
-"Good, because the version in `pyproject.toml`, the tag and the changelog "
-"are produced together and cannot drift."
-msgstr ""
+"Good, because the version in `pyproject.toml`, the tag and the changelog are"
+" produced together and cannot drift."
+msgstr "良い点：`pyproject.toml`のバージョン、タグ、変更ログが一緒に生成され、乖離しないため。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:44
 msgid ""
 "Good, because a release is a pull request that can be read before it is "
 "merged."
-msgstr ""
+msgstr "良い点：リリースがマージ前に読むことができるプルリクエストであるため。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:45
 msgid ""
 "Good, because no personal access token is needed anywhere in the release "
 "path."
-msgstr ""
+msgstr "良い点：リリースパスのどこにも個人アクセストークンが必要ないため。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:46
 msgid ""
-"Good, because publishing continues to use OIDC trusted publishing, now "
-"with Sigstore build provenance attestations."
-msgstr ""
+"Good, because publishing continues to use OIDC trusted publishing, now with "
+"Sigstore build provenance attestations."
+msgstr "良い点：公開が引き続きOIDC信頼できる公開を使用し、今ではSigstoreビルド来歴証明書が追加されたため。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:47
 msgid ""
-"Good, because `main` requires pull requests, so a release cannot be "
-"merged without review either."
-msgstr ""
+"Good, because `main` requires pull requests, so a release cannot be merged "
+"without review either."
+msgstr "良い点：`main`がプルリクエストを必要とするため、リリースもレビューなしではマージできないため。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:48
 msgid ""
-"Neutral, because tags become component prefixed (`oh-my-tau-v0.2.0`) "
-"rather than `v0.2.0`, which is the convention in the maintainer's other "
+"Neutral, because tags become component prefixed (`oh-my-tau-v0.2.0`) rather "
+"than `v0.2.0`, which is the convention in the maintainer's other "
 "repositories but differs from the two hand-made tags that already exist."
 msgstr ""
+"中立：タグが`v0.2.0`ではなくコンポーネント接頭辞付き（`oh-my-"
+"tau-v0.2.0`）になるため。これはメンテナーの他のリポジトリの慣習ですが、既に存在する2つの手動作成タグとは異なります。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:49
 msgid ""
-"Bad, because release timing is now driven by commit types rather than by "
-"a decision to ship, so an unwanted release pull request can appear after "
-"a `feat`."
+"Bad, because release timing is now driven by commit types rather than by a "
+"decision to ship, so an unwanted release pull request can appear after a "
+"`feat`."
 msgstr ""
+"悪い点：リリースのタイミングがリリースするという決定ではなくコミットタイプによって駆動されるため、`feat`の後に不要なリリースプルリクエストが現れる可能性があるため。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:50
 msgid ""
-"Bad, because the release pull request is opened by `github-actions[bot]`,"
-" so its own checks do not run unless a personal access token is "
-"introduced."
+"Bad, because the release pull request is opened by `github-actions[bot]`, so"
+" its own checks do not run unless a personal access token is introduced."
 msgstr ""
+"悪い点：リリースプルリクエストが`github-"
+"actions[bot]`によって開かれるため、個人アクセストークンが導入されない限り、それ自身のチェックは実行されないため。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:52
 msgid "Confirmation"
-msgstr ""
+msgstr "確認"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:54
 msgid "Compliance with this decision is confirmed by:"
-msgstr ""
+msgstr "この決定の遵守は以下によって確認されます："
 
 #: ../decisions/0002-automate-releases-with-release-please.md:56
 msgid ""
 "`.github/release-please-config.json` and `.github/.release-please-"
 "manifest.json` exist and name `pyproject.toml` as the version file."
 msgstr ""
+"`.github/release-please-config.json`と`.github/.release-please-"
+"manifest.json`が存在し、`pyproject.toml`をバージョンファイルとして指定しています。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:57
 msgid ""
 "`.github/workflows/publish.yml` contains the `release-please` job and a "
 "`publish` job gated on `release_created`."
 msgstr ""
+"`.github/workflows/publish.yml`には`release-"
+"please`ジョブと`release_created`でゲートされた`publish`ジョブが含まれています。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:58
 msgid ""
-"The publish job runs in the `pypi` environment with `id-token: write` and"
-" `attestations: write`, and no API token secret is referenced."
+"The publish job runs in the `pypi` environment with `id-token: write` and "
+"`attestations: write`, and no API token secret is referenced."
 msgstr ""
+"公開ジョブは`id-token: write`と`attestations: "
+"write`を持つ`pypi`環境で実行され、APIトークンシークレットは参照されません。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:59
 msgid ""
-"`CONTRIBUTING.md` and `AGENTS.md` both say that tags and releases are not"
-" created by hand."
-msgstr ""
+"`CONTRIBUTING.md` and `AGENTS.md` both say that tags and releases are not "
+"created by hand."
+msgstr "`CONTRIBUTING.md`と`AGENTS.md`の両方で、タグとリリースは手動で作成されないと述べられています。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:60
 msgid ""
-"A repository setting, `can_approve_pull_request_reviews`, is enabled so "
-"that Actions can open the release pull request."
+"A repository setting, `can_approve_pull_request_reviews`, is enabled so that"
+" Actions can open the release pull request."
 msgstr ""
+"リポジトリ設定の`can_approve_pull_request_reviews`が有効になっており、Actionsがリリースプルリクエストを開くことができます。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:62
 msgid "Pros and Cons of the Options"
-msgstr ""
+msgstr "各オプションの長所と短所"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:66
 msgid "Good, because the maintainer decides exactly when a release happens."
-msgstr ""
+msgstr "良い点：メンテナーがリリースのタイミングを正確に決定できるため。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:67
 msgid "Good, because there is no automation to debug."
-msgstr ""
+msgstr "良い点：デバッグする自動化がないため。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:68
 msgid "Neutral, because it is what produced 0.1.0 and 0.1.1 successfully."
-msgstr ""
+msgstr "中立：0.1.0と0.1.1を正常に生成した方法であるため。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:69
 msgid ""
-"Bad, because the version, tag and changelog are three manual edits that "
-"can disagree."
-msgstr ""
+"Bad, because the version, tag and changelog are three manual edits that can "
+"disagree."
+msgstr "悪い点：バージョン、タグ、変更ログが3つの手動編集であり、矛盾する可能性があるため。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:70
 msgid ""
-"Bad, because the changelog is only as good as the person writing it at "
-"the time."
-msgstr ""
+"Bad, because the changelog is only as good as the person writing it at the "
+"time."
+msgstr "悪い点：変更ログの品質がその時点で書いている人に依存するため。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:71
 msgid ""
-"Bad, because nothing prevents a release from being cut from a commit that"
-" is not on `main`."
-msgstr ""
+"Bad, because nothing prevents a release from being cut from a commit that is"
+" not on `main`."
+msgstr "悪い点：`main`にないコミットからリリースが作成されることを防ぐものがないため。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:75
 msgid ""
 "Good, because the bump and the changelog are derived from the commit "
 "messages already enforced on `main`."
-msgstr ""
+msgstr "良い点：バンプと変更ログが`main`で既に強制されているコミットメッセージから導出されるため。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:76
 msgid ""
 "Good, because the release is a pull request, so it is reviewable and "
 "revertible before it exists."
-msgstr ""
+msgstr "良い点：リリースがプルリクエストであるため、存在する前にレビュー可能で元に戻せるため。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:77
 msgid ""
-"Good, because the release job and the publish job can share one workflow,"
-" removing the need for a personal access token."
-msgstr ""
+"Good, because the release job and the publish job can share one workflow, "
+"removing the need for a personal access token."
+msgstr "良い点：リリースジョブと公開ジョブが1つのワークフローを共有でき、個人アクセストークンの必要性がなくなるため。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:78
 msgid ""
 "Neutral, because it requires the Conventional Commits pull request title "
 "check to stay in place."
-msgstr ""
+msgstr "中立：Conventional Commitsのプルリクエストタイトルチェックを維持する必要があるため。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:79
 msgid ""
-"Bad, because it introduces a bot-authored pull request that has to be "
-"merged for each release."
-msgstr ""
+"Bad, because it introduces a bot-authored pull request that has to be merged"
+" for each release."
+msgstr "悪い点：ボットが作成したプルリクエストを各リリースごとにマージする必要があるため。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:80
 msgid "Bad, because commit types now influence release cadence."
-msgstr ""
+msgstr "悪い点：コミットタイプがリリースの頻度に影響を与えるようになったため。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:84
 msgid "Good, because there is nothing to merge and nothing to remember."
-msgstr ""
+msgstr "良い点：マージするものも覚えておくものもないため。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:85
 msgid "Good, because the version is always the latest code."
-msgstr ""
+msgstr "良い点：バージョンが常に最新のコードであるため。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:86
 msgid ""
-"Bad, because every commit becomes a release, including documentation-only"
-" changes."
-msgstr ""
+"Bad, because every commit becomes a release, including documentation-only "
+"changes."
+msgstr "悪い点：ドキュメントのみの変更を含むすべてのコミットがリリースになるため。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:87
 msgid "Bad, because it removes the review step from the release path."
-msgstr ""
+msgstr "悪い点：リリースパスからレビューステップが削除されるため。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:88
 msgid "Bad, because version numbers stop carrying meaning for users."
-msgstr ""
+msgstr "悪い点：バージョン番号がユーザーにとって意味を持たなくなるため。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:90
 msgid "More Information"
-msgstr ""
+msgstr "詳細情報"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:92
 msgid ""
-"[ADR-0001](0001-ship-as-a-distribution-not-a-fork.md) — why upgrading is "
-"a dependency bump, which is what makes frequent small releases cheap."
+"[ADR-0001](0001-ship-as-a-distribution-not-a-fork.md) — why upgrading is a "
+"dependency bump, which is what makes frequent small releases cheap."
 msgstr ""
+"[ADR-0001](0001-ship-as-a-distribution-not-a-fork.md) — "
+"アップグレードが依存関係のバンプである理由、それが頻繁な小規模リリースを安価にするものです。"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:93
 msgid ""
 "Release Please: [https://github.com/googleapis/release-"
 "please](https://github.com/googleapis/release-please)"
 msgstr ""
+"Release Please: [https://github.com/googleapis/release-"
+"please](https://github.com/googleapis/release-please)"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:94
 msgid ""
 "PyPI trusted publishers: [https://docs.pypi.org/trusted-"
 "publishers/](https://docs.pypi.org/trusted-publishers/)"
 msgstr ""
+"PyPI信頼できるパブリッシャー: [https://docs.pypi.org/trusted-"
+"publishers/](https://docs.pypi.org/trusted-publishers/)"
 
 #: ../decisions/0002-automate-releases-with-release-please.md:95
 msgid ""
 "PyPI attestations: "
 "[https://docs.pypi.org/attestations/](https://docs.pypi.org/attestations/)"
 msgstr ""
+"PyPI証明書: "
+"[https://docs.pypi.org/attestations/](https://docs.pypi.org/attestations/)"
