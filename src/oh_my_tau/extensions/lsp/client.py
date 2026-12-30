@@ -90,6 +90,21 @@ async def read_message(reader: asyncio.StreamReader) -> dict[str, Any] | None:
     return message
 
 
+def close_stdin(process: asyncio.subprocess.Process) -> None:
+    """Close the process's write pipe once the process is gone.
+
+    Without this the pipe outlives the process and its transport warns from
+    ``__del__`` when the garbage collector reaches it. On Windows that warning
+    surfaces as an unraisable exception, which is noise around a clean
+    shutdown, and in a test run with ``filterwarnings = ["error"]`` it is a
+    failure.
+    """
+    stdin = process.stdin
+    if stdin is not None and not stdin.is_closing():
+        with suppress(OSError, RuntimeError):
+            stdin.close()
+
+
 class LanguageServer:
     """One language server subprocess and its open documents."""
 
@@ -258,6 +273,7 @@ class LanguageServer:
                 process.kill()
         with suppress(OSError, RuntimeError):
             await process.wait()
+        close_stdin(process)
         await self._stop_reader()
 
     async def _kill(self) -> None:
@@ -268,6 +284,8 @@ class LanguageServer:
                 process.kill()
             with suppress(OSError, RuntimeError):
                 await process.wait()
+        if process is not None:
+            close_stdin(process)
         await self._stop_reader()
 
     async def _stop_reader(self) -> None:
