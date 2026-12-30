@@ -1,22 +1,25 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2026, Tetsuo Koyama
+# Copyright (C) 2023, Tetsuo Koyama
 # This file is distributed under the same license as the oh-my-tau package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
+# Translators:
+# Tetsuo Koyama <tkoyama010@gmail.com>, 2026
+#
+#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: oh-my-tau\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 17:08+0900\n"
-"PO-Revision-Date: 2026-12-27 15:00+0900\n"
-"Last-Translator: Tetsuo Koyama <contact@tetsuo-koyama.dev>\n"
-"Language: ja\n"
-"Language-Team: ja\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"POT-Creation-Date: 2023-11-14 22:13+0000\n"
+"PO-Revision-Date: 2026-12-27 07:55+0000\n"
+"Last-Translator: Tetsuo Koyama <tkoyama010@gmail.com>, 2026\n"
+"Language-Team: Japanese (https://app.transifex.com/tkoyama010/teams/312789/ja/)\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 #: ../cli/index.md:1
 msgid "CLI"
@@ -32,8 +35,8 @@ msgstr "動作"
 
 #: ../cli/index.md:11
 msgid ""
-"The script runs Tau with this distribution's bundled extension directory,"
-" and passes every argument through untouched:"
+"The script runs Tau with this distribution's bundled extension directory, "
+"and passes every argument through untouched:"
 msgstr "このスクリプトは、このディストリビューションに同梱された拡張機能ディレクトリを指定して Tau を実行し、すべての引数をそのまま渡します:"
 
 #: ../cli/index.md:20
@@ -54,110 +57,499 @@ msgstr "拡張機能"
 
 #: ../cli/index.md:26
 msgid "`/omt`"
-msgstr ""
+msgstr "`/omt`"
 
 #: ../cli/index.md:26
 msgid "`omt`"
-msgstr ""
+msgstr "`omt`"
 
 #: ../cli/index.md:26
 msgid "Reports the `oh-my-tau` and Tau versions"
 msgstr "`oh-my-tau` と Tau のバージョンを表示します"
 
-#: ../cli/index.md:27 ../cli/index.md:28
+#: ../cli/index.md:27
+msgid "`/plan`"
+msgstr "`/plan`"
+
+#: ../cli/index.md:27
+msgid "`plan_mode`"
+msgstr "`plan_mode`"
+
+#: ../cli/index.md:27
+msgid "Plans without touching the working tree"
+msgstr "ワーキングツリーに触れずに計画する"
+
+#: ../cli/index.md:28 ../cli/index.md:29 ../cli/index.md:31 ../cli/index.md:32
+#: ../cli/index.md:33 ../cli/index.md:35 ../cli/index.md:36 ../cli/index.md:37
 msgid "—"
-msgstr ""
+msgstr "—"
 
-#: ../cli/index.md:27
+#: ../cli/index.md:28
+msgid "`browser`"
+msgstr "`browser`"
+
+#: ../cli/index.md:28
+msgid "Adds the `browser_*` tools, when the optional extra is installed"
+msgstr "オプションのエクストラがインストールされている場合、`browser_*` ツールを追加します"
+
+#: ../cli/index.md:29
+msgid "`dap`"
+msgstr "`dap`"
+
+#: ../cli/index.md:29
+msgid "Adds the `debug_*` tools over a debug adapter"
+msgstr "デバッグアダプタ上で `debug_*` ツールを追加します"
+
+#: ../cli/index.md:30
+msgid "`OMT_DAP_ADAPTER_<LANGUAGE>`"
+msgstr "`OMT_DAP_ADAPTER_<LANGUAGE>`"
+
+#: ../cli/index.md:30
+msgid "Overrides one language's debug adapter command"
+msgstr "特定の言語のデバッグアダプタコマンドを上書きします"
+
+#: ../cli/index.md:31
+msgid "`lsp`"
+msgstr "`lsp`"
+
+#: ../cli/index.md:31
+msgid ""
+"Adds the `lsp_hover`, `lsp_definition`, `lsp_references` and `lsp_rename` "
+"tools"
+msgstr "`lsp_hover`、`lsp_definition`、`lsp_references`、`lsp_rename` ツールを追加します"
+
+#: ../cli/index.md:32
+msgid "`memory`"
+msgstr "`memory`"
+
+#: ../cli/index.md:32
+msgid "Adds the `memory_add` and `memory_search` tools"
+msgstr "`memory_add` と `memory_search` ツールを追加します"
+
+#: ../cli/index.md:33
+msgid "`anchored_edit`"
+msgstr "`anchored_edit`"
+
+#: ../cli/index.md:33
+msgid "Adds the `edit_anchored` tool"
+msgstr "`edit_anchored` ツールを追加します"
+
+#: ../cli/index.md:34
+msgid "`/approve`"
+msgstr "`/approve`"
+
+#: ../cli/index.md:34
+msgid "`approval_gate`"
+msgstr "`approval_gate`"
+
+#: ../cli/index.md:34
+msgid "Confirms `bash`, `write` and `edit` before they run"
+msgstr "`bash`、`write`、`edit` の実行前に確認します"
+
+#: ../cli/index.md:35
+msgid "`curated`"
+msgstr "`curated`"
+
+#: ../cli/index.md:35
+msgid "Curated providers, theme and distribution guidelines"
+msgstr "キュレーションされたプロバイダ、テーマ、ディストリビューションガイドライン"
+
+#: ../cli/index.md:36
 msgid "`rtk`"
-msgstr ""
+msgstr "`rtk`"
 
-#: ../cli/index.md:27
+#: ../cli/index.md:36
 msgid "Rewrites `bash` commands through `rtk` for token savings"
-msgstr "トークン削減のため `rtk` 経由で `bash` コマンドを書き換えます"
+msgstr "トークン節約のため `bash` コマンドを `rtk` 経由で書き換えます"
 
-#: ../cli/index.md:28
+#: ../cli/index.md:37
 msgid "`web_access`"
-msgstr ""
+msgstr "`web_access`"
 
-#: ../cli/index.md:28
+#: ../cli/index.md:37
 msgid "Adds the `web_search` and `web_fetch` tools"
 msgstr "`web_search` と `web_fetch` ツールを追加します"
 
-#: ../cli/index.md:30
+#: ../cli/index.md:39
+msgid "curated"
+msgstr "curated"
+
+#: ../cli/index.md:41
+msgid ""
+"The `curated` extension is the distribution's opinion about day-one "
+"defaults. It ships a provider catalog fragment, a theme and a prompt "
+"guideline."
+msgstr ""
+"`curated` "
+"拡張機能は、ディストリビューションの初期デフォルトに関する意見です。プロバイダカタログの断片、テーマ、プロンプトガイドラインを提供します。"
+
+#: ../cli/index.md:44
+msgid ""
+"The catalog fragment adds the providers worth having without hunting for a "
+"`base_url`: Ollama, Perplexity, Alibaba DashScope and DeepInfra, in Tau's "
+"own user-catalog format. The extension merges them into `<Tau "
+"home>/catalog.toml` once. A provider the user already defined there, or one "
+"Tau already ships, is never touched, so the fragment cannot override a "
+"user's own configuration; from the first merge on the entries belong to the "
+"user's file."
+msgstr ""
+"カタログ断片は、`base_url` を探し回らずに価値のあるプロバイダ（Ollama、Perplexity、Alibaba "
+"DashScope、DeepInfra）を Tau 独自のユーザーカタログ形式で追加します。拡張機能はそれらを `<Tau "
+"home>/catalog.toml` に一度だけマージします。ユーザーが既に定義したプロバイダや Tau "
+"が既に提供するプロバイダには触れないため、断片がユーザーの設定を上書きすることはありません。最初のマージ以降、エントリはユーザーのファイルに属します。"
+
+#: ../cli/index.md:51
+msgid ""
+"The theme is `oh-my-tau`, shipped in the package and copied into `<Tau "
+"home>/themes`. It is selected in `tui.json` while the user has not chosen a "
+"theme of their own, and left alone once they have."
+msgstr ""
+"テーマは `oh-my-tau` で、パッケージに同梱され `<Tau home>/themes` "
+"にコピーされます。ユーザーが独自のテーマを選択していない間は `tui.json` で選択され、選択後はそのまま放置されます。"
+
+#: ../cli/index.md:55
+msgid ""
+"The prompt guideline tells the model that `oh-my-tau` is a distribution of "
+"Tau rather than a fork, so it describes this project correctly when asked."
+msgstr ""
+"プロンプトガイドラインは、`oh-my-tau` がフォークではなく Tau "
+"のディストリビューションであることをモデルに伝え、質問された際にこのプロジェクトを正しく説明できるようにします。"
+
+#: ../cli/index.md:58
+msgid ""
+"Every write is atomic and idempotent, and a read-only Tau home does not fail"
+" the session."
+msgstr "すべての書き込みはアトミックかつ冪等であり、読み取り専用の Tau ホームでもセッションは失敗しません。"
+
+#: ../cli/index.md:61
+msgid "approval_gate"
+msgstr "approval_gate"
+
+#: ../cli/index.md:63
+msgid ""
+"The `approval_gate` extension stops `bash`, `write` and `edit` on a "
+"`tool_call` hook and asks before they run. Read-only tools are never gated."
+msgstr ""
+"`approval_gate` 拡張機能は、`tool_call` フックで `bash`、`write`、`edit` "
+"を止め、実行前に確認します。読み取り専用ツールはゲートされません。"
+
+#: ../cli/index.md:66
+msgid ""
+"An approval is a `tool:subject` key: the command for `bash`, the file path "
+"for `write` and `edit`. A \"yes\" approves that key for the rest of the "
+"process; `/approve add bash:git status` writes it to `<Tau "
+"home>/approvals.json`, where it survives the session. `/approve` lists the "
+"durable entries, and `/approve remove <key>` and `/approve clear` take them "
+"away."
+msgstr ""
+"承認は `tool:subject` キーです：`bash` の場合はコマンド、`write` と `edit` "
+"の場合はファイルパスです。「はい」はそのキーをプロセスの残りに対して承認します。`/approve add bash:git status` はそれを "
+"`<Tau home>/approvals.json` に書き込み、セッションを超えて保持されます。`/approve` "
+"は永続的なエントリを一覧表示し、`/approve remove <key>` と `/approve clear` で削除します。"
+
+#: ../cli/index.md:72
+msgid ""
+"Without an interactive UI the gate fails closed: the call is blocked and the"
+" reason names the key that would allow it. `OMT_APPROVAL_GATE=off` turns the"
+" gate off for a run that is already trusted, such as CI."
+msgstr ""
+"インタラクティブな UI "
+"がない場合、ゲートは閉じて失敗します：呼び出しはブロックされ、理由として許可するキーが示されます。`OMT_APPROVAL_GATE=off` "
+"は、CI など既に信頼されている実行のためにゲートをオフにします。"
+
+#: ../cli/index.md:77
+msgid "anchored_edit"
+msgstr "anchored_edit"
+
+#: ../cli/index.md:79
+msgid ""
+"The `anchored_edit` extension adds `edit_anchored`, which edits a file "
+"against the content the model expects to find. Every `edits[].anchor` must "
+"match exactly one place in the file, ignoring surrounding whitespace; a "
+"missing or ambiguous anchor is an error that quotes the anchor back, and the"
+" file is left unchanged. That makes a stale or reformatted file an error "
+"rather than a wrong edit."
+msgstr ""
+"`anchored_edit` 拡張機能は `edit_anchored` "
+"を追加します。これはモデルが存在すると期待するコンテンツに対してファイルを編集します。すべての `edits[].anchor` "
+"は、周囲の空白を無視してファイル内の正確に一箇所と一致する必要があります。アンカーが見つからないか曖昧な場合はエラーとなり、アンカーが引用されて返され、ファイルは変更されません。これにより、古いファイルや再フォーマットされたファイルは誤った編集ではなくエラーになります。"
+
+#: ../cli/index.md:85
+msgid ""
+"The replacement is written verbatim, except that a replacement whose first "
+"line carries no indentation inherits the indentation of the line it "
+"replaces. Edits in one call apply in order, and a failure in any of them "
+"leaves the file untouched."
+msgstr ""
+"置換はそのまま書き込まれますが、最初の行にインデントがない置換は、置換する行のインデントを継承します。1回の呼び出しでの編集は順番に適用され、いずれかが失敗するとファイルは変更されません。"
+
+#: ../cli/index.md:90
+msgid ""
+"The built-in `edit` tool stays registered, so both ways to edit a file are "
+"available. Disable `edit` with `set_disabled_tools({\"edit\"})` from another"
+" extension to make the anchored tool the only one."
+msgstr ""
+"組み込みの `edit` ツールは登録されたままなので、ファイルを編集する両方の方法が利用可能です。別の拡張機能から "
+"`set_disabled_tools({\"edit\"})` で `edit` を無効にすると、アンカーツールだけになります。"
+
+#: ../cli/index.md:95
+msgid "memory"
+msgstr "memory"
+
+#: ../cli/index.md:97
+msgid ""
+"The `memory` extension keeps conclusions across sessions. `memory_add` "
+"records a note, `memory_search` finds one again — a case-insensitive "
+"substring search over the note and its tags, newest first, with an empty "
+"query listing the newest notes."
+msgstr ""
+"`memory` 拡張機能はセッション間で結論を保持します。`memory_add` はメモを記録し、`memory_search` "
+"はメモを再検索します — "
+"メモとそのタグに対する大文字小文字を区別しない部分文字列検索で、新しい順に表示され、空のクエリでは最新のメモが一覧表示されます。"
+
+#: ../cli/index.md:102
+msgid ""
+"Notes live in a JSONL file per project under `<Tau home>/memory`, keyed by "
+"the project directory, so the project itself stays clean and a note outlives"
+" the session that wrote it. At session start the newest notes are added to "
+"the system prompt as a `Project memory` section. That section is capped at "
+"4000 characters, and when notes are left out it says how many, so the limit "
+"is never crossed silently."
+msgstr ""
+"メモは `<Tau home>/memory` 以下のプロジェクトごとの JSONL "
+"ファイルに保存され、プロジェクトディレクトリでキー付けされるため、プロジェクト自体はクリーンなままで、メモはそれを書いたセッションよりも長く存続します。セッション開始時に最新のメモが"
+" `Project memory` "
+"セクションとしてシステムプロンプトに追加されます。そのセクションは4000文字に制限され、メモが除外された場合はその数が表示されるため、制限が静かに超えられることはありません。"
+
+#: ../cli/index.md:110
+msgid "lsp"
+msgstr "lsp"
+
+#: ../cli/index.md:112
+msgid ""
+"The `lsp` extension reads code the way an editor does. `lsp_hover`, "
+"`lsp_definition`, `lsp_references` and `lsp_rename` ask the language server "
+"for the file's language, so an answer comes from the compiler rather than "
+"from a text search. Positions are 1-based, the way a model counts lines, and"
+" are converted to LSP's 0-based UTF-16 positions by the extension."
+msgstr ""
+"`lsp` "
+"拡張機能はエディタのようにコードを読み取ります。`lsp_hover`、`lsp_definition`、`lsp_references`、`lsp_rename`"
+" "
+"は言語サーバーにファイルの言語を問い合わせるため、テキスト検索ではなくコンパイラからの回答が得られます。位置はモデルが行を数える方法と同じ1ベースで、拡張機能によって"
+" LSP の0ベース UTF-16 位置に変換されます。"
+
+#: ../cli/index.md:118
+msgid ""
+"A server is discovered per file type — `pyright-langserver` or `pylsp` for "
+"Python, `typescript-language-server` for TypeScript and JavaScript, `rust-"
+"analyzer`, `gopls`, `clangd` — started on first use, kept for the session, "
+"and shut down with it. When none is installed the tool says which commands "
+"it looked for, so a missing server is a next step rather than a hang. Every "
+"request has a timeout, and a server that misses one is stopped instead of "
+"being waited on."
+msgstr ""
+"サーバーはファイルタイプごとに検出されます — Python 用の `pyright-langserver` または "
+"`pylsp`、TypeScript と JavaScript 用の `typescript-language-server`、`rust-"
+"analyzer`、`gopls`、`clangd` — "
+"初回使用時に起動され、セッション中保持され、セッションとともに終了します。何もインストールされていない場合、ツールは検索したコマンドを表示するため、サーバーがない場合はハングではなく次のステップが示されます。すべてのリクエストにはタイムアウトがあり、タイムアウトしたサーバーは待機される代わりに停止されます。"
+
+#: ../cli/index.md:126
+msgid ""
+"`lsp_rename` applies the server's `WorkspaceEdit` and reports the files it "
+"changed. A server that asks to create, rename or delete files is refused, "
+"because that is a decision for the user rather than a side effect of a tool "
+"call."
+msgstr ""
+"`lsp_rename` はサーバーの `WorkspaceEdit` "
+"を適用し、変更したファイルを報告します。ファイルの作成、名前変更、削除を要求するサーバーは拒否されます。なぜなら、それはツール呼び出しの副作用ではなくユーザーの判断事項だからです。"
+
+#: ../cli/index.md:132
+msgid "dap"
+msgstr "dap"
+
+#: ../cli/index.md:134
+msgid ""
+"The `dap` extension runs a program under a debug adapter and reports what "
+"actually happened. `debug_launch` starts the adapter for a language, "
+"launches a program and returns the first stop; `debug_breakpoint` adds "
+"breakpoints, `debug_continue` and `debug_step` resume it, `debug_stack` "
+"lists the frames of the stopped thread, `debug_evaluate` evaluates an "
+"expression in a frame, and `debug_terminate` ends the session."
+msgstr ""
+"`dap` 拡張機能はデバッグアダプタの下でプログラムを実行し、実際に何が起こったかを報告します。`debug_launch` "
+"は言語のアダプタを起動し、プログラムを起動して最初の停止を返します。`debug_breakpoint` "
+"はブレークポイントを追加し、`debug_continue` と `debug_step` は再開し、`debug_stack` "
+"は停止したスレッドのフレームを一覧表示し、`debug_evaluate` はフレーム内の式を評価し、`debug_terminate` "
+"はセッションを終了します。"
+
+#: ../cli/index.md:141
+msgid ""
+"The adapter command comes from a table keyed by language: `python -m "
+"debugpy.adapter` for Python, `dlv dap` for Go, and `lldb-dap` for Rust, C "
+"and C++. `OMT_DAP_ADAPTER_<LANGUAGE>` overrides one language for a run, for "
+"the adapters whose path this distribution cannot guess. An unknown language "
+"is refused with the list of known ones."
+msgstr ""
+"アダプタコマンドは言語でキー付けされたテーブルから取得されます：Python 用の `python -m debugpy.adapter`、Go 用の "
+"`dlv dap`、Rust、C、C++ 用の `lldb-dap`。`OMT_DAP_ADAPTER_<LANGUAGE>` "
+"は、このディストリビューションがパスを推測できないアダプタのために、特定の実行で言語を上書きします。未知の言語は既知の言語のリストとともに拒否されます。"
+
+#: ../cli/index.md:147
+msgid ""
+"One adapter runs per session. It is terminated by `debug_terminate`, by the "
+"next launch, or by the session ending, and any tool that finds the adapter "
+"broken or hung stops it before reporting the failure, so an adapter is never"
+" left running behind an error."
+msgstr ""
+"セッションごとに1つのアダプタが実行されます。`debug_terminate`、次の起動、またはセッション終了によって終了され、アダプタが壊れているかハングしていることを検出したツールは、失敗を報告する前にそれを停止するため、アダプタがエラーの背後で実行されたままになることはありません。"
+
+#: ../cli/index.md:153
+msgid "browser"
+msgstr "browser"
+
+#: ../cli/index.md:155
+msgid ""
+"The `browser` extension drives a headless Chromium page. `browser_navigate` "
+"opens a URL and returns the text after scripts have run, `browser_read` "
+"returns the rendered text of the page or of one element, `browser_click` and"
+" `browser_type` operate the page, and `browser_screenshot` returns the "
+"screenshot as image content rather than as a file the model has to open."
+msgstr ""
+"`browser` 拡張機能はヘッドレス Chromium ページを操作します。`browser_navigate` は URL "
+"を開き、スクリプト実行後のテキストを返します。`browser_read` "
+"はページまたは1つの要素のレンダリングされたテキストを返します。`browser_click` と `browser_type` "
+"はページを操作し、`browser_screenshot` はモデルが開く必要のあるファイルではなく画像コンテンツとしてスクリーンショットを返します。"
+
+#: ../cli/index.md:161
+msgid ""
+"Playwright is an optional extra, because it is heavy and most sessions do "
+"not need it:"
+msgstr "Playwright はオプションのエクストラです。重く、ほとんどのセッションで必要ないためです："
+
+#: ../cli/index.md:169
+msgid ""
+"The tools register only when the extra is importable; a session without it "
+"is told how to get them instead of being handed tools that fail. One "
+"Chromium page serves the session and is closed with it."
+msgstr ""
+"ツールはエクストラがインポート可能な場合にのみ登録されます。エクストラがないセッションには、失敗するツールを渡す代わりに、入手方法が伝えられます。1つの"
+" Chromium ページがセッションにサービスを提供し、セッションとともに閉じられます。"
+
+#: ../cli/index.md:174
+msgid "plan_mode"
+msgstr "plan_mode"
+
+#: ../cli/index.md:176
+msgid ""
+"The `plan_mode` extension adds `/plan`, which turns the session into a "
+"planning session: the `edit` and `write` tools are hidden through Tau's "
+"disabled-tool set, so the model cannot change the working tree while it "
+"works out what to change. `/plan off` leaves the mode and restores the "
+"tools. `/plan status` reports the current mode. Plan mode is a property of "
+"one session; a second session in the same process starts outside it."
+msgstr ""
+"`plan_mode` 拡張機能は `/plan` を追加します。これによりセッションが計画セッションに変わります：`edit` と `write` "
+"ツールは Tau の無効化ツールセットを通じて非表示になり、モデルは何を変更するか検討している間、ワーキングツリーを変更できません。`/plan "
+"off` はモードを終了してツールを復元します。`/plan status` "
+"は現在のモードを報告します。計画モードは1つのセッションのプロパティであり、同じプロセスの2番目のセッションはその外側で開始されます。"
+
+#: ../cli/index.md:183
+msgid ""
+"The extension registers a prompt section that explains the mode and says "
+"that plan mode is on exactly when `edit` and `write` are missing from the "
+"tool list. Tau's extension API can add a prompt section but not remove one, "
+"so the section is always present rather than added and dropped with the "
+"mode."
+msgstr ""
+"拡張機能はモードを説明し、ツールリストから `edit` と `write` "
+"が欠けているときに計画モードがオンであることを示すプロンプトセクションを登録します。Tau の拡張機能 API "
+"はプロンプトセクションを追加できても削除はできないため、このセクションはモードとともに追加・削除されるのではなく常に存在します。"
+
+#: ../cli/index.md:189
 msgid "web_access"
-msgstr ""
+msgstr "web_access"
 
-#: ../cli/index.md:32
+#: ../cli/index.md:191
 msgid ""
-"The `web_access` extension gives the agent two tools. `web_search` "
-"queries the [DuckDuckGo instant answer API](https://duckduckgo.com/), "
-"which needs no API key, and `web_fetch` reads a page and reduces it to "
-"text. Search results are thinner than a paid search API and JavaScript-"
-"rendered pages are out of reach; both tools say so rather than pretending"
-" otherwise."
-msgstr "`web_access` 拡張機能はエージェントに 2 つのツールを与えます。`web_search` は API キー不要の [DuckD"
-"uckGo Instant Answer API](https://duckduckgo.com/) に問い合わせ、`web_fetch` "
-"はページを読み取ってテキストに変換します。検索結果は有料 API より薄く、JavaScript で描画されるページには届きません。どちらの"
-"ツールもそれを隠さず伝えます。"
+"The `web_access` extension gives the agent two tools. `web_search` queries "
+"the [DuckDuckGo instant answer API](https://duckduckgo.com/), which needs no"
+" API key, and `web_fetch` reads a page and reduces it to text. Search "
+"results are thinner than a paid search API and JavaScript-rendered pages are"
+" out of reach; both tools say so rather than pretending otherwise."
+msgstr ""
+"`web_access` 拡張機能はエージェントに2つのツールを提供します。`web_search` は [DuckDuckGo instant "
+"answer API](https://duckduckgo.com/) をクエリします（API キー不要）。`web_fetch` "
+"はページを読み取りテキストに変換します。検索結果は有料の検索 API よりも薄く、JavaScript "
+"でレンダリングされたページにはアクセスできません。両方のツールはそうでないふりをせずにそれを伝えます。"
 
-#: ../cli/index.md:38
+#: ../cli/index.md:197
 msgid "rtk"
-msgstr ""
+msgstr "rtk"
 
-#: ../cli/index.md:40
+#: ../cli/index.md:199
 msgid ""
-"The `rtk` extension asks [`rtk rewrite`](https://github.com/rtk-ai/rtk) "
-"for a cheaper equivalent of every `bash` call and passes the rewrite to "
-"Tau. It is inert unless `rtk` 0.23.0 or newer is on `PATH`, and "
-"`RTK_DISABLED=1` turns the rewrite off for a session. Every rewrite rule "
-"lives in `rtk` itself; this extension only delegates."
-msgstr "`rtk` 拡張機能は、すべての `bash` 呼び出しについて [`rtk rewrite`](https://github.com/rt"
-"k-ai/rtk) に安価な等価コマンドを問い合わせ、その書き換えを Tau に渡します。`PATH` に `rtk` 0.23.0 以降が"
-"無ければ何もしません。`RTK_DISABLED=1` でそのセッションの書き換えを止められます。書き換えルールはすべて `rtk` 側にあ"
-"り、この拡張機能は委譲するだけです。"
+"The `rtk` extension asks [`rtk rewrite`](https://github.com/rtk-ai/rtk) for "
+"a cheaper equivalent of every `bash` call and passes the rewrite to Tau. It "
+"is inert unless `rtk` 0.23.0 or newer is on `PATH`, and `RTK_DISABLED=1` "
+"turns the rewrite off for a session. Every rewrite rule lives in `rtk` "
+"itself; this extension only delegates."
+msgstr ""
+"`rtk` 拡張機能は [`rtk rewrite`](https://github.com/rtk-ai/rtk) に各 `bash` "
+"呼び出しのより安価な同等品を要求し、書き換え結果を Tau に渡します。`rtk` 0.23.0 以降が `PATH` "
+"上にない限り無効であり、`RTK_DISABLED=1` はセッションの書き換えをオフにします。すべての書き換えルールは `rtk` "
+"自体にあり、この拡張機能は委任するだけです。"
 
-#: ../cli/index.md:46
+#: ../cli/index.md:205
 msgid "Environment"
 msgstr "環境変数"
 
-#: ../cli/index.md:48
+#: ../cli/index.md:207
 msgid "Variable"
 msgstr "変数"
 
-#: ../cli/index.md:48
+#: ../cli/index.md:207
 msgid "Effect"
 msgstr "効果"
 
-#: ../cli/index.md:50
+#: ../cli/index.md:209
 msgid "`TAU_HOME`"
-msgstr ""
+msgstr "`TAU_HOME`"
 
-#: ../cli/index.md:50
+#: ../cli/index.md:209
 msgid "Where Tau keeps sessions, credentials and state (default `~/.tau`)"
 msgstr "Tau がセッション、認証情報、状態を保存する場所 (既定は `~/.tau`)"
 
-#: ../cli/index.md:51
+#: ../cli/index.md:210
 msgid "`TAU_DISABLED_EXTENSIONS`"
-msgstr ""
+msgstr "`TAU_DISABLED_EXTENSIONS`"
 
-#: ../cli/index.md:51
+#: ../cli/index.md:210
 msgid "Extensions to skip for one run"
 msgstr "1 回の実行でスキップする拡張機能"
 
-#: ../cli/index.md:52
-msgid "`PATH`"
-msgstr ""
+#: ../cli/index.md:211
+msgid "`OMT_APPROVAL_GATE`"
+msgstr "`OMT_APPROVAL_GATE`"
 
-#: ../cli/index.md:52
+#: ../cli/index.md:211
+msgid "`off` turns the `approval_gate` extension off for one run"
+msgstr "`off` は1回の実行のために `approval_gate` 拡張機能をオフにします"
+
+#: ../cli/index.md:212
+msgid "`PATH`"
+msgstr "`PATH`"
+
+#: ../cli/index.md:212
 msgid ""
-"`oh-my-tau` puts its own environment first, so the Tau it was tested with"
-" runs"
+"`oh-my-tau` puts its own environment first, so the Tau it was tested with "
+"runs"
 msgstr "`oh-my-tau` は自身の環境を先頭に置くため、テスト済みの Tau が実行されます"
 
-#: ../cli/index.md:54
+#: ../cli/index.md:214
 msgid ""
-"See the [Tau CLI reference](https://twotimespi.dev/reference/cli/) for "
-"the arguments themselves."
-msgstr "引数そのものについては [Tau の CLI リファレンス](https://twotimespi.dev/reference/cli/) "
+"See the [Tau CLI reference](https://twotimespi.dev/reference/cli/) for the "
+"arguments themselves."
+msgstr ""
+"引数そのものについては [Tau の CLI リファレンス](https://twotimespi.dev/reference/cli/) "
 "を参照してください。"
