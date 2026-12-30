@@ -80,6 +80,12 @@ lint.ignore = [
   "S603", # subprocess call - rtk is invoked with a fixed argument list and no shell
   "S607", # partial executable path - finding rtk on PATH is the documented contract
 ]
+"src/oh_my_tau/extensions/mcp/client.py" = [
+  "ASYNC109", # the timeout is the request's own deadline, not the task's
+  "EM101",    # the message is the server's protocol failure, not a programmer error
+  "EM102",    # the message is the server's protocol failure, not a programmer error
+  "TRY003",   # a foreign protocol reports failure as text; a class per code would add nothing
+]
 "tests/*" = [
   "ANN",      # missing type annotations - not critical for tests
   "ARG",      # unused arguments - test doubles accept unused callbacks
