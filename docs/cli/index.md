@@ -73,7 +73,6 @@ Without an interactive UI the gate fails closed: the call is blocked and the
 reason names the key that would allow it. `OMT_APPROVAL_GATE=off` turns the
 gate off for a run that is already trusted, such as CI.
 
-
 ### anchored_edit
 
 The `anchored_edit` extension adds `edit_anchored`, which edits a file against
@@ -91,7 +90,6 @@ The built-in `edit` tool stays registered, so both ways to edit a file are
 available. Disable `edit` with `set_disabled_tools({"edit"})` from another
 extension to make the anchored tool the only one.
 
-
 ### memory
 
 The `memory` extension keeps conclusions across sessions. `memory_add` records
@@ -105,7 +103,6 @@ session that wrote it. At session start the newest notes are added to the system
 prompt as a `Project memory` section. That section is capped at 4000
 characters, and when notes are left out it says how many, so the limit is never
 crossed silently.
-
 
 ### lsp
 
@@ -128,7 +125,6 @@ changed. A server that asks to create, rename or delete files is refused,
 because that is a decision for the user rather than a side effect of a tool
 call.
 
-
 ### dap
 
 The `dap` extension runs a program under a debug adapter and reports what
@@ -138,8 +134,7 @@ program and returns the first stop; `debug_breakpoint` adds breakpoints,
 the stopped thread, `debug_evaluate` evaluates an expression in a frame, and
 `debug_terminate` ends the session.
 
-The adapter command comes from a table keyed by language: `python -m
-debugpy.adapter` for Python, `dlv dap` for Go, and `lldb-dap` for Rust, C and
+The adapter command comes from a table keyed by language: `python -m debugpy.adapter` for Python, `dlv dap` for Go, and `lldb-dap` for Rust, C and
 C++. `OMT_DAP_ADAPTER_<LANGUAGE>` overrides one language for a run, for the
 adapters whose path this distribution cannot guess. An unknown language is
 refused with the list of known ones.
@@ -148,7 +143,6 @@ One adapter runs per session. It is terminated by `debug_terminate`, by the
 next launch, or by the session ending, and any tool that finds the adapter
 broken or hung stops it before reporting the failure, so an adapter is never
 left running behind an error.
-
 
 ### browser
 
@@ -170,7 +164,6 @@ The tools register only when the extra is importable; a session without it is
 told how to get them instead of being handed tools that fail. One Chromium page
 serves the session and is closed with it.
 
-
 ### plan_mode
 
 The `plan_mode` extension adds `/plan`, which turns the session into a
@@ -184,7 +177,6 @@ The extension registers a prompt section that explains the mode and says that
 plan mode is on exactly when `edit` and `write` are missing from the tool list.
 Tau's extension API can add a prompt section but not remove one, so the section
 is always present rather than added and dropped with the mode.
-
 
 ### web_access
 
