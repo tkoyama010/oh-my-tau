@@ -1,341 +1,362 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2026, Tetsuo Koyama
+# Copyright (C) 2023, Tetsuo Koyama
 # This file is distributed under the same license as the oh-my-tau package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
+# Translators:
+# Tetsuo Koyama <tkoyama010@gmail.com>, 2026
+#
+#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: oh-my-tau\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:49+0900\n"
-"PO-Revision-Date: 2026-12-27 15:00+0900\n"
-"Last-Translator: Tetsuo Koyama <contact@tetsuo-koyama.dev>\n"
-"Language: ja\n"
-"Language-Team: ja\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"POT-Creation-Date: 2023-11-14 22:13+0000\n"
+"PO-Revision-Date: 2026-12-27 07:55+0000\n"
+"Last-Translator: Tetsuo Koyama <tkoyama010@gmail.com>, 2026\n"
+"Language-Team: Japanese (https://app.transifex.com/tkoyama010/teams/312789/ja/)\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:9
 msgid "Ship as a Distribution over Tau, Not a Fork"
-msgstr ""
+msgstr "Tauのフォークではなくディストリビューションとして提供する"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:11
 msgid "Context and Problem Statement"
-msgstr ""
+msgstr "コンテキストと問題の説明"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:13
 msgid ""
 "The project this repository exists for is \"oh-my-tau\": a batteries-"
-"included way to use Tau, the small readable coding agent. The obvious way"
-" to build one is the way `oh-my-pi` built its own: fork the agent, add "
-"the missing pieces to the fork, and ship the fork. The alternative is to "
-"keep the upstream agent untouched and ship a distribution on top of it — "
-"a package that depends on Tau and adds extensions, prompts, skills and a "
+"included way to use Tau, the small readable coding agent. The obvious way to"
+" build one is the way `oh-my-pi` built its own: fork the agent, add the "
+"missing pieces to the fork, and ship the fork. The alternative is to keep "
+"the upstream agent untouched and ship a distribution on top of it — a "
+"package that depends on Tau and adds extensions, prompts, skills and a "
 "theme."
 msgstr ""
+"このリポジトリが存在するプロジェクトは「oh-my-"
+"tau」です。これは、小さく読みやすいコーディングエージェントであるTauを使用するためのバッテリー同梱版の方法です。構築する明白な方法は、`oh-"
+"my-"
+"pi`が独自に構築した方法と同じです。エージェントをフォークし、不足している部分を追加して、フォークを提供します。代替案は、アップストリームのエージェントに手を加えずに、その上にディストリビューションを提供することです。つまり、Tauに依存し、拡張機能、プロンプト、スキル、テーマを追加するパッケージです。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:15
 msgid ""
-"Tau's core is deliberately minimal and its extension API covers tools, "
-"slash commands, lifecycle hooks, permission gates, system-prompt "
-"sections, providers, RPC commands and custom message renderers. Nearly "
-"everything a batteries-included surface needs can be expressed through "
-"that API. But some things cannot: the agent loop, the TUI core, and the "
-"provider runtime are not reachable from an extension."
+"Tau's core is deliberately minimal and its extension API covers tools, slash"
+" commands, lifecycle hooks, permission gates, system-prompt sections, "
+"providers, RPC commands and custom message renderers. Nearly everything a "
+"batteries-included surface needs can be expressed through that API. But some"
+" things cannot: the agent loop, the TUI core, and the provider runtime are "
+"not reachable from an extension."
 msgstr ""
+"Tauのコアは意図的に最小限に抑えられており、その拡張APIはツール、スラッシュコマンド、ライフサイクルフック、パーミッションゲート、システムプロンプトセクション、プロバイダー、RPCコマンド、カスタムメッセージレンダラーをカバーしています。バッテリー同梱版のサーフェスに必要なほとんどすべては、そのAPIを通じて表現できます。しかし、一部のものはできません。エージェントループ、TUIコア、プロバイダーランタイムは拡張機能からアクセスできません。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:17
 msgid "Which of the two shapes should this project take?"
-msgstr ""
+msgstr "このプロジェクトは2つのうちどの形を取るべきか？"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:19
 msgid "Decision Drivers"
-msgstr ""
+msgstr "決定の要因"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:21
 msgid ""
 "Upgrade cost: a fork must be rebased against a fast-moving upstream; a "
 "distribution bumps a version."
 msgstr ""
+"アップグレードコスト：フォークは急速に動くアップストリームに対してリベースする必要があります。ディストリビューションはバージョンを上げるだけです。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:22
 msgid ""
 "Tau is an educational project that changes quickly, so divergence is "
 "expensive."
-msgstr ""
+msgstr "Tauは急速に変化する教育的プロジェクトであるため、分岐はコストがかかります。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:23
 msgid ""
 "The value of this project is the assembled surface, not a modified agent "
 "core."
-msgstr ""
+msgstr "このプロジェクトの価値は、組み立てられたサーフェスであり、変更されたエージェントコアではありません。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:24
 msgid ""
-"Users may already have Tau installed and configured; the distribution "
-"must not fight that."
-msgstr ""
+"Users may already have Tau installed and configured; the distribution must "
+"not fight that."
+msgstr "ユーザーは既にTauをインストールして設定している可能性があります。ディストリビューションはそれと競合してはいけません。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:25
 msgid ""
-"Some capabilities (LSP, subagents, plan mode, permission gates) must "
-"still be deliverable."
-msgstr ""
+"Some capabilities (LSP, subagents, plan mode, permission gates) must still "
+"be deliverable."
+msgstr "一部の機能（LSP、サブエージェント、プランモード、パーミッションゲート）は引き続き提供可能でなければなりません。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:27
 msgid "Considered Options"
-msgstr ""
+msgstr "検討した選択肢"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:29
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:66
 msgid "Fork Tau and add the missing features to the fork"
-msgstr ""
+msgstr "Tauをフォークし、不足している機能をフォークに追加する"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:30
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:75
 msgid "Ship a distribution that depends on Tau and uses its extension API"
-msgstr ""
+msgstr "Tauに依存し、その拡張APIを使用するディストリビューションを提供する"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:31
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:83
 msgid "Contribute the missing features upstream and ship nothing"
-msgstr ""
+msgstr "不足している機能をアップストリームに貢献し、何も提供しない"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:33
 msgid "Decision Outcome"
-msgstr ""
+msgstr "決定結果"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:35
 msgid ""
 "Chosen option: \"Ship a distribution that depends on Tau and uses its "
 "extension API\", because every capability that was checked is reachable "
-"through the extension API, and none of the ones that are not is currently"
-" required."
+"through the extension API, and none of the ones that are not is currently "
+"required."
 msgstr ""
+"選択したオプション：「Tauに依存し、その拡張APIを使用するディストリビューションを提供する」。なぜなら、確認されたすべての機能は拡張APIを通じて到達可能であり、現在必要とされていないものはないからです。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:37
 msgid ""
-"The extension API was audited before choosing, against the published "
-"surface of `tau_coding.extensions`:"
-msgstr ""
+"The extension API was audited before choosing, against the published surface"
+" of `tau_coding.extensions`:"
+msgstr "選択する前に、`tau_coding.extensions`の公開サーフェスに対して拡張APIが監査されました。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:39
 msgid ""
 "subagents ship as a built-in extension (`agent`, `get_subagent_result`, "
 "`steer_subagent`);"
 msgstr ""
+"サブエージェントは組み込み拡張機能（`agent`、`get_subagent_result`、`steer_subagent`）として提供されます。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:40
 msgid ""
 "slash commands, prompt sections and prompt guidelines are "
 "`register_command`, `add_prompt_section` and `add_prompt_guideline`;"
 msgstr ""
+"スラッシュコマンド、プロンプトセクション、プロンプトガイドラインは`register_command`、`add_prompt_section`、`add_prompt_guideline`です。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:41
 msgid ""
-"permission gates are the `tool_call` hook, which can rewrite or veto a "
-"call;"
-msgstr ""
+"permission gates are the `tool_call` hook, which can rewrite or veto a call;"
+msgstr "パーミッションゲートは`tool_call`フックで、呼び出しを書き換えたり拒否したりできます。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:42
 msgid ""
 "a replacement for a built-in tool is a new tool name plus "
 "`set_disabled_tools` for the original;"
-msgstr ""
+msgstr "組み込みツールの代替は、新しいツール名と元のツールに対する`set_disabled_tools`です。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:43
 msgid "providers come from `register_provider` and `register_local_backend`;"
-msgstr ""
+msgstr "プロバイダーは`register_provider`と`register_local_backend`から来ます。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:44
 msgid ""
 "headless and RPC entry points already exist as `--print` and "
 "`register_rpc_command`."
-msgstr ""
+msgstr "ヘッドレスおよびRPCエントリポイントは、`--print`と`register_rpc_command`として既に存在します。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:46
 msgid "Consequences"
-msgstr ""
+msgstr "結果"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:48
 msgid ""
 "Good, because upgrading is `tau>=0.5,<0.6` moving forward instead of a "
 "rebase."
-msgstr ""
+msgstr "良い点：アップグレードがリベースではなく`tau>=0.5,<0.6`の前進になるため。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:49
 msgid ""
 "Good, because Tau's own test suite keeps guarding the code this project "
 "builds on."
-msgstr ""
+msgstr "良い点：Tau自身のテストスイートがこのプロジェクトが基づくコードを守り続けるため。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:50
 msgid ""
-"Good, because nothing in the agent core diverges, so a Tau bug report "
-"stays a Tau bug report."
-msgstr ""
+"Good, because nothing in the agent core diverges, so a Tau bug report stays "
+"a Tau bug report."
+msgstr "良い点：エージェントコアに分岐がないため、Tauのバグ報告はTauのバグ報告のままであるため。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:51
 msgid ""
-"Good, because a Tau the user already configured keeps working: sessions "
-"and credentials stay in `~/.tau`."
-msgstr ""
+"Good, because a Tau the user already configured keeps working: sessions and "
+"credentials stay in `~/.tau`."
+msgstr "良い点：ユーザーが既に設定したTauがそのまま動作し続けるため。セッションと認証情報は`~/.tau`に残ります。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:52
 msgid ""
-"Bad, because capabilities that live in the agent loop, the TUI core or "
-"the provider runtime are out of reach, and a fork becomes necessary if "
-"one of them is ever required."
+"Bad, because capabilities that live in the agent loop, the TUI core or the "
+"provider runtime are out of reach, and a fork becomes necessary if one of "
+"them is ever required."
 msgstr ""
+"悪い点：エージェントループ、TUIコア、プロバイダーランタイムにある機能は手の届かないところにあり、それらのいずれかが必要になった場合、フォークが必要になるため。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:53
 msgid ""
-"Bad, because the distribution can break when Tau changes the extension "
-"API; the weekly prerelease job and the upper bound exist to make that "
-"visible early."
+"Bad, because the distribution can break when Tau changes the extension API; "
+"the weekly prerelease job and the upper bound exist to make that visible "
+"early."
 msgstr ""
+"悪い点：Tauが拡張APIを変更したときにディストリビューションが壊れる可能性があるため。週次のプレリリースジョブと上限は、それを早期に可視化するために存在します。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:55
 msgid "Confirmation"
-msgstr ""
+msgstr "確認"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:57
 msgid "Compliance with this decision is confirmed by:"
-msgstr ""
+msgstr "この決定の遵守は以下によって確認されます："
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:59
-msgid "`pyproject.toml` declares `tau` as a dependency and vendors no Tau source."
-msgstr ""
+msgid ""
+"`pyproject.toml` declares `tau` as a dependency and vendors no Tau source."
+msgstr "`pyproject.toml`は`tau`を依存関係として宣言し、Tauのソースをベンダリングしません。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:60
 msgid ""
-"The entry point runs `tau --extension <bundled dir>` rather than patching"
-" Tau."
-msgstr ""
+"The entry point runs `tau --extension <bundled dir>` rather than patching "
+"Tau."
+msgstr "エントリポイントは、Tauにパッチを当てるのではなく、`tau --extension <bundled dir>`を実行します。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:61
 msgid ""
 "Every added capability arrives as an extension under "
 "`src/oh_my_tau/extensions/`."
-msgstr ""
+msgstr "追加されたすべての機能は、`src/oh_my_tau/extensions/`の下の拡張機能として提供されます。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:62
 msgid ""
 "A change that requires touching the agent loop is treated as a signal to "
 "revisit this record, not as a reason to fork quietly."
-msgstr ""
+msgstr "エージェントループに手を加える必要がある変更は、静かにフォークする理由ではなく、この記録を再検討するシグナルとして扱われます。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:64
 msgid "Pros and Cons of the Options"
-msgstr ""
+msgstr "各オプションの長所と短所"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:68
 msgid ""
-"Good, because any part of the agent is modifiable, including the loop, "
-"the TUI and the provider runtime."
-msgstr ""
+"Good, because any part of the agent is modifiable, including the loop, the "
+"TUI and the provider runtime."
+msgstr "良い点：ループ、TUI、プロバイダーランタイムを含むエージェントの任意の部分が変更可能であるため。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:69
 msgid ""
-"Good, because the shipped experience is exactly the intended one, with no"
-" dependency resolution involved."
-msgstr ""
+"Good, because the shipped experience is exactly the intended one, with no "
+"dependency resolution involved."
+msgstr "良い点：提供されるエクスペリエンスが依存関係の解決を伴わずに正確に意図したものであるため。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:70
 msgid ""
-"Neutral, because the fork can still be published to PyPI under its own "
-"name."
-msgstr ""
+"Neutral, because the fork can still be published to PyPI under its own name."
+msgstr "中立：フォークは独自の名前でPyPIに公開できるため。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:71
-msgid "Bad, because every upstream release is a rebase, and Tau moves quickly."
-msgstr ""
+msgid ""
+"Bad, because every upstream release is a rebase, and Tau moves quickly."
+msgstr "悪い点：すべてのアップストリームリリースがリベースであり、Tauは急速に変化するため。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:72
 msgid ""
-"Bad, because upstream tests only guard the fork to the extent they are "
-"kept running against it."
-msgstr ""
+"Bad, because upstream tests only guard the fork to the extent they are kept "
+"running against it."
+msgstr "悪い点：アップストリームのテストは、フォークに対して実行され続ける範囲でのみフォークを保護するため。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:73
 msgid ""
-"Bad, because the distribution would ship a second Tau, which competes "
-"with the one the user already has."
-msgstr ""
+"Bad, because the distribution would ship a second Tau, which competes with "
+"the one the user already has."
+msgstr "悪い点：ディストリビューションが2つ目のTauを提供し、ユーザーが既に持っているものと競合するため。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:77
 msgid "Good, because upgrades are dependency bumps."
-msgstr ""
+msgstr "良い点：アップグレードが依存関係のバンプであるため。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:78
 msgid ""
 "Good, because the extension API is the documented, supported surface, so "
 "relying on it is not relying on internals."
-msgstr ""
+msgstr "良い点：拡張APIが文書化されサポートされたサーフェスであるため、それに依存することは内部実装に依存することではないため。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:79
 msgid ""
 "Good, because the bundled surface stays small and reviewable: one entry "
 "point plus one extension directory."
-msgstr ""
+msgstr "良い点：バンドルされたサーフェスが小さくレビュー可能なままであるため。1つのエントリポイントと1つの拡張ディレクトリです。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:80
-msgid "Neutral, because it constrains the design to what extensions can express."
-msgstr ""
+msgid ""
+"Neutral, because it constrains the design to what extensions can express."
+msgstr "中立：拡張機能が表現できる範囲に設計が制約されるため。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:81
 msgid ""
-"Bad, because the extension API can change under the project, which is a "
-"real risk for a distribution."
-msgstr ""
+"Bad, because the extension API can change under the project, which is a real"
+" risk for a distribution."
+msgstr "悪い点：拡張APIがプロジェクトの下で変更される可能性があり、これはディストリビューションにとって実際のリスクであるため。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:85
 msgid ""
-"Good, because the features would benefit every Tau user, not just users "
-"of this distribution."
-msgstr ""
+"Good, because the features would benefit every Tau user, not just users of "
+"this distribution."
+msgstr "良い点：機能がこのディストリビューションのユーザーだけでなく、すべてのTauユーザーに利益をもたらすため。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:86
 msgid "Good, because there would be nothing to maintain."
-msgstr ""
+msgstr "良い点：維持するものが何もないため。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:87
 msgid ""
 "Neutral, because it is compatible with the chosen option rather than "
 "exclusive with it."
-msgstr ""
+msgstr "中立：選択されたオプションと排他的ではなく互換性があるため。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:88
 msgid ""
-"Bad, because it makes the project's existence depend on upstream "
-"accepting each change."
-msgstr ""
+"Bad, because it makes the project's existence depend on upstream accepting "
+"each change."
+msgstr "悪い点：プロジェクトの存在がアップストリームが各変更を受け入れることに依存するため。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:89
 msgid "Bad, because it does not deliver a batteries-included surface now."
-msgstr ""
+msgstr "悪い点：今すぐバッテリー同梱版のサーフェスを提供しないため。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:91
 msgid "More Information"
-msgstr ""
+msgstr "詳細情報"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:93
 msgid ""
-"[ADR-0002](0002-automate-releases-with-release-please.md) — how a "
-"dependency bump becomes a release."
+"[ADR-0002](0002-automate-releases-with-release-please.md) — how a dependency"
+" bump becomes a release."
 msgstr ""
+"[ADR-0002](0002-automate-releases-with-release-please.md) — "
+"依存関係のバンプがどのようにリリースになるか。"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:94
 msgid ""
 "Tau's extension API: "
 "[https://twotimespi.dev/guides/extensions/](https://twotimespi.dev/guides/extensions/)"
 msgstr ""
+"Tauの拡張API: "
+"[https://twotimespi.dev/guides/extensions/](https://twotimespi.dev/guides/extensions/)"
 
 #: ../decisions/0001-ship-as-a-distribution-not-a-fork.md:95
 msgid ""
-"The fork this decision was weighed against: [https://github.com/can1357"
-"/oh-my-pi](https://github.com/can1357/oh-my-pi)"
+"The fork this decision was weighed against: [https://github.com/can1357/oh-"
+"my-pi](https://github.com/can1357/oh-my-pi)"
 msgstr ""
+"この決定と比較検討されたフォーク: [https://github.com/can1357/oh-my-"
+"pi](https://github.com/can1357/oh-my-pi)"
