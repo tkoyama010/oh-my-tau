@@ -1,22 +1,25 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2026, Tetsuo Koyama
+# Copyright (C) 2023, Tetsuo Koyama
 # This file is distributed under the same license as the oh-my-tau package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
+# Translators:
+# Tetsuo Koyama <tkoyama010@gmail.com>, 2026
+#
+#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: oh-my-tau\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 17:08+0900\n"
-"PO-Revision-Date: 2026-12-27 15:00+0900\n"
-"Last-Translator: Tetsuo Koyama <contact@tetsuo-koyama.dev>\n"
-"Language: ja\n"
-"Language-Team: ja\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"POT-Creation-Date: 2023-11-14 22:13+0000\n"
+"PO-Revision-Date: 2026-12-27 07:55+0000\n"
+"Last-Translator: Tetsuo Koyama <tkoyama010@gmail.com>, 2026\n"
+"Language-Team: Japanese (https://app.transifex.com/tkoyama010/teams/312789/ja/)\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 #: ../index.md:51
 msgid "Installation"
@@ -32,10 +35,9 @@ msgstr "目次"
 
 #: ../../README.md:1
 msgid "oh-my-tau"
-msgstr ""
+msgstr "oh-my-tau"
 
 #: ../../README.md:3
-#, python-format
 msgid ""
 "[![Documentation Status](https://readthedocs.org/projects/oh-my-"
 "tau/badge/?version=latest)](https://oh-my-"
@@ -45,76 +47,84 @@ msgid ""
 "compliant](https://img.shields.io/badge/readme%20style-standard-"
 "brightgreen.svg)](https://github.com/RichardLitt/standard-readme)"
 msgstr ""
+"[![Documentation Status](https://readthedocs.org/projects/oh-my-"
+"tau/badge/?version=latest)](https://oh-my-"
+"tau.readthedocs.io/en/latest/?badge=latest) "
+"[![PyPI](https://img.shields.io/pypi/v/oh-my-"
+"tau)](https://pypi.org/project/oh-my-tau/) [![standard-readme "
+"compliant](https://img.shields.io/badge/readme%20style-standard-"
+"brightgreen.svg)](https://github.com/RichardLitt/standard-readme)"
 
 #: ../../README.md:3
 msgid "Documentation Status"
-msgstr ""
+msgstr "ドキュメントステータス"
 
 #: ../../README.md:3
 msgid "PyPI"
-msgstr ""
+msgstr "PyPI"
 
 #: ../../README.md:3
 msgid "standard-readme compliant"
-msgstr ""
+msgstr "standard-readme準拠"
 
 #: ../../README.md:7
 msgid ""
 "A batteries-included distribution for "
-"[Tau](https://github.com/huggingface/tau), the small, readable coding "
-"agent."
-msgstr "小さく読めるコーディングエージェント [Tau](https://github.com/huggingface/tau) のための、全部入り"
-"ディストリビューション。"
+"[Tau](https://github.com/huggingface/tau), the small, readable coding agent."
+msgstr ""
+"小さく読めるコーディングエージェント [Tau](https://github.com/huggingface/tau) "
+"のための、全部入りディストリビューション。"
 
 #: ../../README.md:10
 msgid ""
-"Tau ships a minimal core and an extension API. `oh-my-tau` keeps that "
-"core untouched and adds the things you would otherwise assemble by hand: "
-"a curated extension set, prompt guidelines, skills, and a theme, all "
-"installed in one step. It is deliberately a distribution rather than a "
-"fork, so upgrading is a dependency bump instead of a rebase."
+"Tau ships a minimal core and an extension API. `oh-my-tau` keeps that core "
+"untouched and adds the things you would otherwise assemble by hand: a "
+"curated extension set, prompt guidelines, skills, and a theme, all installed"
+" in one step. It is deliberately a distribution rather than a fork, so "
+"upgrading is a dependency bump instead of a rebase."
 msgstr ""
+"Tauは最小限のコアと拡張APIを提供します。`oh-my-"
+"tau`はそのコアに手を加えず、そうでなければ手動で組み立てる必要があるもの（厳選された拡張セット、プロンプトガイドライン、スキル、テーマ）を追加し、すべて1ステップでインストールします。これは意図的にフォークではなくディストリビューションであり、アップグレードはリベースではなく依存関係のバンプです。"
 
 #: ../../README.md:16
-#, fuzzy
 msgid "Table of Contents"
 msgstr "目次"
 
 #: ../../README.md:20
 msgid "[Table of Contents](#table-of-contents)"
-msgstr ""
+msgstr "[目次](#table-of-contents)"
 
 #: ../../README.md:21
 msgid "[Install](#install)"
-msgstr ""
+msgstr "[インストール](#install)"
 
 #: ../../README.md:22
 msgid "[Usage](#usage)"
-msgstr ""
+msgstr "[使用方法](#usage)"
 
 #: ../../README.md:23
 msgid "[Not a fork](#not-a-fork)"
-msgstr ""
+msgstr "[フォークではありません](#not-a-fork)"
 
 #: ../../README.md:24
 msgid "[Layout](#layout)"
-msgstr ""
+msgstr "[レイアウト](#layout)"
 
 #: ../../README.md:25
 msgid "[Development](#development)"
-msgstr ""
+msgstr "[開発](#development)"
 
 #: ../../README.md:26
 msgid "[Naming](#naming)"
-msgstr ""
+msgstr "[命名](#naming)"
 
 #: ../../README.md:27
 msgid "[Contributing](#contributing)"
-msgstr ""
+msgstr "[コントリビューション](#contributing)"
 
 #: ../../README.md:28
 msgid "[License](#license)"
-msgstr ""
+msgstr "[ライセンス](#license)"
 
 #: ../../README.md:32
 msgid "Install"
@@ -122,10 +132,11 @@ msgstr "インストール"
 
 #: ../../README.md:38
 msgid ""
-"Tau is installed as a dependency, and that installed copy is the one that"
-" runs. Provider credentials and sessions live in Tau's own home "
-"(`~/.tau`), so a Tau you already have keeps working."
+"Tau is installed as a dependency, and that installed copy is the one that "
+"runs. Provider credentials and sessions live in Tau's own home (`~/.tau`), "
+"so a Tau you already have keeps working."
 msgstr ""
+"Tauは依存関係としてインストールされ、そのインストールされたコピーが実行されます。プロバイダーの認証情報とセッションはTau自身のホーム（`~/.tau`）に保存されるため、既に持っているTauは引き続き動作します。"
 
 #: ../../README.md:42
 msgid "Usage"
@@ -136,6 +147,7 @@ msgid ""
 "The command runs Tau with this distribution's bundled extensions loaded. "
 "Every Tau flag and subcommand passes through unchanged:"
 msgstr ""
+"コマンドは、このディストリビューションのバンドル拡張機能をロードしてTauを実行します。すべてのTauフラグとサブコマンドは変更されずに通過します。"
 
 #: ../../README.md:56
 msgid "To check which distribution is loaded, run `/omt` inside a session."
@@ -147,33 +159,34 @@ msgstr "フォークではない"
 
 #: ../../README.md:60
 msgid "`oh-my-tau` is a distribution, not a fork. Tau is a dependency:"
-msgstr ""
+msgstr "`oh-my-tau`はフォークではなくディストリビューションです。Tauは依存関係です。"
 
 #: ../../README.md:66
 msgid ""
-"Tau's extension API already covers most of what a batteries-included "
-"agent needs — tools, slash commands, lifecycle hooks, permission gates, "
-"system-prompt sections, providers, RPC commands, and custom message "
-"renderers. Building on that API instead of forking means:"
+"Tau's extension API already covers most of what a batteries-included agent "
+"needs — tools, slash commands, lifecycle hooks, permission gates, system-"
+"prompt sections, providers, RPC commands, and custom message renderers. "
+"Building on that API instead of forking means:"
 msgstr ""
+"Tauの拡張APIは、バッテリー同梱版のエージェントが必要とするもののほとんどを既にカバーしています。ツール、スラッシュコマンド、ライフサイクルフック、パーミッションゲート、システムプロンプトセクション、プロバイダー、RPCコマンド、カスタムメッセージレンダラーです。フォークする代わりにそのAPI上に構築するということは："
 
 #: ../../README.md:71
 msgid "upgrades are a dependency bump, not a rebase;"
-msgstr ""
+msgstr "アップグレードはリベースではなく依存関係のバンプです。"
 
 #: ../../README.md:72
 msgid "Tau's test suite keeps guarding the code we build on;"
-msgstr ""
+msgstr "Tauのテストスイートが私たちが基づいて構築するコードを守り続けます。"
 
 #: ../../README.md:73
 msgid "nothing in the core diverges from upstream."
-msgstr ""
+msgstr "コアの何もアップストリームから分岐しません。"
 
 #: ../../README.md:75
 msgid ""
-"A fork is only justified when a change has to live in the agent loop, the"
-" TUI core, or the provider runtime itself."
-msgstr ""
+"A fork is only justified when a change has to live in the agent loop, the "
+"TUI core, or the provider runtime itself."
+msgstr "フォークは、変更がエージェントループ、TUIコア、またはプロバイダーランタイム自体に存在しなければならない場合にのみ正当化されます。"
 
 #: ../../README.md:78
 msgid "Layout"
@@ -181,11 +194,13 @@ msgstr "構成"
 
 #: ../../README.md:87
 msgid ""
-"The extensions are loaded with `tau --extension`, so they are ordinary "
-"Tau extensions that happen to ship here. See the [CLI reference](https"
-"://oh-my-tau.readthedocs.io/en/latest/cli/) for what each one does and "
-"what it needs."
+"The extensions are loaded with `tau --extension`, so they are ordinary Tau "
+"extensions that happen to ship here. See the [CLI reference](https://oh-my-"
+"tau.readthedocs.io/en/latest/cli/) for what each one does and what it needs."
 msgstr ""
+"拡張機能は`tau "
+"--extension`でロードされるため、これらはここに含まれている通常のTau拡張機能です。各拡張機能の機能と必要なものについては、[CLIリファレンス](https://oh-"
+"my-tau.readthedocs.io/en/latest/cli/)を参照してください。"
 
 #: ../../README.md:92
 msgid ""
@@ -193,6 +208,8 @@ msgid ""
 "mechanism any other Tau extension uses. Nothing is patched or monkey-"
 "patched."
 msgstr ""
+"バンドル拡張機能は`tau --extension "
+"<dir>`でロードされます。これは他のTau拡張機能が使用するのと同じメカニズムです。何もパッチやモンキーパッチは適用されません。"
 
 #: ../../README.md:95
 msgid "Development"
@@ -202,7 +219,7 @@ msgstr "開発"
 msgid ""
 "See [CONTRIBUTING.md](CONTRIBUTING.md) for the full setup and the review "
 "gates."
-msgstr ""
+msgstr "完全なセットアップとレビューゲートについては[CONTRIBUTING.md](CONTRIBUTING.md)を参照してください。"
 
 #: ../../README.md:106
 msgid "Naming"
@@ -211,9 +228,11 @@ msgstr "名前"
 #: ../../README.md:108
 msgid ""
 "The console script is `oh-my-tau`. The shorter `omt` is deliberately not "
-"used: it is the release binary of an unrelated project that happens to "
-"share the name."
+"used: it is the release binary of an unrelated project that happens to share"
+" the name."
 msgstr ""
+"コンソールスクリプトは`oh-my-"
+"tau`です。短い`omt`は意図的に使用されていません。それは偶然同じ名前を持つ無関係なプロジェクトのリリースバイナリだからです。"
 
 #: ../../README.md:112
 msgid "Contributing"
@@ -221,9 +240,10 @@ msgstr "コントリビュート"
 
 #: ../../README.md:114
 msgid ""
-"Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md)"
-" and the [Code of Conduct](CODE_OF_CONDUCT.md) first."
+"Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) "
+"and the [Code of Conduct](CODE_OF_CONDUCT.md) first."
 msgstr ""
+"コントリビューションを歓迎します。最初に[CONTRIBUTING.md](CONTRIBUTING.md)と[行動規範](CODE_OF_CONDUCT.md)をお読みください。"
 
 #: ../../README.md:117
 msgid "`main` is protected: every change lands through a pull request."
@@ -233,13 +253,13 @@ msgstr "`main` は保護されています。すべての変更はプルリク�
 msgid ""
 "Commit messages and pull request titles follow [Conventional "
 "Commits](https://www.conventionalcommits.org/)."
-msgstr "コミットメッセージとプルリクエストのタイトルは [Conventional Commits](https://www.conventiona"
-"lcommits.org/) に従います。"
+msgstr ""
+"コミットメッセージとプルリクエストのタイトルは [Conventional "
+"Commits](https://www.conventionalcommits.org/) に従います。"
 
 #: ../../README.md:120
 msgid ""
-"Releases are automated with Release Please; tags are never created by "
-"hand."
+"Releases are automated with Release Please; tags are never created by hand."
 msgstr "リリースは Release Please で自動化されています。タグを手で作成することはありません。"
 
 #: ../../README.md:122
@@ -248,7 +268,7 @@ msgstr "ライセンス"
 
 #: ../../README.md:124
 msgid "MIT"
-msgstr ""
+msgstr "MIT"
 
 #: ../index.md:9
 msgid "How-To Guides"
