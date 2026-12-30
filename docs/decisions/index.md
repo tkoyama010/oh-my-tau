@@ -18,6 +18,7 @@ worked example.
 - [0003](0003-use-the-pi-coding-agent-from-github-actions.md) — Use the Pi Coding Agent from GitHub Actions
 - [0004](0004-use-structurizr-dsl-for-architecture-diagrams.md) — Keep Architecture Diagrams as Mermaid C4 Fences
 - [0005](0005-use-the-tau-coding-agent-action-from-github-actions.md) — Use the Tau Coding Agent Action from GitHub Actions
+- [0006](0006-publish-the-talk-deck-from-this-repository.md) — Publish the Talk Deck from This Repository
 
 ```{toctree}
 :maxdepth: 1

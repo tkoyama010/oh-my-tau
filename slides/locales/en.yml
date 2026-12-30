@@ -1,0 +1,111 @@
+cover:
+  title: "oh-my-tau"
+  subtitle: "Building a batteries-included agent on Tau, as a library"
+  tagline: "Tau gives you a readable agent core and an extension API. This talk is about using both — without forking the agent."
+  event: "PyCon mini Shizuoka 2027"
+  speaker: "Tetsuo Koyama"
+
+agenda:
+  title: "Agenda"
+  subtitle: "From the library to the distribution, in four steps"
+  item1:
+    title: "1. What Tau gives you"
+    body: "A loop, three layers, an event stream, tools and sessions — small enough to read."
+  item2:
+    title: "2. Using it as a library"
+    body: "The middle layer is portable, and the event stream is the contract."
+  item3:
+    title: "3. What we built on top"
+    body: "Eleven bundled extensions behind the extension API, and why not a fork."
+  item4:
+    title: "4. Keeping up"
+    body: "Nightly prereleases, automated releases, docs in two languages, repository settings as code."
+
+assemble:
+  title: "Agents are something you assemble"
+  left: "**Using** an agent"
+  point1: "Pick the one with the features you need"
+  point2: "Wait for the feature you are missing"
+  point3: "Live with the defaults"
+  right: "**Assembling** an agent"
+  answer1: "Pick a foundation you can read"
+  answer2: "Add the parts you need yourself"
+  answer3: "Own the defaults"
+  body: ""
+
+layers:
+  title: "Tau is three layers"
+  subtitle: "The split is the reason it can be used as a library"
+  point1: "`tau_ai` speaks to providers; swapping a model does not touch the agent."
+  point2: "`tau_agent` is the portable brain: messages, tools, events, the loop."
+  point3: "`tau_coding` is the application: CLI, TUI, settings, sessions."
+
+events:
+  title: "The event stream is the contract"
+  subtitle: "Everything the frontend shows comes from typed events"
+  point1: "The TUI, `--print`, JSON mode and a custom frontend all consume the same events."
+  point2: "Tools are a schema plus an async function, so adding one does not touch the loop."
+  point3: "Sessions are append-only JSONL, which makes resume, branch and compaction possible."
+
+api:
+  title: "The extension API"
+  subtitle: "The supported seam between your code and the agent"
+  what: "What you want"
+  where: "Where it goes"
+  tool: "A tool the model can call"
+  command: "A slash command"
+  hook: "A permission gate or audit hook"
+  prompt: "Always-on context for the model"
+  provider: "A model provider"
+  rpc: "A command in headless mode"
+
+distribution:
+  title: "oh-my-tau: a dependency, not a fork"
+  subtitle: "The whole project is one entry point and one extension directory"
+  point1: "Upgrades are a version bump, not a rebase."
+  point2: "Upstream's tests keep guarding the code we build on."
+  point3: "Nothing in the agent core diverges, so a Tau bug stays a Tau bug."
+  point4: "The limit is honest: the agent loop, the TUI core and the provider runtime are out of reach."
+
+shipped:
+  title: "What ships in the box"
+  subtitle: "Eleven extensions, each one a separate unit with its own tests"
+  rtk: "rewrites bash commands through rtk for token savings"
+  web: "web search and page reading"
+  plan: "plan first, touch nothing until it is approved"
+  approval: "confirm bash, write and edit before they run"
+  edit: "an edit that refuses to land on a changed line"
+  memory: "notes that survive the session"
+  lsp: "hover, definition, references, rename"
+  dap: "debugger over the Debug Adapter Protocol"
+  browser: "navigate, read, click, screenshot"
+  curated: "providers, theme and prompt guidelines"
+  omt: "the `/omt` command"
+
+upstream:
+  title: "Keeping up is a mechanism"
+  subtitle: "The distribution is only worth it if upgrades are cheap"
+  point1: "A weekly job installs the prerelease Tau and runs the suite against it."
+  point2: "The dependency has an upper bound, so a breaking release cannot reach users silently."
+  point3: "Conventional Commits drive Release Please: the version and the changelog come from the commit messages."
+  point4: "Releases publish to PyPI through OIDC with build provenance attestations."
+
+quality:
+  title: "The rest of the machinery"
+  subtitle: "A small project still needs gates"
+  point1: "Required checks: lint, types, tests on three platforms and three Python versions."
+  point2: "Documentation on Read the Docs, translated through Transifex, with Japanese in the repository."
+  point3: "Repository settings and branch rules live in Terraform, not in a settings page."
+  point4: "Architecture decisions are recorded as ADRs, including the one that says \"not a fork\"."
+
+takeaway:
+  title: "Take this home"
+  point1: "Read the agent core. It is small enough that reading it changes what you build."
+  point2: "Find the seam. If it is exposed as an API, you do not need a fork."
+  point3: "Start with one extension: a command, a hook, a tool. Ship it, then add the next."
+  point4: "Keep the upgrade path cheap, or you will pay for it every release."
+  closing: "The distribution is on PyPI: `uv tool install oh-my-tau`."
+
+links:
+  title: "Links"
+  thanks: "Thank you. Questions welcome — in the hallway, or as an issue on GitHub."

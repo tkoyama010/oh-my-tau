@@ -25,8 +25,9 @@ repos:
     hooks:
       - id: mdformat
         additional_dependencies: ['mdformat-toc==0.5.0']
-        # Preserve MADR's as-is formatting in ADR records (see docs/decisions/).
-        exclude: '^docs/decisions/.*\.md$'
+        # Preserve MADR's as-is formatting in ADR records (see docs/decisions/)
+        # and Slidev's frontmatter in the talk deck (see slides/).
+        exclude: '^(docs/decisions|slides)/.*\.md$'
 
   - repo: https://github.com/abravalheri/validate-pyproject
     rev: v0.27

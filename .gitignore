@@ -47,3 +47,7 @@ docs/locale/**/*.mo
 
 # uv
 .uv/
+
+# Slides
+slides/node_modules/
+slides/dist/
