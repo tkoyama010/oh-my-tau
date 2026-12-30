@@ -2,10 +2,9 @@
 
 ## [0.2.1](https://github.com/tkoyama010/oh-my-tau/compare/oh-my-tau-v0.2.0...oh-my-tau-v0.2.1) (2026-12-30)
 
-
 ### Bug Fixes
 
-* close the language server and debug adapter pipes on shutdown ([#91](https://github.com/tkoyama010/oh-my-tau/issues/91)) ([28c9f7f](https://github.com/tkoyama010/oh-my-tau/commit/28c9f7ff79b15bd05136625bbbf5d45c45cc186a))
+- close the language server and debug adapter pipes on shutdown ([#91](https://github.com/tkoyama010/oh-my-tau/issues/91)) ([28c9f7f](https://github.com/tkoyama010/oh-my-tau/commit/28c9f7ff79b15bd05136625bbbf5d45c45cc186a))
 
 ## [0.2.0](https://github.com/tkoyama010/oh-my-tau/compare/oh-my-tau-v0.1.1...oh-my-tau-v0.2.0) (2026-12-29)
 
