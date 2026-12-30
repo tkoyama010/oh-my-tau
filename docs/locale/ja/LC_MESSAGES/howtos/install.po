@@ -1,5 +1,5 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2026, Tetsuo Koyama
+# Copyright (C) 2023, Tetsuo Koyama
 # This file is distributed under the same license as the oh-my-tau package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: oh-my-tau\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:49+0900\n"
+"POT-Creation-Date: 2023-11-14 22:13+0000\n"
 "PO-Revision-Date: 2026-12-27 07:55+0000\n"
 "Last-Translator: Tetsuo Koyama <tkoyama010@gmail.com>, 2026\n"
 "Language-Team: Japanese (https://app.transifex.com/tkoyama010/teams/312789/ja/)\n"
@@ -64,3 +64,21 @@ msgstr ""
 #: ../howtos/install.md:36
 msgid "Inside a session, `/omt` reports which distribution is running."
 msgstr "セッション内で `/omt` を実行すると、どのディストリビューションが動作しているかを確認できます。"
+
+#: ../howtos/install.md:38
+msgid "Optional extras"
+msgstr "オプションのエクストラ"
+
+#: ../howtos/install.md:40
+msgid ""
+"The browser tools need Playwright, which is not installed by default because"
+" it is heavy. Ask for the extra and install a browser:"
+msgstr ""
+"ブラウザツールには Playwright "
+"が必要です。重いためデフォルトではインストールされません。エクストラを指定してブラウザをインストールしてください："
+
+#: ../howtos/install.md:48
+msgid ""
+"Without the extra the browser tools are not registered, and a session says "
+"so rather than failing when they are called."
+msgstr "エクストラがない場合、ブラウザツールは登録されず、呼び出されたときに失敗するのではなく、その旨がセッションに伝えられます。"
