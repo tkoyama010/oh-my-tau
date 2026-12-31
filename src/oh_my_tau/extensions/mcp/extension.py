@@ -214,6 +214,10 @@ def timeout_from_environment() -> float:
 async def connect(tau: ExtensionAPI, session: Session) -> None:
     """Connect to every declared server and register the tools each one offers."""
     for name, state in session.servers.items():
+        if state.client is not None:
+            # A second session_start for the same session, such as a resume,
+            # must not replace a live connection with a second one.
+            continue
         client = McpClient(state.config, timeout=timeout_from_environment())
         try:
             await client.start()

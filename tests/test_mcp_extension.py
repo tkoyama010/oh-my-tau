@@ -359,6 +359,27 @@ def test_shutdown_closes_every_connection(
     assert "session-1" not in mcp._sessions
 
 
+def test_a_second_session_start_does_not_reconnect(
+    tmp_path: Path,
+    loop: asyncio.AbstractEventLoop,
+) -> None:
+    """Starting the same session twice keeps one connection and one tool set."""
+    api = FakeAPI()
+    context = FakeContext(tmp_path / "home", tmp_path)
+    write_config(tmp_path / ".tau" / "mcp.json", {"fake": stdio_server(tmp_path)})
+    connect_servers(loop, api, context)
+    first = mcp._sessions["session-1"].servers["fake"].client
+
+    loop.run_until_complete(mcp._on_session_start(object(), context))
+    loop.run_until_complete(asyncio.gather(*api.background))
+
+    state = mcp._sessions["session-1"].servers["fake"]
+    assert state.client is first
+    assert state.problems == []
+    assert len(api.tools) == 2
+    loop.run_until_complete(mcp.disconnect(mcp._sessions["session-1"]))
+
+
 def test_setup_registers_the_command_and_the_hooks() -> None:
     """Setup wires the slash command and both session hooks."""
     api = FakeAPI()
