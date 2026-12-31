@@ -20,6 +20,7 @@ dependency bump instead of a rebase.
 - [Table of Contents](#table-of-contents)
 - [Install](#install)
 - [Usage](#usage)
+  - [Running from a checkout](#running-from-a-checkout)
 - [Not a fork](#not-a-fork)
 - [Layout](#layout)
 - [Development](#development)
@@ -54,6 +55,31 @@ oh-my-tau --mode json "add tests for cli.py"
 ```
 
 To check which distribution is loaded, run `/omt` inside a session.
+
+### Running from a checkout
+
+`uv sync --group dev` installs the package in editable mode, so inside a clone
+of this repository the console script runs this working tree, extensions
+included:
+
+```sh
+uv run oh-my-tau
+```
+
+Tau flags pass through here too, which is the loop to use while changing the
+bundled extensions:
+
+```sh
+uv run oh-my-tau --print "explain this repo"
+```
+
+Edit `src/oh_my_tau/extensions/`, run the command again, and the change is
+live. The wrapper also puts the Tau installed next to the package first on
+`PATH`, so the version you exercise is the one in `uv.lock` rather than
+whatever `tau` happens to be on your `PATH`.
+
+No install is needed beyond the sync: nothing has to be built or copied for
+the checkout to run.
 
 ## Not a fork
 
