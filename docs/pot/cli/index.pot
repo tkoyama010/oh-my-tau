@@ -78,9 +78,9 @@ msgstr ""
 #: ../cli/index.md:31
 #: ../cli/index.md:32
 #: ../cli/index.md:33
-#: ../cli/index.md:35
 #: ../cli/index.md:36
 #: ../cli/index.md:37
+#: ../cli/index.md:38
 msgid "—"
 msgstr ""
 
@@ -145,217 +145,265 @@ msgid "Confirms `bash`, `write` and `edit` before they run"
 msgstr ""
 
 #: ../cli/index.md:35
-msgid "`curated`"
+msgid "`/mcp`"
 msgstr ""
 
 #: ../cli/index.md:35
+msgid "`mcp`"
+msgstr ""
+
+#: ../cli/index.md:35
+msgid "Adds a tool per tool of every declared MCP server"
+msgstr ""
+
+#: ../cli/index.md:36
+msgid "`curated`"
+msgstr ""
+
+#: ../cli/index.md:36
 msgid "Curated providers, theme and distribution guidelines"
 msgstr ""
 
-#: ../cli/index.md:36
+#: ../cli/index.md:37
 msgid "`rtk`"
 msgstr ""
 
-#: ../cli/index.md:36
+#: ../cli/index.md:37
 msgid "Rewrites `bash` commands through `rtk` for token savings"
 msgstr ""
 
-#: ../cli/index.md:37
+#: ../cli/index.md:38
 msgid "`web_access`"
 msgstr ""
 
-#: ../cli/index.md:37
+#: ../cli/index.md:38
 msgid "Adds the `web_search` and `web_fetch` tools"
 msgstr ""
 
-#: ../cli/index.md:39
-msgid "curated"
+#: ../cli/index.md:40
+msgid "mcp"
 msgstr ""
 
-#: ../cli/index.md:41
-msgid "The `curated` extension is the distribution's opinion about day-one defaults. It ships a provider catalog fragment, a theme and a prompt guideline."
+#: ../cli/index.md:42
+msgid "The `mcp` extension gives the agent the tools of an external [Model Context Protocol](https://modelcontextprotocol.io/) server. Servers are declared in `<Tau home>/mcp.json` and `<project>/.tau/mcp.json`, the project file overriding the user file by server name:"
 msgstr ""
 
-#: ../cli/index.md:44
-msgid "The catalog fragment adds the providers worth having without hunting for a `base_url`: Ollama, Perplexity, Alibaba DashScope and DeepInfra, in Tau's own user-catalog format. The extension merges them into `<Tau home>/catalog.toml` once. A provider the user already defined there, or one Tau already ships, is never touched, so the fragment cannot override a user's own configuration; from the first merge on the entries belong to the user's file."
+#: ../cli/index.md:56
+msgid "A `command` runs a local server over stdio; a `url` reaches a streamable-HTTP one. Either way the extension asks the server for its tool list and registers one agent tool per tool it offers, named `mcp_<server>_<tool>` with the server's own JSON schema as the tool's parameters. The prefix is what keeps a server's `bash` tool from replacing the built-in one: Tau merges an extension tool over a built-in of the same name, so a name without a prefix would be a silent substitution. Two servers whose names come to the same prefix are reported in `/mcp` rather than silently dropped."
 msgstr ""
 
-#: ../cli/index.md:51
-msgid "The theme is `oh-my-tau`, shipped in the package and copied into `<Tau home>/themes`. It is selected in `tui.json` while the user has not chosen a theme of their own, and left alone once they have."
-msgstr ""
-
-#: ../cli/index.md:55
-msgid "The prompt guideline tells the model that `oh-my-tau` is a distribution of Tau rather than a fork, so it describes this project correctly when asked."
-msgstr ""
-
-#: ../cli/index.md:58
-msgid "Every write is atomic and idempotent, and a read-only Tau home does not fail the session."
-msgstr ""
-
-#: ../cli/index.md:61
-msgid "approval_gate"
-msgstr ""
-
-#: ../cli/index.md:63
-msgid "The `approval_gate` extension stops `bash`, `write` and `edit` on a `tool_call` hook and asks before they run. Read-only tools are never gated."
-msgstr ""
-
-#: ../cli/index.md:66
-msgid "An approval is a `tool:subject` key: the command for `bash`, the file path for `write` and `edit`. A \"yes\" approves that key for the rest of the process; `/approve add bash:git status` writes it to `<Tau home>/approvals.json`, where it survives the session. `/approve` lists the durable entries, and `/approve remove <key>` and `/approve clear` take them away."
+#: ../cli/index.md:65
+msgid "The servers are connected while the session loads, because that is the only moment at which a tool can still reach the model: Tau composes its tool list once, right after the extensions load. A server that does not answer therefore delays the session by up to `OMT_MCP_TIMEOUT` instead of failing quietly in the background. The project file is read from the directory Tau was started in, which is known then; a session running elsewhere is told so in `/mcp`."
 msgstr ""
 
 #: ../cli/index.md:72
-msgid "Without an interactive UI the gate fails closed: the call is blocked and the reason names the key that would allow it. `OMT_APPROVAL_GATE=off` turns the gate off for a run that is already trusted, such as CI."
+msgid "A tool call is execute-level, so it goes through the `approval_gate` extension as the key `mcp:<server>`: approve the server once and every tool it offers is approved. A server that cannot be reached is reported as a notification and in `/mcp`, with its command line and what went wrong; a request that is never answered fails on the timeout instead of hanging, and every server started by a session is terminated with it. `OMT_MCP=off` turns the extension off for one run."
 msgstr ""
 
-#: ../cli/index.md:76
-msgid "anchored_edit"
+#: ../cli/index.md:80
+msgid "curated"
 msgstr ""
 
-#: ../cli/index.md:78
-msgid "The `anchored_edit` extension adds `edit_anchored`, which edits a file against the content the model expects to find. Every `edits[].anchor` must match exactly one place in the file, ignoring surrounding whitespace; a missing or ambiguous anchor is an error that quotes the anchor back, and the file is left unchanged. That makes a stale or reformatted file an error rather than a wrong edit."
+#: ../cli/index.md:82
+msgid "The `curated` extension is the distribution's opinion about day-one defaults. It ships a provider catalog fragment, a theme and a prompt guideline."
 msgstr ""
 
-#: ../cli/index.md:84
-msgid "The replacement is written verbatim, except that a replacement whose first line carries no indentation inherits the indentation of the line it replaces. Edits in one call apply in order, and a failure in any of them leaves the file untouched."
+#: ../cli/index.md:85
+msgid "The catalog fragment adds the providers worth having without hunting for a `base_url`: Ollama, Perplexity, Alibaba DashScope and DeepInfra, in Tau's own user-catalog format. The extension merges them into `<Tau home>/catalog.toml` once. A provider the user already defined there, or one Tau already ships, is never touched, so the fragment cannot override a user's own configuration; from the first merge on the entries belong to the user's file."
 msgstr ""
 
-#: ../cli/index.md:89
-msgid "The built-in `edit` tool stays registered, so both ways to edit a file are available. Disable `edit` with `set_disabled_tools({\"edit\"})` from another extension to make the anchored tool the only one."
+#: ../cli/index.md:92
+msgid "The theme is `oh-my-tau`, shipped in the package and copied into `<Tau home>/themes`. It is selected in `tui.json` while the user has not chosen a theme of their own, and left alone once they have."
 msgstr ""
 
-#: ../cli/index.md:93
-msgid "memory"
+#: ../cli/index.md:96
+msgid "The prompt guideline tells the model that `oh-my-tau` is a distribution of Tau rather than a fork, so it describes this project correctly when asked."
 msgstr ""
 
-#: ../cli/index.md:95
-msgid "The `memory` extension keeps conclusions across sessions. `memory_add` records a note, `memory_search` finds one again — a case-insensitive substring search over the note and its tags, newest first, with an empty query listing the newest notes."
+#: ../cli/index.md:99
+msgid "Every write is atomic and idempotent, and a read-only Tau home does not fail the session."
 msgstr ""
 
-#: ../cli/index.md:100
-msgid "Notes live in a JSONL file per project under `<Tau home>/memory`, keyed by the project directory, so the project itself stays clean and a note outlives the session that wrote it. At session start the newest notes are added to the system prompt as a `Project memory` section. That section is capped at 4000 characters, and when notes are left out it says how many, so the limit is never crossed silently."
+#: ../cli/index.md:102
+msgid "approval_gate"
+msgstr ""
+
+#: ../cli/index.md:104
+msgid "The `approval_gate` extension stops `bash`, `write` and `edit` on a `tool_call` hook and asks before they run. Read-only tools are never gated."
 msgstr ""
 
 #: ../cli/index.md:107
-msgid "lsp"
+msgid "An approval is a `tool:subject` key: the command for `bash`, the file path for `write` and `edit`. A \"yes\" approves that key for the rest of the process; `/approve add bash:git status` writes it to `<Tau home>/approvals.json`, where it survives the session. `/approve` lists the durable entries, and `/approve remove <key>` and `/approve clear` take them away."
 msgstr ""
 
-#: ../cli/index.md:109
-msgid "The `lsp` extension reads code the way an editor does. `lsp_hover`, `lsp_definition`, `lsp_references` and `lsp_rename` ask the language server for the file's language, so an answer comes from the compiler rather than from a text search. Positions are 1-based, the way a model counts lines, and are converted to LSP's 0-based UTF-16 positions by the extension."
+#: ../cli/index.md:113
+msgid "Without an interactive UI the gate fails closed: the call is blocked and the reason names the key that would allow it. `OMT_APPROVAL_GATE=off` turns the gate off for a run that is already trusted, such as CI."
 msgstr ""
 
-#: ../cli/index.md:115
-msgid "A server is discovered per file type — `pyright-langserver` or `pylsp` for Python, `typescript-language-server` for TypeScript and JavaScript, `rust-analyzer`, `gopls`, `clangd` — started on first use, kept for the session, and shut down with it. When none is installed the tool says which commands it looked for, so a missing server is a next step rather than a hang. Every request has a timeout, and a server that misses one is stopped instead of being waited on."
+#: ../cli/index.md:117
+msgid "anchored_edit"
 msgstr ""
 
-#: ../cli/index.md:123
-msgid "`lsp_rename` applies the server's `WorkspaceEdit` and reports the files it changed. A server that asks to create, rename or delete files is refused, because that is a decision for the user rather than a side effect of a tool call."
+#: ../cli/index.md:119
+msgid "The `anchored_edit` extension adds `edit_anchored`, which edits a file against the content the model expects to find. Every `edits[].anchor` must match exactly one place in the file, ignoring surrounding whitespace; a missing or ambiguous anchor is an error that quotes the anchor back, and the file is left unchanged. That makes a stale or reformatted file an error rather than a wrong edit."
 msgstr ""
 
-#: ../cli/index.md:128
-msgid "dap"
+#: ../cli/index.md:125
+msgid "The replacement is written verbatim, except that a replacement whose first line carries no indentation inherits the indentation of the line it replaces. Edits in one call apply in order, and a failure in any of them leaves the file untouched."
 msgstr ""
 
 #: ../cli/index.md:130
-msgid "The `dap` extension runs a program under a debug adapter and reports what actually happened. `debug_launch` starts the adapter for a language, launches a program and returns the first stop; `debug_breakpoint` adds breakpoints, `debug_continue` and `debug_step` resume it, `debug_stack` lists the frames of the stopped thread, `debug_evaluate` evaluates an expression in a frame, and `debug_terminate` ends the session."
+msgid "The built-in `edit` tool stays registered, so both ways to edit a file are available. Disable `edit` with `set_disabled_tools({\"edit\"})` from another extension to make the anchored tool the only one."
 msgstr ""
 
-#: ../cli/index.md:137
-msgid "The adapter command comes from a table keyed by language: `python -m debugpy.adapter` for Python, `dlv dap` for Go, and `lldb-dap` for Rust, C and C++. `OMT_DAP_ADAPTER_<LANGUAGE>` overrides one language for a run, for the adapters whose path this distribution cannot guess. An unknown language is refused with the list of known ones."
+#: ../cli/index.md:134
+msgid "memory"
 msgstr ""
 
-#: ../cli/index.md:142
-msgid "One adapter runs per session. It is terminated by `debug_terminate`, by the next launch, or by the session ending, and any tool that finds the adapter broken or hung stops it before reporting the failure, so an adapter is never left running behind an error."
+#: ../cli/index.md:136
+msgid "The `memory` extension keeps conclusions across sessions. `memory_add` records a note, `memory_search` finds one again — a case-insensitive substring search over the note and its tags, newest first, with an empty query listing the newest notes."
 msgstr ""
 
-#: ../cli/index.md:147
-msgid "browser"
+#: ../cli/index.md:141
+msgid "Notes live in a JSONL file per project under `<Tau home>/memory`, keyed by the project directory, so the project itself stays clean and a note outlives the session that wrote it. At session start the newest notes are added to the system prompt as a `Project memory` section. That section is capped at 4000 characters, and when notes are left out it says how many, so the limit is never crossed silently."
 msgstr ""
 
-#: ../cli/index.md:149
-msgid "The `browser` extension drives a headless Chromium page. `browser_navigate` opens a URL and returns the text after scripts have run, `browser_read` returns the rendered text of the page or of one element, `browser_click` and `browser_type` operate the page, and `browser_screenshot` returns the screenshot as image content rather than as a file the model has to open."
+#: ../cli/index.md:148
+msgid "lsp"
 msgstr ""
 
-#: ../cli/index.md:155
-msgid "Playwright is an optional extra, because it is heavy and most sessions do not need it:"
+#: ../cli/index.md:150
+msgid "The `lsp` extension reads code the way an editor does. `lsp_hover`, `lsp_definition`, `lsp_references` and `lsp_rename` ask the language server for the file's language, so an answer comes from the compiler rather than from a text search. Positions are 1-based, the way a model counts lines, and are converted to LSP's 0-based UTF-16 positions by the extension."
 msgstr ""
 
-#: ../cli/index.md:163
-msgid "The tools register only when the extra is importable; a session without it is told how to get them instead of being handed tools that fail. One Chromium page serves the session and is closed with it."
+#: ../cli/index.md:156
+msgid "A server is discovered per file type — `pyright-langserver` or `pylsp` for Python, `typescript-language-server` for TypeScript and JavaScript, `rust-analyzer`, `gopls`, `clangd` — started on first use, kept for the session, and shut down with it. When none is installed the tool says which commands it looked for, so a missing server is a next step rather than a hang. Every request has a timeout, and a server that misses one is stopped instead of being waited on."
 msgstr ""
 
-#: ../cli/index.md:167
-msgid "plan_mode"
+#: ../cli/index.md:164
+msgid "`lsp_rename` applies the server's `WorkspaceEdit` and reports the files it changed. A server that asks to create, rename or delete files is refused, because that is a decision for the user rather than a side effect of a tool call."
 msgstr ""
 
 #: ../cli/index.md:169
-msgid "The `plan_mode` extension adds `/plan`, which turns the session into a planning session: the `edit` and `write` tools are hidden through Tau's disabled-tool set, so the model cannot change the working tree while it works out what to change. `/plan off` leaves the mode and restores the tools. `/plan status` reports the current mode. Plan mode is a property of one session; a second session in the same process starts outside it."
+msgid "dap"
 msgstr ""
 
-#: ../cli/index.md:176
-msgid "The extension registers a prompt section that explains the mode and says that plan mode is on exactly when `edit` and `write` are missing from the tool list. Tau's extension API can add a prompt section but not remove one, so the section is always present rather than added and dropped with the mode."
+#: ../cli/index.md:171
+msgid "The `dap` extension runs a program under a debug adapter and reports what actually happened. `debug_launch` starts the adapter for a language, launches a program and returns the first stop; `debug_breakpoint` adds breakpoints, `debug_continue` and `debug_step` resume it, `debug_stack` lists the frames of the stopped thread, `debug_evaluate` evaluates an expression in a frame, and `debug_terminate` ends the session."
 msgstr ""
 
-#: ../cli/index.md:181
-msgid "web_access"
+#: ../cli/index.md:178
+msgid "The adapter command comes from a table keyed by language: `python -m debugpy.adapter` for Python, `dlv dap` for Go, and `lldb-dap` for Rust, C and C++. `OMT_DAP_ADAPTER_<LANGUAGE>` overrides one language for a run, for the adapters whose path this distribution cannot guess. An unknown language is refused with the list of known ones."
 msgstr ""
 
 #: ../cli/index.md:183
+msgid "One adapter runs per session. It is terminated by `debug_terminate`, by the next launch, or by the session ending, and any tool that finds the adapter broken or hung stops it before reporting the failure, so an adapter is never left running behind an error."
+msgstr ""
+
+#: ../cli/index.md:188
+msgid "browser"
+msgstr ""
+
+#: ../cli/index.md:190
+msgid "The `browser` extension drives a headless Chromium page. `browser_navigate` opens a URL and returns the text after scripts have run, `browser_read` returns the rendered text of the page or of one element, `browser_click` and `browser_type` operate the page, and `browser_screenshot` returns the screenshot as image content rather than as a file the model has to open."
+msgstr ""
+
+#: ../cli/index.md:196
+msgid "Playwright is an optional extra, because it is heavy and most sessions do not need it:"
+msgstr ""
+
+#: ../cli/index.md:204
+msgid "The tools register only when the extra is importable; a session without it is told how to get them instead of being handed tools that fail. One Chromium page serves the session and is closed with it."
+msgstr ""
+
+#: ../cli/index.md:208
+msgid "plan_mode"
+msgstr ""
+
+#: ../cli/index.md:210
+msgid "The `plan_mode` extension adds `/plan`, which turns the session into a planning session: the `edit` and `write` tools are hidden through Tau's disabled-tool set, so the model cannot change the working tree while it works out what to change. `/plan off` leaves the mode and restores the tools. `/plan status` reports the current mode. Plan mode is a property of one session; a second session in the same process starts outside it."
+msgstr ""
+
+#: ../cli/index.md:217
+msgid "The extension registers a prompt section that explains the mode and says that plan mode is on exactly when `edit` and `write` are missing from the tool list. Tau's extension API can add a prompt section but not remove one, so the section is always present rather than added and dropped with the mode."
+msgstr ""
+
+#: ../cli/index.md:222
+msgid "web_access"
+msgstr ""
+
+#: ../cli/index.md:224
 msgid "The `web_access` extension gives the agent two tools. `web_search` queries the [DuckDuckGo instant answer API](https://duckduckgo.com/), which needs no API key, and `web_fetch` reads a page and reduces it to text. Search results are thinner than a paid search API and JavaScript-rendered pages are out of reach; both tools say so rather than pretending otherwise."
 msgstr ""
 
-#: ../cli/index.md:189
+#: ../cli/index.md:230
 msgid "rtk"
 msgstr ""
 
-#: ../cli/index.md:191
+#: ../cli/index.md:232
 msgid "The `rtk` extension asks [`rtk rewrite`](https://github.com/rtk-ai/rtk) for a cheaper equivalent of every `bash` call and passes the rewrite to Tau. It is inert unless `rtk` 0.23.0 or newer is on `PATH`, and `RTK_DISABLED=1` turns the rewrite off for a session. Every rewrite rule lives in `rtk` itself; this extension only delegates."
 msgstr ""
 
-#: ../cli/index.md:197
+#: ../cli/index.md:238
 msgid "Environment"
 msgstr ""
 
-#: ../cli/index.md:199
+#: ../cli/index.md:240
 msgid "Variable"
 msgstr ""
 
-#: ../cli/index.md:199
+#: ../cli/index.md:240
 msgid "Effect"
 msgstr ""
 
-#: ../cli/index.md:201
+#: ../cli/index.md:242
 msgid "`TAU_HOME`"
 msgstr ""
 
-#: ../cli/index.md:201
+#: ../cli/index.md:242
 msgid "Where Tau keeps sessions, credentials and state (default `~/.tau`)"
 msgstr ""
 
-#: ../cli/index.md:202
+#: ../cli/index.md:243
 msgid "`TAU_DISABLED_EXTENSIONS`"
 msgstr ""
 
-#: ../cli/index.md:202
+#: ../cli/index.md:243
 msgid "Extensions to skip for one run"
 msgstr ""
 
-#: ../cli/index.md:203
+#: ../cli/index.md:244
 msgid "`OMT_APPROVAL_GATE`"
 msgstr ""
 
-#: ../cli/index.md:203
+#: ../cli/index.md:244
 msgid "`off` turns the `approval_gate` extension off for one run"
 msgstr ""
 
-#: ../cli/index.md:204
+#: ../cli/index.md:245
+msgid "`OMT_MCP`"
+msgstr ""
+
+#: ../cli/index.md:245
+msgid "`off` turns the `mcp` extension off for one run"
+msgstr ""
+
+#: ../cli/index.md:246
+msgid "`OMT_MCP_TIMEOUT`"
+msgstr ""
+
+#: ../cli/index.md:246
+msgid "Seconds to wait for one MCP request (default `60`)"
+msgstr ""
+
+#: ../cli/index.md:247
 msgid "`PATH`"
 msgstr ""
 
-#: ../cli/index.md:204
+#: ../cli/index.md:247
 msgid "`oh-my-tau` puts its own environment first, so the Tau it was tested with runs"
 msgstr ""
 
-#: ../cli/index.md:206
+#: ../cli/index.md:249
 msgid "See the [Tau CLI reference](https://twotimespi.dev/reference/cli/) for the arguments themselves."
 msgstr ""
