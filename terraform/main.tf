@@ -17,7 +17,7 @@ provider "github" {
 # Repository settings
 resource "github_repository" "main" {
   name                        = var.github_repository
-  description                 = "Batteries-included distribution for Tau, the small readable coding agent."
+  description                 = "Batteries-included distribution of Tau, the readable coding agent, for Pythonistas."
   homepage_url                = "https://oh-my-tau.readthedocs.io/"
   visibility                  = "public"
   has_issues                  = true
