@@ -32,6 +32,9 @@ if TYPE_CHECKING:
     from collections.abc import Iterator, Mapping
     from pathlib import Path
 
+HOME_DIR = "tau-home"
+PROJECT_DIR = "project"
+
 FAKE_SERVER = """
 import json
 import sys
@@ -134,6 +137,11 @@ def write_config(path: Path, servers: Mapping[str, object]) -> Path:
     return path
 
 
+def write_project_config(tmp_path: Path, servers: Mapping[str, object]) -> Path:
+    """Write the project mcp.json the setup pass reads."""
+    return write_config(tmp_path / PROJECT_DIR / ".tau" / "mcp.json", servers)
+
+
 def stdio_server(tmp_path: Path) -> dict[str, object]:
     """Return a server entry that runs the fake stdio server."""
     script = tmp_path / "fake_server.py"
@@ -142,13 +150,26 @@ def stdio_server(tmp_path: Path) -> dict[str, object]:
 
 
 @pytest.fixture(autouse=True)
-def _isolate() -> Iterator[None]:
-    """Start and end each test with an empty registry and no sessions."""
+def _isolate(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
+    """Isolate each test: empty registry, no sessions, an empty home and cwd.
+
+    ``setup`` reads the user file from ``<Tau home>`` and the project file from
+    the working directory, so both have to point somewhere disposable.
+    """
+    monkeypatch.setenv("TAU_HOME", str(tmp_path / HOME_DIR))
+    (tmp_path / PROJECT_DIR).mkdir()
+    monkeypatch.chdir(tmp_path / PROJECT_DIR)
     _gate.reset_gated_tools()
     mcp._sessions.clear()
     yield
     _gate.reset_gated_tools()
     mcp._sessions.clear()
+
+
+@pytest.fixture
+def context(tmp_path: Path) -> FakeContext:
+    """Return the context the session hooks receive for the isolated project."""
+    return FakeContext(tmp_path / HOME_DIR, tmp_path / PROJECT_DIR)
 
 
 @pytest.fixture
@@ -162,15 +183,10 @@ def loop() -> Iterator[asyncio.AbstractEventLoop]:
         running.close()
 
 
-def connect_servers(
-    loop: asyncio.AbstractEventLoop,
-    api: FakeAPI,
-    context: FakeContext,
-) -> None:
-    """Run setup, session start and the background connect to completion."""
+def connect_servers(api: FakeAPI, context: FakeContext) -> None:
+    """Run setup, which is where Tau registers tools, and the session start hook."""
     mcp.setup(api)
-    loop.run_until_complete(mcp._on_session_start(object(), context))
-    loop.run_until_complete(asyncio.gather(*api.background))
+    mcp._on_session_start(object(), context)
 
 
 def test_slug_and_tool_name() -> None:
@@ -242,13 +258,13 @@ def test_a_broken_config_file_is_reported_not_fatal(tmp_path: Path) -> None:
 
 def test_a_stdio_server_becomes_tools(
     tmp_path: Path,
+    context: FakeContext,
     loop: asyncio.AbstractEventLoop,
 ) -> None:
     """Connecting registers one tool per server tool, with the server's schema."""
     api = FakeAPI()
-    context = FakeContext(tmp_path / "home", tmp_path)
-    write_config(tmp_path / ".tau" / "mcp.json", {"fake": stdio_server(tmp_path)})
-    connect_servers(loop, api, context)
+    write_project_config(tmp_path, {"fake": stdio_server(tmp_path)})
+    connect_servers(api, context)
 
     assert [tool.name for tool in api.tools] == ["mcp_fake_search", "mcp_fake_no_schema"]
     assert api.tools[0].parameters["properties"] == {"query": {"type": "string"}}
@@ -258,15 +274,35 @@ def test_a_stdio_server_becomes_tools(
     loop.run_until_complete(mcp.disconnect(mcp._sessions["session-1"]))
 
 
+def test_setup_registers_tools_before_any_hook_runs(
+    tmp_path: Path,
+    context: FakeContext,
+    loop: asyncio.AbstractEventLoop,
+) -> None:
+    """The tools exist when setup returns.
+
+    Tau composes the tool list once, right after the extensions load, so a tool
+    registered from a session hook would never reach the model.
+    """
+    api = FakeAPI()
+    write_project_config(tmp_path, {"fake": stdio_server(tmp_path)})
+
+    mcp.setup(api)
+
+    assert [tool.name for tool in api.tools] == ["mcp_fake_search", "mcp_fake_no_schema"]
+    assert api.background == []
+    loop.run_until_complete(mcp.disconnect(mcp._sessions[mcp.DEFAULT_SESSION]))
+
+
 def test_a_registered_tool_calls_the_server(
     tmp_path: Path,
+    context: FakeContext,
     loop: asyncio.AbstractEventLoop,
 ) -> None:
     """A tool call reaches the server and returns its text."""
     api = FakeAPI()
-    context = FakeContext(tmp_path / "home", tmp_path)
-    write_config(tmp_path / ".tau" / "mcp.json", {"fake": stdio_server(tmp_path)})
-    connect_servers(loop, api, context)
+    write_project_config(tmp_path, {"fake": stdio_server(tmp_path)})
+    connect_servers(api, context)
 
     tool = api.tools[0]
     result = loop.run_until_complete(tool.execute("call-1", {"query": "hello"}))
@@ -282,16 +318,15 @@ def test_a_registered_tool_calls_the_server(
 
 def test_a_server_that_does_not_start_is_reported(
     tmp_path: Path,
-    loop: asyncio.AbstractEventLoop,
+    context: FakeContext,
 ) -> None:
     """An unreachable server names its command and leaves the session usable."""
     api = FakeAPI()
-    context = FakeContext(tmp_path / "home", tmp_path)
-    write_config(
-        tmp_path / ".tau" / "mcp.json",
+    write_project_config(
+        tmp_path,
         {"missing": {"command": "definitely-not-a-real-command-xyz"}},
     )
-    connect_servers(loop, api, context)
+    connect_servers(api, context)
 
     state = mcp._sessions["session-1"].servers["missing"]
     assert state.connected is False
@@ -303,7 +338,7 @@ def test_a_server_that_does_not_start_is_reported(
 
 def test_a_server_that_hangs_times_out(
     tmp_path: Path,
-    loop: asyncio.AbstractEventLoop,
+    context: FakeContext,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """A request that is never answered fails on the timeout."""
@@ -311,12 +346,11 @@ def test_a_server_that_hangs_times_out(
     script = tmp_path / "silent.py"
     script.write_text("import time\ntime.sleep(60)\n", encoding="utf-8")
     api = FakeAPI()
-    context = FakeContext(tmp_path / "home", tmp_path)
-    write_config(
-        tmp_path / ".tau" / "mcp.json",
+    write_project_config(
+        tmp_path,
         {"slow": {"command": sys.executable, "args": [str(script)]}},
     )
-    connect_servers(loop, api, context)
+    connect_servers(api, context)
 
     state = mcp._sessions["session-1"].servers["slow"]
     assert state.connected is False
@@ -326,17 +360,17 @@ def test_a_server_that_hangs_times_out(
 
 def test_a_dead_server_is_reported_by_its_tool(
     tmp_path: Path,
+    context: FakeContext,
     loop: asyncio.AbstractEventLoop,
 ) -> None:
     """A tool of a server that died fails with a message, not a hang."""
     api = FakeAPI()
-    context = FakeContext(tmp_path / "home", tmp_path)
-    write_config(tmp_path / ".tau" / "mcp.json", {"fake": stdio_server(tmp_path)})
-    connect_servers(loop, api, context)
+    write_project_config(tmp_path, {"fake": stdio_server(tmp_path)})
+    connect_servers(api, context)
 
     state = mcp._sessions["session-1"].servers["fake"]
     assert state.client is not None
-    loop.run_until_complete(state.client.close())
+    state.client.close()
     result = loop.run_until_complete(api.tools[0].execute("call-1", {}))
     assert result.is_error is True
     assert "not connected" in result.text
@@ -344,13 +378,13 @@ def test_a_dead_server_is_reported_by_its_tool(
 
 def test_shutdown_closes_every_connection(
     tmp_path: Path,
+    context: FakeContext,
     loop: asyncio.AbstractEventLoop,
 ) -> None:
     """The session shutdown hook terminates the servers it started."""
     api = FakeAPI()
-    context = FakeContext(tmp_path / "home", tmp_path)
-    write_config(tmp_path / ".tau" / "mcp.json", {"fake": stdio_server(tmp_path)})
-    connect_servers(loop, api, context)
+    write_project_config(tmp_path, {"fake": stdio_server(tmp_path)})
+    connect_servers(api, context)
     client = mcp._sessions["session-1"].servers["fake"].client
     assert client is not None
 
@@ -361,17 +395,16 @@ def test_shutdown_closes_every_connection(
 
 def test_a_second_session_start_does_not_reconnect(
     tmp_path: Path,
+    context: FakeContext,
     loop: asyncio.AbstractEventLoop,
 ) -> None:
     """Starting the same session twice keeps one connection and one tool set."""
     api = FakeAPI()
-    context = FakeContext(tmp_path / "home", tmp_path)
-    write_config(tmp_path / ".tau" / "mcp.json", {"fake": stdio_server(tmp_path)})
-    connect_servers(loop, api, context)
+    write_project_config(tmp_path, {"fake": stdio_server(tmp_path)})
+    connect_servers(api, context)
     first = mcp._sessions["session-1"].servers["fake"].client
 
-    loop.run_until_complete(mcp._on_session_start(object(), context))
-    loop.run_until_complete(asyncio.gather(*api.background))
+    mcp._on_session_start(object(), context)
 
     state = mcp._sessions["session-1"].servers["fake"]
     assert state.client is first
@@ -407,25 +440,24 @@ def test_the_timeout_setting_is_read_and_ignored_when_unusable(
     assert mcp.timeout_from_environment() == mcp.DEFAULT_TIMEOUT_SECONDS
 
 
-def test_the_command_reports_servers_and_tools(tmp_path: Path) -> None:
+def test_the_command_reports_servers_and_tools(
+    tmp_path: Path,
+    context: FakeContext,
+    loop: asyncio.AbstractEventLoop,
+) -> None:
     """`/mcp` names each server, its transport and the tools it contributed."""
     api = FakeAPI()
-    context = FakeContext(tmp_path / "home", tmp_path)
-    write_config(tmp_path / ".tau" / "mcp.json", {"fake": stdio_server(tmp_path)})
-    mcp.setup(api)
-    session = mcp.session_for(context)
-    state = session.servers["fake"]
-    session.registered.add("mcp_fake_search")
-    state.tools["search"] = "mcp_fake_search"
+    write_project_config(tmp_path, {"fake": stdio_server(tmp_path)})
+    connect_servers(api, context)
 
     report = mcp._handle_mcp("", FakeCommandContext(context))
-    assert "fake (stdio, not connected)" in report
+    assert "fake (stdio, connected)" in report
     assert "search -> mcp_fake_search" in report
+    loop.run_until_complete(mcp.disconnect(mcp._sessions["session-1"]))
 
 
-def test_the_command_explains_an_empty_config(tmp_path: Path) -> None:
+def test_the_command_explains_an_empty_config(context: FakeContext) -> None:
     """With nothing declared, `/mcp` names the files it read."""
-    context = FakeContext(tmp_path / "home", tmp_path)
     report = mcp._handle_mcp("", FakeCommandContext(context))
     assert "No MCP servers are declared" in report
     assert "mcp.json" in report
@@ -433,16 +465,16 @@ def test_the_command_explains_an_empty_config(tmp_path: Path) -> None:
 
 def test_two_servers_that_share_a_name_are_reported(
     tmp_path: Path,
+    context: FakeContext,
     loop: asyncio.AbstractEventLoop,
 ) -> None:
     """Two servers whose names slug to the same prefix are reported, not doubled."""
     api = FakeAPI()
-    context = FakeContext(tmp_path / "home", tmp_path)
-    write_config(
-        tmp_path / ".tau" / "mcp.json",
+    write_project_config(
+        tmp_path,
         {"fake": stdio_server(tmp_path), "FAKE!": stdio_server(tmp_path)},
     )
-    connect_servers(loop, api, context)
+    connect_servers(api, context)
 
     assert [tool.name for tool in api.tools] == ["mcp_fake_search", "mcp_fake_no_schema"]
     problems = [p for state in mcp._sessions["session-1"].servers.values() for p in state.problems]
@@ -528,6 +560,7 @@ class _Handler(BaseHTTPRequestHandler):
 
 def test_an_http_server_becomes_tools(
     tmp_path: Path,
+    context: FakeContext,
     loop: asyncio.AbstractEventLoop,
 ) -> None:
     """The HTTP transport registers the same tools as the stdio one."""
@@ -537,12 +570,11 @@ def test_an_http_server_becomes_tools(
     thread.start()
     try:
         api = FakeAPI()
-        context = FakeContext(tmp_path / "home", tmp_path)
-        write_config(
-            tmp_path / ".tau" / "mcp.json",
+        write_project_config(
+            tmp_path,
             {"remote": {"url": f"http://127.0.0.1:{server.server_port}/mcp"}},
         )
-        connect_servers(loop, api, context)
+        connect_servers(api, context)
 
         assert [tool.name for tool in api.tools] == ["mcp_remote_ping"]
         result = loop.run_until_complete(api.tools[0].execute("call-1", {}))

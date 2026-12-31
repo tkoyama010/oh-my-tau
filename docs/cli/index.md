@@ -62,6 +62,13 @@ tool over a built-in of the same name, so a name without a prefix would be a
 silent substitution. Two servers whose names come to the same prefix are
 reported in `/mcp` rather than silently dropped.
 
+The servers are connected while the session loads, because that is the only
+moment at which a tool can still reach the model: Tau composes its tool list
+once, right after the extensions load. A server that does not answer therefore
+delays the session by up to `OMT_MCP_TIMEOUT` instead of failing quietly in the
+background. The project file is read from the directory Tau was started in,
+which is known then; a session running elsewhere is told so in `/mcp`.
+
 A tool call is execute-level, so it goes through the `approval_gate` extension
 as the key `mcp:<server>`: approve the server once and every tool it offers is
 approved. A server that cannot be reached is reported as a notification and in

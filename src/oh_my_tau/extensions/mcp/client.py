@@ -9,15 +9,19 @@ does not have fails with a message instead of waiting forever.
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import json
 import os
+import threading
+from concurrent.futures import TimeoutError as FutureTimeoutError
 from importlib.metadata import PackageNotFoundError, version
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, TypeVar
 
 import httpx
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Coroutine, Mapping
+    from concurrent.futures import Future
 
     from oh_my_tau.extensions.mcp.config import ServerConfig
 
@@ -30,6 +34,8 @@ SHUTDOWN_TIMEOUT_SECONDS = 5.0
 STDERR_TAIL_LINES = 20
 METHOD_NOT_FOUND = -32601
 SSE_CONTENT_TYPE = "text/event-stream"
+
+_Result = TypeVar("_Result")
 
 
 class McpError(RuntimeError):
@@ -90,10 +96,17 @@ def decode_http_body(response: httpx.Response) -> object:
 
 
 class McpClient:
-    """One connection to one MCP server.
+    """One connection to one MCP server, on a private event loop.
 
-    ``start`` performs the handshake; ``close`` always leaves nothing running,
-    whatever state the connection is in.
+    The connection runs on its own loop in its own thread because of when Tau
+    lets an extension register a tool: ``setup()`` is called synchronously,
+    while Tau's own loop is already running, and the tool list is composed
+    once, right after the extensions load. So the handshake has to be callable
+    without a running loop -- ``connect``, ``tools`` and ``close`` block --
+    while ``call_tool`` awaits the same connection from the session's loop.
+
+    ``connect`` performs the handshake; ``close`` always leaves nothing
+    running, whatever state the connection is in.
     """
 
     def __init__(self, config: ServerConfig, *, timeout: float = REQUEST_TIMEOUT_SECONDS) -> None:
@@ -106,6 +119,8 @@ class McpClient:
         self._session_id: str | None = None
         self._stderr: list[str] = []
         self._stderr_task: asyncio.Task[None] | None = None
+        self._loop: asyncio.AbstractEventLoop | None = None
+        self._thread: threading.Thread | None = None
         # ponytail: one request at a time per server, so a stdio pipe cannot
         # interleave replies; demultiplex by id if throughput ever matters.
         self._lock = asyncio.Lock()
@@ -117,7 +132,62 @@ class McpClient:
             return True
         return self._process is not None and self._process.returncode is None
 
-    async def start(self) -> None:
+    def connect(self) -> None:
+        """Connect and perform the MCP handshake, blocking for the answer."""
+        self._run(self._connect())
+
+    def tools(self) -> list[dict[str, object]]:
+        """Return the tools the server offers, blocking for the answer."""
+        return self._run(self._list_tools())
+
+    async def call_tool(self, name: str, arguments: Mapping[str, object]) -> tuple[str, bool]:
+        """Call one tool and return its text and whether the server failed it."""
+        return await asyncio.wrap_future(self._submit(self._call_tool(name, arguments)))
+
+    def close(self) -> None:
+        """Stop the process, the HTTP client and the private loop; safe to repeat."""
+        loop, thread = self._loop, self._thread
+        self._loop, self._thread = None, None
+        if loop is None:
+            return
+        try:
+            with contextlib.suppress(FutureTimeoutError, RuntimeError):
+                # A loop that died with its connection is already gone; nothing to stop.
+                asyncio.run_coroutine_threadsafe(self._shutdown(), loop).result(
+                    SHUTDOWN_TIMEOUT_SECONDS * 2,
+                )
+        finally:
+            loop.call_soon_threadsafe(loop.stop)
+            if thread is not None:
+                thread.join(SHUTDOWN_TIMEOUT_SECONDS)
+            if not loop.is_running():
+                loop.close()
+
+    # -- the private loop --------------------------------------------------
+
+    def _submit(self, coroutine: Coroutine[Any, Any, Any]) -> Future[Any]:
+        """Hand a coroutine to this client's loop, starting the loop if needed."""
+        if self._loop is None:
+            self._loop = asyncio.new_event_loop()
+            self._thread = threading.Thread(
+                target=self._loop.run_forever,
+                name="mcp-client",
+                daemon=True,
+            )
+            self._thread.start()
+        return asyncio.run_coroutine_threadsafe(coroutine, self._loop)
+
+    def _run(self, coroutine: Coroutine[Any, Any, _Result]) -> _Result:
+        """Run a coroutine on the private loop and block until it returns."""
+        budget = self._timeout + SHUTDOWN_TIMEOUT_SECONDS
+        try:
+            return self._submit(coroutine).result(budget)
+        except FutureTimeoutError as error:
+            raise McpError(f"the server did not answer within {budget:.0f}s") from error
+
+    # -- the protocol ------------------------------------------------------
+
+    async def _connect(self) -> None:
         """Connect and perform the MCP handshake."""
         if self._config.command:
             await self._start_stdio()
@@ -134,7 +204,7 @@ class McpClient:
         )
         await self._notify("notifications/initialized", {})
 
-    async def list_tools(self) -> list[dict[str, object]]:
+    async def _list_tools(self) -> list[dict[str, object]]:
         """Return the tools the server offers."""
         result = await self._request("tools/list", {})
         tools = result.get("tools") if isinstance(result, dict) else None
@@ -142,12 +212,12 @@ class McpClient:
             return []
         return [tool for tool in tools if isinstance(tool, dict)]
 
-    async def call_tool(self, name: str, arguments: Mapping[str, object]) -> tuple[str, bool]:
+    async def _call_tool(self, name: str, arguments: Mapping[str, object]) -> tuple[str, bool]:
         """Call one tool and return its text and whether the server failed it."""
         result = await self._request("tools/call", {"name": name, "arguments": dict(arguments)})
         return format_tool_result(result)
 
-    async def close(self) -> None:
+    async def _shutdown(self) -> None:
         """Stop the process or the HTTP client; safe to call more than once."""
         process, self._process = self._process, None
         if process is not None and process.returncode is None:
