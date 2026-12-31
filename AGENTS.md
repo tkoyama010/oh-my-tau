@@ -72,6 +72,9 @@ API (`tau_coding.extensions`) rather than by forking or patching Tau.
 ## Boundaries — never do these
 
 - Do not add a dependency that duplicates the standard library or Tau itself.
+- Do not file issues or pull requests upstream in Tau. A capability the
+  extension API does not cover is tracked in this repository, in the roadmap
+  issue that names it, and built here once the API ships. See ADR-0001.
 - Do not pin Tau with an exact version; the upper bound in `pyproject.toml` is
   the policy.
 - Do not rename `.github/workflows/publish.yml`: the file name is part of the
