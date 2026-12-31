@@ -32,9 +32,50 @@ oh-my-tau sessions
 | — | `memory` | Adds the `memory_add` and `memory_search` tools |
 | — | `anchored_edit` | Adds the `edit_anchored` tool |
 | `/approve` | `approval_gate` | Confirms `bash`, `write` and `edit` before they run |
+| `/mcp` | `mcp` | Adds a tool per tool of every declared MCP server |
 | — | `curated` | Curated providers, theme and distribution guidelines |
 | — | `rtk` | Rewrites `bash` commands through `rtk` for token savings |
 | — | `web_access` | Adds the `web_search` and `web_fetch` tools |
+
+### mcp
+
+The `mcp` extension gives the agent the tools of an external
+[Model Context Protocol](https://modelcontextprotocol.io/) server. Servers are
+declared in `<Tau home>/mcp.json` and `<project>/.tau/mcp.json`, the project
+file overriding the user file by server name:
+
+```json
+{
+  "servers": {
+    "github": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-github"] },
+    "design": { "url": "https://mcp.example.com/mcp", "headers": { "Authorization": "Bearer ..." } }
+  }
+}
+```
+
+A `command` runs a local server over stdio; a `url` reaches a streamable-HTTP
+one. Either way the extension asks the server for its tool list and registers
+one agent tool per tool it offers, named `mcp_<server>_<tool>` with the
+server's own JSON schema as the tool's parameters. The prefix is what keeps a
+server's `bash` tool from replacing the built-in one: Tau merges an extension
+tool over a built-in of the same name, so a name without a prefix would be a
+silent substitution. Two servers whose names come to the same prefix are
+reported in `/mcp` rather than silently dropped.
+
+The servers are connected while the session loads, because that is the only
+moment at which a tool can still reach the model: Tau composes its tool list
+once, right after the extensions load. A server that does not answer therefore
+delays the session by up to `OMT_MCP_TIMEOUT` instead of failing quietly in the
+background. The project file is read from the directory Tau was started in,
+which is known then; a session running elsewhere is told so in `/mcp`.
+
+A tool call is execute-level, so it goes through the `approval_gate` extension
+as the key `mcp:<server>`: approve the server once and every tool it offers is
+approved. A server that cannot be reached is reported as a notification and in
+`/mcp`, with its command line and what went wrong; a request that is never
+answered fails on the timeout instead of hanging, and every server started by
+a session is terminated with it. `OMT_MCP=off` turns the extension off for one
+run.
 
 ### curated
 
@@ -201,6 +242,8 @@ extension only delegates.
 | `TAU_HOME` | Where Tau keeps sessions, credentials and state (default `~/.tau`) |
 | `TAU_DISABLED_EXTENSIONS` | Extensions to skip for one run |
 | `OMT_APPROVAL_GATE` | `off` turns the `approval_gate` extension off for one run |
+| `OMT_MCP` | `off` turns the `mcp` extension off for one run |
+| `OMT_MCP_TIMEOUT` | Seconds to wait for one MCP request (default `60`) |
 | `PATH` | `oh-my-tau` puts its own environment first, so the Tau it was tested with runs |
 
 See the [Tau CLI reference](https://twotimespi.dev/reference/cli/) for the
