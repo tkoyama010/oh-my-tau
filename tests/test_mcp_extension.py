@@ -20,6 +20,7 @@ from typing import TYPE_CHECKING, Any
 import httpx
 import pytest
 from tau_coding.extensions.loader import load_extensions
+from tau_coding.extensions.runtime import ExtensionRuntime
 from tau_coding.resources import TauResourcePaths
 
 from oh_my_tau.cli import BUNDLED_EXTENSIONS
@@ -584,6 +585,44 @@ def test_an_http_server_becomes_tools(
         server.shutdown()
         server.server_close()
         thread.join()
+
+
+def test_tau_composes_the_tools_setup_registered(tmp_path: Path) -> None:
+    """Tau's own runtime composes the MCP tools, right after it loads the extensions.
+
+    This is the seam the extension has to hit, and the bug this test guards:
+    Tau builds the session's tool list once, right after the extensions load,
+    and never rebuilds it. Registering a tool from a later lifecycle hook
+    reaches the runtime but never the model.
+    """
+    write_project_config(tmp_path, {"fake": stdio_server(tmp_path)})
+    loaded_before = set(sys.modules)
+    runtime = ExtensionRuntime()
+    runtime.load(
+        TauResourcePaths(root=tmp_path / HOME_DIR, cwd=tmp_path / PROJECT_DIR),
+        extra_paths=[BUNDLED_EXTENSIONS],
+        include_resource_dirs=False,
+        include_project_dir=False,
+        include_user_dir=False,
+    )
+    try:
+        names = [tool.name for tool in runtime.compose_tools([])]
+        assert "mcp_fake_search" in names
+    finally:
+        _close_the_loaded_copy_of_the_extension(loaded_before)
+
+
+def _close_the_loaded_copy_of_the_extension(loaded_before: set[str]) -> None:
+    """Close the servers the loader's own copy of the extension connected.
+
+    The loader imports each ``extension.py`` under a synthetic module name, so
+    the copy it ran is not the module this test imported.
+    """
+    for name, module in sys.modules.items():
+        if name in loaded_before or not name.startswith("tau_extension_mcp"):
+            continue
+        for session in module._sessions.values():
+            asyncio.run(module.disconnect(session))
 
 
 def test_the_extension_loads_through_tau(tmp_path: Path) -> None:
