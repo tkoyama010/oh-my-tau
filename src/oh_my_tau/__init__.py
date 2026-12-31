@@ -1,4 +1,4 @@
-"""Batteries-included distribution for Tau, the small readable coding agent."""
+"""Batteries-included distribution of Tau, the readable coding agent, for Pythonistas."""
 
 from __future__ import annotations
 
