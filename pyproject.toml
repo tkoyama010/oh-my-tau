@@ -27,13 +27,16 @@ classifiers = [
 ]
 dependencies = [ "tau>=0.5,<0.6" ]
 optional-dependencies.browser = [ "playwright>=1.40,<2" ]
+# Python 3.13 and later only: Sphinx 9.2 is the first release that allows a
+# docutils with the fixes for GHSA-c3cf-rq9c-2hg9 and GHSA-v94f-35v7-v735, and
+# it needs 3.13. Read the Docs builds the documentation with 3.13.
 optional-dependencies.docs = [
-  "myst-parser>=4,<6",
-  "sphinx>=8.2,<10",
-  "sphinx-book-theme>=1.1.4,<2",
-  "sphinx-design>=0.6,<1",
-  "sphinx-intl>=2.2.1,<3.0.1",
-  "sphinxcontrib-mermaid>=2,<3",
+  "myst-parser>=4,<6; python_full_version>='3.13'",
+  "sphinx>=8.2,<10; python_full_version>='3.13'",
+  "sphinx-book-theme>=1.1.4,<2; python_full_version>='3.13'",
+  "sphinx-design>=0.6,<1; python_full_version>='3.13'",
+  "sphinx-intl>=2.2.1,<3.0.1; python_full_version>='3.13'",
+  "sphinxcontrib-mermaid>=2,<3; python_full_version>='3.13'",
 ]
 urls.Documentation = "https://oh-my-tau.readthedocs.io/"
 urls.Homepage = "https://github.com/tkoyama010/oh-my-tau"
