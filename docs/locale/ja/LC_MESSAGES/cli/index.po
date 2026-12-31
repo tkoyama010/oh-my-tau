@@ -193,10 +193,9 @@ msgid ""
 "`<Tau home>/mcp.json` and `<project>/.tau/mcp.json`, the project file "
 "overriding the user file by server name:"
 msgstr ""
-"The `mcp` extension gives the agent the tools of an external [Model Context "
-"Protocol](https://modelcontextprotocol.io/) server. Servers are declared in "
-"`<Tau home>/mcp.json` and `<project>/.tau/mcp.json`, the プロジェクト file "
-"overriding the user file by server name:"
+"`mcp`拡張機能は、外部の[Model Context "
+"Protocol](https://modelcontextprotocol.io/)サーバーのツールをエージェントに提供します。サーバーは`<Tau "
+"home>/mcp.json`と`<project>/.tau/mcp.json`で宣言され、プロジェクトファイルがユーザーファイルをサーバー名で上書きします:"
 
 #: ../cli/index.md:56
 msgid ""
@@ -209,14 +208,7 @@ msgid ""
 " a prefix would be a silent substitution. Two servers whose names come to "
 "the same prefix are reported in `/mcp` rather than silently dropped."
 msgstr ""
-"A `command` runs a ローカル server over 標準入出力; a `url` reaches a streamable-HTTP"
-" one. Either way the extension asks the server for its tool list and "
-"registers one agent tool per tool it offers, named `mcp_<server>_<tool>` "
-"with the server's own JSON schema as the tool's parameters. The prefix is "
-"what keeps a server's `bash` tool from replacing the built-in one: Tau マージs "
-"an extension tool over a built-in of the same name, so a name without a "
-"prefix would be a silent substitution. Two servers whose names come to the "
-"same prefix are reported in `/mcp` rather than silently dropped."
+"`command`は標準入出力でローカルサーバーを実行し、`url`はストリーミングHTTPサーバーに接続します。どちらの場合も、拡張機能はサーバーにツールリストを要求し、提供されるツールごとに`mcp_<server>_<tool>`という名前でエージェントツールを1つ登録します。プレフィックスにより、サーバーの`bash`ツールが組み込みのツールを置き換えるのを防ぎます。同じ名前の拡張機能ツールが組み込みツールを上書きするため、プレフィックスがないと暗黙的に置き換えられてしまいます。同じプレフィックスになる名前を持つ2つのサーバーは、静かに破棄されるのではなく、`/mcp`で報告されます。"
 
 #: ../cli/index.md:65
 msgid ""
@@ -228,12 +220,8 @@ msgid ""
 "was started in, which is known then; a session running elsewhere is told so "
 "in `/mcp`."
 msgstr ""
-"サーバーはセッションのロード中に接続されます。これは、ツールがモデルに到達できる唯一のタイミングだからです: Tau composes its tool"
-" list once, right after the extensions load. A server that does not answer "
-"therefore delays the session by up to `OMT_MCP_TIMEOUT` instead of failing "
-"quietly in the 背景. The プロジェクト file is read from the directory Tau was "
-"started in, which is known then; a session running elsewhere is told so in "
-"`/mcp`."
+"サーバーはセッションのロード中に接続されます。これは、ツールがモデルに到達できる唯一のタイミングだからです: "
+"Tauは拡張機能のロード直後にツールリストを一度だけ構成します。応答しないサーバーは、バックグラウンドで静かに失敗する代わりに、`OMT_MCP_TIMEOUT`までセッションを遅延させます。プロジェクトファイルはTauが起動されたディレクトリから読み込まれます。別の場所で実行されているセッションについては、`/mcp`でその旨が通知されます。"
 
 #: ../cli/index.md:72
 msgid ""
@@ -627,7 +615,7 @@ msgstr "`OMT_MCP_TIMEOUT`"
 
 #: ../cli/index.md:246
 msgid "Seconds to wait for one MCP request (default `60`)"
-msgstr "1つのMCPリクエストの待機時間（秒） (default `60`)"
+msgstr "1つのMCPリクエストの待機時間（秒）（デフォルト: `60`）"
 
 #: ../cli/index.md:247
 msgid "`PATH`"
