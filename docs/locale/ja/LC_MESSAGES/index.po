@@ -2,10 +2,10 @@
 # Copyright (C) 2023, Tetsuo Koyama
 # This file is distributed under the same license as the oh-my-tau package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
+# 
 # Translators:
 # Tetsuo Koyama <tkoyama010@gmail.com>, 2026
-#
+# 
 #, fuzzy
 msgid ""
 msgstr ""
@@ -167,9 +167,8 @@ msgid ""
 "clone of this repository the console script runs this working tree, "
 "extensions included:"
 msgstr ""
-"`uv sync --group dev` installs the package in editable mode, so inside a "
-"クローン of this リポジトリ the console script runs this working tree, extensions "
-"included:"
+"`uv sync --group "
+"dev`はパッケージを編集可能モードでインストールするため、このリポジトリのクローン内ではコンソールスクリプトがこのワーキングツリー（拡張機能を含む）を直接実行します:"
 
 #: ../../README.md:69
 msgid ""
@@ -184,16 +183,13 @@ msgid ""
 "`PATH`, so the version you exercise is the one in `uv.lock` rather than "
 "whatever `tau` happens to be on your `PATH`."
 msgstr ""
-"Edit `src/oh_my_tau/extensions/`, run the command again, and the change is "
-"live. The wrapper also puts the Tau installed next to the package first on "
-"`PATH`, so the バージョン you exercise is the one in `uv.lock` rather than "
-"whatever `tau` happens to be on your `PATH`."
+"`src/oh_my_tau/extensions/`を編集し、コマンドを再度実行すると、変更が反映されます。ラッパーはまた、パッケージと一緒にインストールされたTauを`PATH`の先頭に追加するため、実行するバージョンは`PATH`にある`tau`ではなく、`uv.lock`にあるものになります。"
 
 #: ../../README.md:81
 msgid ""
 "No install is needed beyond the sync: nothing has to be built or copied for "
 "the checkout to run."
-msgstr "同期以外のインストールは必要ありません: チェックアウトを実行するためにビルドやコピーは必要ありません."
+msgstr "同期以外のインストールは必要ありません。チェックアウトを実行するためにビルドやコピーは必要ありません。"
 
 #: ../../README.md:84
 msgid "Not a fork"
