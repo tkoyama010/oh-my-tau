@@ -9,6 +9,8 @@ settings and the `main` branch ruleset as infrastructure-as-code.
   security settings.
 - `github_repository_vulnerability_alerts.main` — enables Dependabot security
   alerts.
+- `github_repository_dependabot_security_updates.main` — enables the pull
+  requests that fix an alert.
 - `github_repository_ruleset.main` — forbids deletion and force pushes, requires
   a pull request with resolved review threads, and requires the `lint`,
   `check-pr-title` and `test` matrix checks on `main`.
@@ -42,6 +44,11 @@ they do not.
 
 ## Notes
 
+- Private vulnerability reporting is enabled on the repository but is not in
+  this configuration: the provider has no resource or argument for it. Set it
+  by hand, in Settings, Code security.
+- Secret scanning validity checks are also manual: the provider's
+  `security_and_analysis` block has no argument for them.
 - `strict_required_status_checks_policy` is `false`. Changes land as stacks, and
   requiring every branch to be up to date with `main` before merging would make
   a stack unmergeable in the middle.

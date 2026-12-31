@@ -52,11 +52,23 @@ resource "github_repository" "main" {
     secret_scanning_push_protection {
       status = "enabled"
     }
+    # Pinned to the value the repository has today. The provider can declare
+    # this one; it cannot declare secret scanning validity checks at all, so
+    # that setting stays a manual one.
+    secret_scanning_non_provider_patterns {
+      status = "disabled"
+    }
   }
 }
 
 # Dependabot security alerts
 resource "github_repository_vulnerability_alerts" "main" {
+  repository = github_repository.main.name
+  enabled    = true
+}
+
+# Dependabot security updates: the pull requests that fix an alert
+resource "github_repository_dependabot_security_updates" "main" {
   repository = github_repository.main.name
   enabled    = true
 }
