@@ -148,7 +148,7 @@ msgstr "`bash`、`write`、`edit` の実行前に確認します"
 
 #: ../cli/index.md:35
 msgid "`/mcp`"
-msgstr "テスト翻訳2"
+msgstr "`/mcp`"
 
 #: ../cli/index.md:35
 msgid "`mcp`"
