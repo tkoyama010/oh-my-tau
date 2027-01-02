@@ -52,12 +52,6 @@ resource "github_repository" "main" {
     secret_scanning_push_protection {
       status = "enabled"
     }
-    # Pinned to the value the repository has today. The provider can declare
-    # this one; it cannot declare secret scanning validity checks at all, so
-    # that setting stays a manual one.
-    secret_scanning_non_provider_patterns {
-      status = "disabled"
-    }
   }
 }
 
@@ -103,6 +97,10 @@ resource "github_repository_ruleset" "main" {
     # strict_required_status_checks_policy stays false: this repository lands
     # changes as stacks, and requiring every branch to be up to date with main
     # before merging would make a stack unmergeable in the middle.
+    #
+    # The macOS job runs in the matrix but is not required here: its runner
+    # queue held merges for tens of minutes at a time, and the package has no
+    # platform-specific code.
     required_status_checks {
       strict_required_status_checks_policy = false
       do_not_enforce_on_create             = false
@@ -113,10 +111,6 @@ resource "github_repository_ruleset" "main" {
       }
       required_check {
         context        = "lint"
-        integration_id = 15368
-      }
-      required_check {
-        context        = "test (macos-latest, 3.13)"
         integration_id = 15368
       }
       required_check {

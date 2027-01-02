@@ -52,7 +52,20 @@ jobs:
 
       # The token is passed as TF_VAR_github_token rather than as a -var
       # argument, so it never reaches the command line or the log.
+      - name: Check that the Terraform token is configured
+        id: token
+        env:
+          TF_TOKEN: ${{ secrets.TF_GITHUB_TOKEN }}
+        run: |
+          if [ -z "${TF_TOKEN}" ]; then
+            echo "::warning::TF_GITHUB_TOKEN is not set, so Terraform is skipped. Add a personal access token with administration rights on this repository."
+            echo "configured=false" >> "${GITHUB_OUTPUT}"
+          else
+            echo "configured=true" >> "${GITHUB_OUTPUT}"
+          fi
+
       - name: Terraform plan
+        if: steps.token.outputs.configured == 'true'
         run: tfcmt plan -- terraform plan -input=false
         working-directory: terraform
         env:
@@ -90,7 +103,20 @@ jobs:
         run: terraform init
         working-directory: terraform
 
+      - name: Check that the Terraform token is configured
+        id: token
+        env:
+          TF_TOKEN: ${{ secrets.TF_GITHUB_TOKEN }}
+        run: |
+          if [ -z "${TF_TOKEN}" ]; then
+            echo "::warning::TF_GITHUB_TOKEN is not set, so Terraform is skipped. Add a personal access token with administration rights on this repository."
+            echo "configured=false" >> "${GITHUB_OUTPUT}"
+          else
+            echo "configured=true" >> "${GITHUB_OUTPUT}"
+          fi
+
       - name: Terraform apply
+        if: steps.token.outputs.configured == 'true'
         run: tfcmt apply -- terraform apply -input=false -auto-approve
         working-directory: terraform
         env:
