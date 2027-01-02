@@ -76,7 +76,7 @@ tau_ai       provider-neutral model layer
 </ul>
 <pre data-id="the-event-stream-is-the-contract"><code data-trim data-noescape class="python">from tau_agent import AgentHarness, AgentHarnessConfig
 
-config = AgentHarnessConfig(provider=..., tools=[...])
+config = AgentHarnessConfig(model=&quot;...&quot;, system=&quot;...&quot;, provider=..., tools=[...])
 harness = AgentHarness(config)
 async for event in harness.prompt(&quot;add tests for cli.py&quot;):
     render(event)
