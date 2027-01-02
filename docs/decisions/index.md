@@ -30,4 +30,5 @@ worked example.
 0003-use-the-pi-coding-agent-from-github-actions
 0004-use-structurizr-dsl-for-architecture-diagrams
 0005-use-the-tau-coding-agent-action-from-github-actions
+0006-publish-the-talk-deck-from-this-repository
 ```

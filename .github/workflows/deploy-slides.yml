@@ -11,8 +11,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: deploy-slides-${{ github.ref }}
-  cancel-in-progress: true
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   deploy-slides:

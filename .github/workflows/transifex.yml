@@ -44,7 +44,9 @@ jobs:
           python-version: '3.13'
 
       - name: Install dependencies
-        run: pip install -e ".[docs]"
+        run: |
+          pip install -e ".[docs]"
+          pip install "sphinx-revealjs>=3.2,<4"
 
       - name: Generate .pot files
         env:
