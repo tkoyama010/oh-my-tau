@@ -1,0 +1,461 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C)
+# This file is distributed under the same license as the oh-my-tau talk package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: oh-my-tau talk \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-02 18:53+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../index.md:1
+msgid "oh-my-tau"
+msgstr ""
+
+#: ../index.md:3
+msgid "Building a batteries-included agent on Tau, as a library"
+msgstr ""
+
+#: ../index.md:5
+msgid "PyCon mini Shizuoka 2027 · Tetsuo Koyama"
+msgstr ""
+
+#: ../index.md:8
+msgid "One message: you can assemble a batteries-included agent on top of Tau without forking it."
+msgstr ""
+
+#: ../index.md:11
+msgid "Agenda"
+msgstr ""
+
+#: ../index.md:13
+msgid "**What Tau gives you** — a loop, three layers, an event stream, tools, sessions"
+msgstr ""
+
+#: ../index.md:14
+msgid "**Using it as a library** — the middle layer is portable, the events are the contract"
+msgstr ""
+
+#: ../index.md:15
+msgid "**What we built on top** — eleven bundled extensions behind the extension API"
+msgstr ""
+
+#: ../index.md:16
+msgid "**Keeping up** — nightly prereleases, automated releases, docs in two languages"
+msgstr ""
+
+#: ../index.md:19
+msgid "One message: four steps, from the library to the distribution."
+msgstr ""
+
+#: ../index.md:22
+msgid "Agents are something you assemble"
+msgstr ""
+
+#: ../index.md:24
+msgid "**Using** an agent"
+msgstr ""
+
+#: ../index.md:26
+msgid "Pick the one with the features you need"
+msgstr ""
+
+#: ../index.md:27
+msgid "Wait for the feature you are missing"
+msgstr ""
+
+#: ../index.md:28
+msgid "Live with the defaults"
+msgstr ""
+
+#: ../index.md:30
+msgid "**Assembling** an agent"
+msgstr ""
+
+#: ../index.md:32
+msgid "Pick a foundation you can read"
+msgstr ""
+
+#: ../index.md:33
+msgid "Add the parts you need yourself"
+msgstr ""
+
+#: ../index.md:34
+msgid "Own the defaults"
+msgstr ""
+
+#: ../index.md:37
+msgid "One message: agents are becoming something you assemble, and assembling means choosing a foundation."
+msgstr ""
+
+#: ../index.md:40
+msgid "Tau is three layers"
+msgstr ""
+
+#: ../index.md:42
+msgid "The split is the reason it can be used as a library."
+msgstr ""
+
+#: ../index.md:50
+msgid "`tau_ai` speaks to providers, so swapping a model does not touch the agent"
+msgstr ""
+
+#: ../index.md:51
+msgid "`tau_agent` is the portable brain"
+msgstr ""
+
+#: ../index.md:52
+msgid "`tau_coding` is the application"
+msgstr ""
+
+#: ../index.md:55
+msgid "One message: the middle layer is portable, so Tau is a library and not only an application."
+msgstr ""
+
+#: ../index.md:58
+msgid "The event stream is the contract"
+msgstr ""
+
+#: ../index.md:60
+msgid "Everything the frontend shows comes from typed events."
+msgstr ""
+
+#: ../index.md:62
+msgid "The TUI, `--print`, JSON mode and a custom frontend all consume the same events"
+msgstr ""
+
+#: ../index.md:63
+msgid "A tool is a schema plus an async function, so adding one does not touch the loop"
+msgstr ""
+
+#: ../index.md:64
+msgid "Sessions are append-only JSONL, which makes resume, branch and compaction possible"
+msgstr ""
+
+#: ../index.md:76
+msgid "One message: the typed event stream is the contract, so the frontend is replaceable."
+msgstr ""
+
+#: ../index.md:79
+msgid "The extension API"
+msgstr ""
+
+#: ../index.md:81
+msgid "The supported seam between your code and the agent."
+msgstr ""
+
+#: ../index.md:83
+msgid "What you want"
+msgstr ""
+
+#: ../index.md:83
+msgid "Where it goes"
+msgstr ""
+
+#: ../index.md:85
+msgid "A tool the model can call"
+msgstr ""
+
+#: ../index.md:85
+msgid "`tau.register_tool(...)`"
+msgstr ""
+
+#: ../index.md:86
+msgid "A slash command"
+msgstr ""
+
+#: ../index.md:86
+msgid "`tau.register_command(...)`"
+msgstr ""
+
+#: ../index.md:87
+msgid "A permission gate or audit hook"
+msgstr ""
+
+#: ../index.md:87
+msgid "`tau.on(\"tool_call\", ...)`"
+msgstr ""
+
+#: ../index.md:88
+msgid "Always-on context for the model"
+msgstr ""
+
+#: ../index.md:88
+msgid "`tau.add_prompt_section(...)`"
+msgstr ""
+
+#: ../index.md:89
+msgid "A model provider"
+msgstr ""
+
+#: ../index.md:89
+msgid "`tau.register_provider(...)`"
+msgstr ""
+
+#: ../index.md:90
+msgid "A command in headless mode"
+msgstr ""
+
+#: ../index.md:90
+msgid "`tau.register_rpc_command(...)`"
+msgstr ""
+
+#: ../index.md:93
+msgid "One message: the extension API is the supported seam, and it covers tools, commands, hooks, prompts, providers and RPC."
+msgstr ""
+
+#: ../index.md:96
+msgid "oh-my-tau: a dependency, not a fork"
+msgstr ""
+
+#: ../index.md:102
+msgid "Upgrades are a version bump, not a rebase"
+msgstr ""
+
+#: ../index.md:103
+msgid "Upstream's tests keep guarding the code we build on"
+msgstr ""
+
+#: ../index.md:104
+msgid "Nothing in the agent core diverges, so a Tau bug stays a Tau bug"
+msgstr ""
+
+#: ../index.md:105
+msgid "The limit is honest: the agent loop, the TUI core and the provider runtime are out of reach"
+msgstr ""
+
+#: ../index.md:108
+msgid "One message: a dependency plus an extension directory beats a fork."
+msgstr ""
+
+#: ../index.md:111
+msgid "What ships in the box"
+msgstr ""
+
+#: ../index.md:113
+msgid "Eleven extensions, each one a separate unit with its own tests."
+msgstr ""
+
+#: ../index.md:115
+msgid "Extension"
+msgstr ""
+
+#: ../index.md:115
+msgid "What it does"
+msgstr ""
+
+#: ../index.md:117
+msgid "`rtk`"
+msgstr ""
+
+#: ../index.md:117
+msgid "rewrites bash commands through rtk for token savings"
+msgstr ""
+
+#: ../index.md:118
+msgid "`web_access`"
+msgstr ""
+
+#: ../index.md:118
+msgid "web search and page reading"
+msgstr ""
+
+#: ../index.md:119
+msgid "`plan_mode`"
+msgstr ""
+
+#: ../index.md:119
+msgid "plan first, touch nothing until it is approved"
+msgstr ""
+
+#: ../index.md:120
+msgid "`approval_gate`"
+msgstr ""
+
+#: ../index.md:120
+msgid "confirm bash, write and edit before they run"
+msgstr ""
+
+#: ../index.md:121
+msgid "`anchored_edit`"
+msgstr ""
+
+#: ../index.md:121
+msgid "an edit that refuses to land on a changed line"
+msgstr ""
+
+#: ../index.md:122
+msgid "`memory`"
+msgstr ""
+
+#: ../index.md:122
+msgid "notes that survive the session"
+msgstr ""
+
+#: ../index.md:123
+msgid "`lsp`"
+msgstr ""
+
+#: ../index.md:123
+msgid "hover, definition, references, rename"
+msgstr ""
+
+#: ../index.md:124
+msgid "`dap`"
+msgstr ""
+
+#: ../index.md:124
+msgid "debugger over the Debug Adapter Protocol"
+msgstr ""
+
+#: ../index.md:125
+msgid "`browser`"
+msgstr ""
+
+#: ../index.md:125
+msgid "navigate, read, click, screenshot"
+msgstr ""
+
+#: ../index.md:126
+msgid "`curated`"
+msgstr ""
+
+#: ../index.md:126
+msgid "providers, theme and prompt guidelines"
+msgstr ""
+
+#: ../index.md:127
+msgid "`omt`"
+msgstr ""
+
+#: ../index.md:127
+msgid "the `/omt` command"
+msgstr ""
+
+#: ../index.md:130
+msgid "One message: eleven extensions ship in the box, and each one is a separate, testable unit."
+msgstr ""
+
+#: ../index.md:133
+msgid "Keeping up is a mechanism"
+msgstr ""
+
+#: ../index.md:135
+msgid "The distribution is only worth it if upgrades are cheap."
+msgstr ""
+
+#: ../index.md:137
+msgid "A weekly job installs the prerelease Tau and runs the suite against it"
+msgstr ""
+
+#: ../index.md:138
+msgid "The dependency has an upper bound, so a breaking release cannot reach users silently"
+msgstr ""
+
+#: ../index.md:139
+msgid "Conventional Commits drive Release Please: the version and the changelog come from the messages"
+msgstr ""
+
+#: ../index.md:140
+msgid "Releases publish to PyPI through OIDC with build provenance attestations"
+msgstr ""
+
+#: ../index.md:143
+msgid "One message: keeping up with upstream is a mechanism, not a habit."
+msgstr ""
+
+#: ../index.md:146
+msgid "The rest of the machinery"
+msgstr ""
+
+#: ../index.md:148
+msgid "A small project still needs gates."
+msgstr ""
+
+#: ../index.md:150
+msgid "Required checks: lint, types, tests on three platforms and three Python versions"
+msgstr ""
+
+#: ../index.md:151
+msgid "Documentation on Read the Docs, translated through Transifex, with Japanese in the repository"
+msgstr ""
+
+#: ../index.md:152
+msgid "Repository settings and branch rules live in Terraform, not in a settings page"
+msgstr ""
+
+#: ../index.md:153
+msgid "Architecture decisions are recorded as ADRs, including the one that says \"not a fork\""
+msgstr ""
+
+#: ../index.md:156
+msgid "One message: the same machinery a library-based project needs — gates, releases, docs, repository settings."
+msgstr ""
+
+#: ../index.md:159
+msgid "Take this home"
+msgstr ""
+
+#: ../index.md:161
+msgid "Read the agent core. It is small enough that reading it changes what you build"
+msgstr ""
+
+#: ../index.md:162
+msgid "Find the seam. If it is exposed as an API, you do not need a fork"
+msgstr ""
+
+#: ../index.md:163
+msgid "Start with one extension: a command, a hook, a tool. Ship it, then add the next"
+msgstr ""
+
+#: ../index.md:164
+msgid "Keep the upgrade path cheap, or you will pay for it every release"
+msgstr ""
+
+#: ../index.md:166
+msgid "The distribution is on PyPI: `uv tool install oh-my-tau`."
+msgstr ""
+
+#: ../index.md:169
+msgid "One message: read the library, find the seam, build your agent on it."
+msgstr ""
+
+#: ../index.md:172
+msgid "Links"
+msgstr ""
+
+#: ../index.md:174
+msgid "[Tau](https://github.com/huggingface/tau)"
+msgstr ""
+
+#: ../index.md:175
+msgid "[oh-my-tau](https://github.com/tkoyama010/oh-my-tau)"
+msgstr ""
+
+#: ../index.md:176
+msgid "[oh-my-tau documentation](https://oh-my-tau.readthedocs.io/)"
+msgstr ""
+
+#: ../index.md:177
+msgid "[Tau extension guide](https://twotimespi.dev/guides/extensions/)"
+msgstr ""
+
+#: ../index.md:178
+msgid "[ADR-0001: distribution, not a fork](https://github.com/tkoyama010/oh-my-tau/blob/main/docs/decisions/0001-ship-as-a-distribution-not-a-fork.md)"
+msgstr ""
+
+#: ../index.md:180
+msgid "Thank you. Questions welcome — in the hallway, or as an issue on GitHub."
+msgstr ""
+
+#: ../index.md:183
+msgid "One message: the links are the takeaway."
+msgstr ""

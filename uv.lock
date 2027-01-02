@@ -832,6 +832,11 @@ dev = [
     { name = "ruff" },
     { name = "tox" },
 ]
+slides = [
+    { name = "myst-parser", marker = "python_full_version >= '3.13'" },
+    { name = "sphinx-intl", marker = "python_full_version >= '3.13'" },
+    { name = "sphinx-revealjs", marker = "python_full_version >= '3.13'" },
+]
 test = [
     { name = "pytest" },
     { name = "pytest-cov" },
@@ -858,6 +863,11 @@ dev = [
     { name = "pytest-cov", specifier = ">=5.0.1,<8.0.1" },
     { name = "ruff", specifier = ">=0.1.1,<1.0.1" },
     { name = "tox", specifier = ">=4.0.1,<5.0.1" },
+]
+slides = [
+    { name = "myst-parser", marker = "python_full_version >= '3.13'", specifier = ">=4,<6" },
+    { name = "sphinx-intl", marker = "python_full_version >= '3.13'", specifier = ">=2.2.1,<3.0.1" },
+    { name = "sphinx-revealjs", marker = "python_full_version >= '3.13'", specifier = ">=3.2,<4" },
 ]
 test = [
     { name = "pytest", specifier = ">=7.0.1,<9.2.1" },
@@ -1375,6 +1385,20 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/62/ba/f4d6a9573c81a9248cf2f354c09158cbca7b3f40eae296b6f69850c26f8e/sphinx_intl-2.4.0.tar.gz", hash = "sha256:f13173bfc4a131f74ea082a5820386e2bcdc020b3003378b029d438f404edbde", size = 28825, upload-time = "2026-08-30T03:38:50.489Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/77/2a/d8f012d47588ec63409d172ccf2c3afc035d14e2b2a52a88339f86bbc058/sphinx_intl-2.4.0-py3-none-any.whl", hash = "sha256:704567d1b22f7e8ed1cfc8aa2306e6617a1d17782c9a5891898b20267b15b041", size = 13000, upload-time = "2026-08-30T03:38:49.206Z" },
+]
+
+[[package]]
+name = "sphinx-revealjs"
+version = "3.2.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "docutils" },
+    { name = "packaging" },
+    { name = "sphinx" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/0d/45/bb041a1d8df09c05997aaede986140bc14c9abc1f9026015b1efeabda94a/sphinx_revealjs-3.2.1.tar.gz", hash = "sha256:f76094f0ae41fea083adebb2d7a981561b8ce30b9b80496945aa8619442bbd8d", size = 3993835, upload-time = "2025-12-25T19:29:13.228Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ac/bb/8df8c5f2f4dcd036afa43cb07e5584856e3d915591440f5e91abcdb04dec/sphinx_revealjs-3.2.1-py3-none-any.whl", hash = "sha256:805bed3ca459346e0f01967d5ed1c40d6b7b917de1541e1e4566c8341fe7017b", size = 2390529, upload-time = "2025-12-25T19:29:11.187Z" },
 ]
 
 [[package]]

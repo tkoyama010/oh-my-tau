@@ -47,6 +47,7 @@ ______________________________________________________________________
 - [GitHub Repository](https://github.com/tkoyama010/oh-my-tau)
 - [Issue Tracker](https://github.com/tkoyama010/oh-my-tau/issues)
 - [PyPI](https://pypi.org/project/oh-my-tau/)
+- [Slides](https://tkoyama010.github.io/oh-my-tau/slides/)
 
 ```{toctree}
 :maxdepth: 1

@@ -16,6 +16,9 @@ on:
       - 'docs/**'
       - '!docs/pot/**'
       - '!docs/locale/**'
+      - 'slides/**'
+      - '!slides/pot/**'
+      - '!slides/locale/**'
   schedule:
     - cron: '0 0 * * 0'  # Weekly on Sunday
   workflow_dispatch:
@@ -41,7 +44,9 @@ jobs:
           python-version: '3.13'
 
       - name: Install dependencies
-        run: pip install -e ".[docs]"
+        run: |
+          pip install -e ".[docs]"
+          pip install "sphinx-revealjs>=3.2,<4"
 
       - name: Generate .pot files
         env:
@@ -50,7 +55,9 @@ jobs:
           # POT-Creation-Date with the current time and this workflow opens a
           # pull request whose only diff is that date.
           SOURCE_DATE_EPOCH: "1700000000"
-        run: cd docs && make gettext
+        run: |
+          cd docs && make gettext
+          cd ../slides && make gettext
 
       - name: Create pull request for updated .pot files
         uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03  # v8.1.4
@@ -61,5 +68,7 @@ jobs:
           title: 'chore: update pot files'
           body: |
             Auto-generated pull request to update `.pot` files for Transifex translations.
+            Covers the documentation and the talk deck.
           add-paths: |
             docs/pot/
+            slides/pot/

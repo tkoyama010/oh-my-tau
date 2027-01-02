@@ -1,0 +1,42 @@
+name: Preview Slides on Pull Request
+
+on:
+  pull_request:
+    types: [ opened, synchronize, reopened, closed ]
+    paths:
+      - 'slides/**'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  preview-slides:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        if: github.event.action != 'closed'
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          python-version: '3.13'
+
+      - name: Build the deck
+        if: github.event.action != 'closed'
+        run: uv run --group slides sphinx-build -W --keep-going -b revealjs slides slides/_build
+
+      - name: Deploy preview
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976  # v1.8.2
+        with:
+          source-dir: slides/_build
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview

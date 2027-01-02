@@ -48,3 +48,6 @@ docs/locale/**/*.mo
 
 # uv
 .uv/
+
+# Slides
+slides/_build/
