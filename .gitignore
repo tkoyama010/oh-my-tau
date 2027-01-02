@@ -28,9 +28,10 @@ Thumbs.db
 htmlcov/
 coverage.xml
 
-# Terraform
+# Terraform: the state file is committed on purpose, the working directory and
+# the lock file are not. Without the state every run starts from nothing and
+# tries to create resources that already exist.
 .terraform/
-*.tfstate
 *.tfstate.*
 .terraform.tfstate.lock.info
 
