@@ -29,6 +29,10 @@ on:
         description: 'Target language code (e.g. ja); empty means all languages'
         required: false
         type: string
+      instructions:
+        description: 'Extra instructions for the agent, e.g. a string to correct'
+        required: false
+        type: string
 
 permissions: {}
 
@@ -86,7 +90,13 @@ jobs:
 
             Follow the `links.next` cursor to page through results. Translate
             every untranslated string you find, keeping the markup and the
-            placeholders of the source string intact. When you are done, report
-            how many strings you translated per language and list the strings you
-            skipped, for example markup-only placeholders. Leave the working tree
-            untouched.
+            placeholders of the source string intact. A string you touch holds a
+            translation or nothing: never write a placeholder, a test value or a
+            note to yourself, not even to check that a write works. Verify a
+            write by reading the value back with a GET, and correct anything you
+            have already written that is not a translation. When you are done,
+            report how many strings you translated per language and list the
+            strings you skipped, for example markup-only placeholders. Leave the
+            working tree untouched.
+
+            ${{ inputs.instructions }}
