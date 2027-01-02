@@ -74,10 +74,11 @@ tau_ai       provider-neutral model layer
 <li><p>A tool is a schema plus an async function, so adding one does not touch the loop</p></li>
 <li><p>Sessions are append-only JSONL, which makes resume, branch and compaction possible</p></li>
 </ul>
-<pre data-id="the-event-stream-is-the-contract"><code data-trim data-noescape class="python">from tau_agent import AgentHarness
+<pre data-id="the-event-stream-is-the-contract"><code data-trim data-noescape class="python">from tau_agent import AgentHarness, AgentHarnessConfig
 
-harness = AgentHarness(provider=..., tools=[...])
-async for event in harness.run(&quot;add tests for cli.py&quot;):
+config = AgentHarnessConfig(provider=..., tools=[...])
+harness = AgentHarness(config)
+async for event in harness.prompt(&quot;add tests for cli.py&quot;):
     render(event)
 </code></pre>
 <aside class="notes">One message: the typed event stream is the contract, so the frontend is replaceable.</aside></section>

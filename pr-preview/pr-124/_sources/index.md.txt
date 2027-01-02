@@ -64,10 +64,11 @@ Everything the frontend shows comes from typed events.
 - Sessions are append-only JSONL, which makes resume, branch and compaction possible
 
 ```python
-from tau_agent import AgentHarness
+from tau_agent import AgentHarness, AgentHarnessConfig
 
-harness = AgentHarness(provider=..., tools=[...])
-async for event in harness.run("add tests for cli.py"):
+config = AgentHarnessConfig(provider=..., tools=[...])
+harness = AgentHarness(config)
+async for event in harness.prompt("add tests for cli.py"):
     render(event)
 ```
 
