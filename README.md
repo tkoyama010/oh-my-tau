@@ -4,8 +4,8 @@
 [![PyPI](https://img.shields.io/pypi/v/oh-my-tau)](https://pypi.org/project/oh-my-tau/)
 [![standard-readme compliant](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg)](https://github.com/RichardLitt/standard-readme)
 
-A batteries-included distribution for [Tau](https://github.com/huggingface/tau),
-the small, readable coding agent.
+A batteries-included distribution of [Tau](https://github.com/huggingface/tau),
+the readable coding agent, for Pythonistas.
 
 Tau ships a minimal core and an extension API. `oh-my-tau` keeps that core
 untouched and adds the things you would otherwise assemble by hand: a curated
