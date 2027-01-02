@@ -17,7 +17,7 @@ provider "github" {
 # Repository settings
 resource "github_repository" "main" {
   name                        = var.github_repository
-  description                 = "Batteries-included distribution for Tau, the small readable coding agent."
+  description                 = "Batteries-included distribution of Tau, the readable coding agent, for Pythonistas."
   homepage_url                = "https://oh-my-tau.readthedocs.io/"
   visibility                  = "public"
   has_issues                  = true
@@ -61,6 +61,12 @@ resource "github_repository_vulnerability_alerts" "main" {
   enabled    = true
 }
 
+# Dependabot security updates: the pull requests that fix an alert
+resource "github_repository_dependabot_security_updates" "main" {
+  repository = github_repository.main.name
+  enabled    = true
+}
+
 # Main ruleset: deletion, non-fast-forward, pull requests, required checks
 resource "github_repository_ruleset" "main" {
   repository  = github_repository.main.name
@@ -91,6 +97,10 @@ resource "github_repository_ruleset" "main" {
     # strict_required_status_checks_policy stays false: this repository lands
     # changes as stacks, and requiring every branch to be up to date with main
     # before merging would make a stack unmergeable in the middle.
+    #
+    # The macOS job runs in the matrix but is not required here: its runner
+    # queue held merges for tens of minutes at a time, and the package has no
+    # platform-specific code.
     required_status_checks {
       strict_required_status_checks_policy = false
       do_not_enforce_on_create             = false
@@ -101,10 +111,6 @@ resource "github_repository_ruleset" "main" {
       }
       required_check {
         context        = "lint"
-        integration_id = 15368
-      }
-      required_check {
-        context        = "test (macos-latest, 3.13)"
         integration_id = 15368
       }
       required_check {

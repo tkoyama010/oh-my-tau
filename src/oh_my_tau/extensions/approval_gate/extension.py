@@ -3,6 +3,10 @@
 A ``tool_call`` hook stops ``bash``, ``write`` and ``edit`` until the user says
 yes. Read-only tools are never touched.
 
+Another bundled extension can put its own tools behind the same gate through
+``oh_my_tau.extensions._gate``; the ``mcp`` extension does, keyed by server, so
+a remote tool call is approved the way a shell command is.
+
 An approval can be given once, for the session, or durably. A durable entry is
 a ``tool:subject`` key — ``bash:git status``, ``write:src/app.py`` — kept in
 ``<Tau home>/approvals.json`` and managed with ``/approve``. A session approval
@@ -22,6 +26,8 @@ from typing import TYPE_CHECKING
 
 from tau_coding.extensions import ToolCallHookEvent, ToolCallHookResult
 from tau_coding.paths import TauPaths
+
+from oh_my_tau.extensions._gate import gated_key, is_gated_tool
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
@@ -70,10 +76,14 @@ def save_allow_list(entries: Iterable[str], path: Path | None = None) -> Path:
 
 
 def approval_key(tool_name: str, arguments: Mapping[str, JSONValue]) -> str | None:
-    """Return the allow-list key for a gated call, or ``None`` without a subject."""
+    """Return the allow-list key for a gated call, or ``None`` without a subject.
+
+    A tool another extension registered with the shared registry brings its own
+    key, because only that extension knows what its call is about.
+    """
     argument = SUBJECT_ARGUMENTS.get(tool_name)
     if argument is None:
-        return None
+        return gated_key(tool_name, arguments)
     subject = arguments.get(argument)
     if not isinstance(subject, str) or not subject.strip():
         return None
@@ -82,7 +92,22 @@ def approval_key(tool_name: str, arguments: Mapping[str, JSONValue]) -> str | No
 
 def _is_gated(event: ToolCallHookEvent) -> bool:
     """Return whether this call needs an approval."""
-    return event.tool_name in GATED_TOOLS and os.environ.get(DISABLE_ENV) != "off"
+    if os.environ.get(DISABLE_ENV) == "off":
+        return False
+    return event.tool_name in GATED_TOOLS or is_gated_tool(event.tool_name)
+
+
+def _refuse(reason: str) -> ToolCallHookResult:
+    """Return the refusal the hook reports."""
+    return ToolCallHookResult(block=True, reason=reason)
+
+
+def _no_key_reason(tool_name: str) -> str:
+    """Explain a gated call that gave the gate nothing to key on."""
+    subject = SUBJECT_ARGUMENTS.get(tool_name)
+    if subject is None:
+        return f"{tool_name} was blocked: it gave no approval key."
+    return f"{tool_name} was blocked: the call has no `{subject}` to approve."
 
 
 async def gate(event: object, context: ExtensionContext) -> ToolCallHookResult | None:
@@ -91,25 +116,18 @@ async def gate(event: object, context: ExtensionContext) -> ToolCallHookResult |
         return None
     key = approval_key(event.tool_name, event.arguments)
     if key is None:
-        subject = SUBJECT_ARGUMENTS[event.tool_name]
-        return ToolCallHookResult(
-            block=True,
-            reason=f"{event.tool_name} was blocked: the call has no `{subject}` to approve.",
-        )
+        return _refuse(_no_key_reason(event.tool_name))
     if key in _approved or key in load_allow_list():
         return None
     if not context.ui.has_ui:
-        return ToolCallHookResult(
-            block=True,
-            reason=(
-                f"{key} was blocked: this run has no interactive UI to confirm it. "
-                f"Add it to {allow_path()} or run with {DISABLE_ENV}=off."
-            ),
+        return _refuse(
+            f"{key} was blocked: this run has no interactive UI to confirm it. "
+            f"Add it to {allow_path()} or run with {DISABLE_ENV}=off.",
         )
     if await context.ui.confirm("Approve tool call", f"Allow this call?\n\n{key}"):
         _approved.add(key)
         return None
-    return ToolCallHookResult(block=True, reason=f"{key} was not approved.")
+    return _refuse(f"{key} was not approved.")
 
 
 def _handle_approve(args: str, _context: ExtensionCommandContext) -> str:
