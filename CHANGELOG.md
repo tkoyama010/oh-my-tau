@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.3.0](https://github.com/tkoyama010/oh-my-tau/compare/oh-my-tau-v0.2.1...oh-my-tau-v0.3.0) (2027-01-02)
+
+### Features
+
+- add MCP server support ([#112](https://github.com/tkoyama010/oh-my-tau/issues/112)) ([c445348](https://github.com/tkoyama010/oh-my-tau/commit/c44534823e05288a77617807f073b87311847fbc))
+
+### Bug Fixes
+
+- **deps:** require a docutils that has the two fixes ([#122](https://github.com/tkoyama010/oh-my-tau/issues/122)) ([9d8d146](https://github.com/tkoyama010/oh-my-tau/commit/9d8d14693f3d84807d6132fa7f5a0389294c2da6))
+- make the Terraform workflow run against the state it manages ([#123](https://github.com/tkoyama010/oh-my-tau/issues/123)) ([743533b](https://github.com/tkoyama010/oh-my-tau/commit/743533bf7de6d64ab3ee3b87e42ed258a8c03bae))
+
+### Documentation
+
+- address the description to Pythonistas ([#120](https://github.com/tkoyama010/oh-my-tau/issues/120)) ([7dc9d88](https://github.com/tkoyama010/oh-my-tau/commit/7dc9d88f18a21f4e39b2959bba71bd57fb553355))
+- do not file reports or proposals upstream in Tau ([#116](https://github.com/tkoyama010/oh-my-tau/issues/116)) ([19fba37](https://github.com/tkoyama010/oh-my-tau/commit/19fba377fa7b52b94e3b9861b6a26659fb3f4e0b))
+- explain how to run oh-my-tau from a checkout ([#113](https://github.com/tkoyama010/oh-my-tau/issues/113)) ([a51015f](https://github.com/tkoyama010/oh-my-tau/commit/a51015fa5bdf87415a086e6f7c89c5e7459acf4a))
+
+### Continuous Integration
+
+- let the Transifex agent take extra instructions ([#119](https://github.com/tkoyama010/oh-my-tau/issues/119)) ([891fbdc](https://github.com/tkoyama010/oh-my-tau/commit/891fbdc2de8f5f4a71539f7f57f4ee1fcfacfe7d))
+
 ## [0.2.1](https://github.com/tkoyama010/oh-my-tau/compare/oh-my-tau-v0.2.0...oh-my-tau-v0.2.1) (2026-12-30)
 
 ### Bug Fixes
