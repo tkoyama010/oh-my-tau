@@ -66,7 +66,7 @@ Everything the frontend shows comes from typed events.
 ```python
 from tau_agent import AgentHarness, AgentHarnessConfig
 
-config = AgentHarnessConfig(provider=..., tools=[...])
+config = AgentHarnessConfig(model="...", system="...", provider=..., tools=[...])
 harness = AgentHarness(config)
 async for event in harness.prompt("add tests for cli.py"):
     render(event)
