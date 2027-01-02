@@ -21,27 +21,17 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up Node.js
+      - name: Install uv
         if: github.event.action != 'closed'
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
-        with:
-          node-version: '22'
-          cache: npm
-          cache-dependency-path: slides/package-lock.json
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
 
-      - name: Install Slidev dependencies
+      - name: Build the deck
         if: github.event.action != 'closed'
-        working-directory: slides
-        run: npm ci
-
-      - name: Build Slidev deck
-        if: github.event.action != 'closed'
-        working-directory: slides
-        run: npx slidev build --base /oh-my-tau/pr-preview/pr-${{ github.event.number }}/
+        run: uv run --group slides sphinx-build -W --keep-going -b revealjs slides slides/_build
 
       - name: Deploy preview
         uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976  # v1.8.2
         with:
-          source-dir: slides/dist
+          source-dir: slides/_build
           preview-branch: gh-pages
           umbrella-dir: pr-preview

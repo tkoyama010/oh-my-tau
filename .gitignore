@@ -50,5 +50,4 @@ docs/locale/**/*.mo
 .uv/
 
 # Slides
-slides/node_modules/
-slides/dist/
+slides/_build/
