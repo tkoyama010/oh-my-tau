@@ -511,4 +511,3 @@ msgstr ""
 #: ../index.md:182
 msgid "One message: the links are the takeaway."
 msgstr ""
-
